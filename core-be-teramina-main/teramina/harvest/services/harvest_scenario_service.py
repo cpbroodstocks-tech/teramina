@@ -1,9 +1,10 @@
+from teramina.harvest.models.harvest_recommendation_model import HarvestRecommendation
 # pylint: disable=broad-except, too-many-locals
 
 import logging
 
 from teramina.cycle_data.models.cycle_data_model import CycleData, ForecastData
-from teramina.cost_data.models.cost_data_model import CostData
+from teramina.cost_data.selectors import get_cycle_cost_data
 from teramina.harvest.models.harvest_scenario_model import HarvestScenario
 from teramina.helpers.constant_value import Constant
 from teramina.schemas.general_schema import DataSuccessSchema, DataErrorSchema
@@ -84,7 +85,7 @@ def _get_current_doc_and_cost(cycle_id: str) -> tuple:
         if docs:
             current_doc = max(docs)
 
-    cost_data = CostData.objects(farm_id=cycle_id).first()
+    cost_data = get_cycle_cost_data(cycle_id)
     total_cost = 0.0
     daily_cost_rate = 0.0
     if cost_data and cost_data.data:
@@ -157,6 +158,16 @@ def _compute_scenario_point(
         "profit_margin_pct": round(profit_margin, 1),
         "cost_per_kg_idr": round(cost_per_kg, 0),
     }
+
+
+def _model_evidence(cycle_id):
+    recommendation = HarvestRecommendation.objects(cycle_id=cycle_id).first()
+    return {"experimental": True, "uncertainty": "uncalibrated", "analysis_type": "sensitivity_not_probability",
+            "model_version": recommendation.model_version if recommendation else "unknown",
+            "assumptions": recommendation.assumptions if recommendation else {},
+            "source_dates": recommendation.source_dates if recommendation else {},
+            "input_snapshot": recommendation.input_snapshot if recommendation else {},
+            "limitation": "Historical model fit does not establish decision benefit or optimality."}
 
 
 class HarvestScenarioService:
@@ -240,6 +251,7 @@ class HarvestScenarioService:
                     "cycle_id": cycle_id,
                     "current_doc": current_doc,
                     "results": all_results,
+                    "model_evidence": _model_evidence(cycle_id),
                 },
             )
         except Exception as exc:
@@ -248,7 +260,7 @@ class HarvestScenarioService:
 
     @staticmethod
     def get_presets(cycle_id: str, user_id: str) -> tuple:
-        """Return standard preset scenarios: now, +7, +14, +21, model-optimal."""
+        """Return standard preset scenarios and an experimental modeled scenario."""
         try:
             forecast_lookup = _build_forecast_lookup(cycle_id)
             current_doc, total_cost, daily_cost_rate = _get_current_doc_and_cost(cycle_id)
@@ -265,7 +277,7 @@ class HarvestScenarioService:
                 point["label"] = "Now" if offset == 0 else f"+{offset} days"
                 presets.append(point)
 
-            # Find model-optimal: highest profit in forecast
+            # Find the highest modeled profit in the unvalidated forecast.
             if forecast_lookup:
                 best_doc = max(
                     forecast_lookup.keys(),
@@ -279,13 +291,13 @@ class HarvestScenarioService:
                         best_doc, current_doc, total_cost, daily_cost_rate,
                         forecast_lookup, None
                     )
-                    optimal["label"] = f"Model Optimal (DOC {best_doc})"
+                    optimal["label"] = f"Experimental modeled scenario (DOC {best_doc})"
                     presets.append(optimal)
 
             return 200, DataSuccessSchema(
                 code=200,
                 message="OK",
-                payload={"cycle_id": cycle_id, "presets": presets},
+                payload={"cycle_id": cycle_id, "presets": presets, "model_evidence": _model_evidence(cycle_id)},
             )
         except Exception as exc:
             logger.exception("Presets error for cycle %s: %s", cycle_id, exc)

@@ -29,7 +29,6 @@ from teramina.feeding.services.feeding_recommendation_service import (
     _sigmoid_risk_multiplier,
     LEFTOVER_HIGH_THRESHOLD,
     LEFTOVER_LOW_THRESHOLD,
-    ML_CONFIDENCE_THRESHOLD,
     ML_LAYER_DOC_THRESHOLD,
 )
 from teramina.helpers.constant_value import Constant
@@ -238,6 +237,12 @@ class TestLayerSelection:
             "temp_avg": 29.0, "nh3": 0.1, "biomass": 500.0,
             "total_feed_given": 100.0,
         }
+        from teramina.cycle_data.services.cycle_state import build_cycle_state
+        from datetime import datetime, timedelta, timezone
+        now = datetime.now(timezone.utc)
+        metrics["state"] = build_cycle_state(
+            [{"doc": doc, "abw": 12, "population": 500000 / 12, "do_avg": 6, "nh3": .1}],
+            cycle_id="cycle_1", start_date=now - timedelta(days=doc - 1), doc=doc, now=now)
         appetite = {"appetite": 0.7, "confidence": 0.8, "n_observations": 5}
 
         with (
@@ -249,7 +254,7 @@ class TestLayerSelection:
             patch("teramina.feeding.models.feeding_recommendation_model.FeedingRecommendation.save"),
         ):
             mock_rec_qs.return_value.first.return_value = None
-            if ml_confidence > ML_CONFIDENCE_THRESHOLD:
+            if ml_confidence > 0.6:
                 mock_ml.return_value = {
                     "recommended_kg": 8.5,
                     "confidence": ml_confidence,
@@ -262,10 +267,10 @@ class TestLayerSelection:
             status, response = FeedingRecommendationService.get_recommendation("cycle_1", doc)
         return status, response
 
-    def test_doc_30_uses_blind_feed(self):
+    def test_doc_30_uses_observed_biomass_rule(self):
         status, response = self._run(doc=30)
         assert status == 200
-        assert response.payload["model_layer"] == "blind_feed"
+        assert response.payload["model_layer"] == "rule_v1"
 
     def test_doc_31_uses_rule_v1(self):
         status, response = self._run(doc=31)
@@ -277,10 +282,11 @@ class TestLayerSelection:
         assert status == 200
         assert response.payload["model_layer"] == "rule_v1"
 
-    def test_doc_60_high_confidence_uses_ml(self):
+    def test_ml_is_separate_comparison_with_environmental_adjustment(self):
         status, response = self._run(doc=60, ml_confidence=0.9)
         assert status == 200
-        assert response.payload["model_layer"] == "ml_v1"
+        assert response.payload["model_layer"] == "rule_v1"
+        assert response.payload["ml_comparison"]["recommended_kg"] < 8.5
 
     def test_ration_is_positive(self):
         _, response = self._run(doc=45)

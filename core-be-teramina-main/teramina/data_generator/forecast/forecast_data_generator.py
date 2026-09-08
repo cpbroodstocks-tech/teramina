@@ -127,7 +127,9 @@ class ForecastDataGenerator(HistoricalDataGenerator):
         )
 
         # update the harvest recommendation data
-        update_harvest_recommendation_table(self.cycle_id, harvest_data)
+        update_harvest_recommendation_table(
+            self.cycle_id, harvest_data, opt_data["provenance"]
+        )
 
         return (
             forecast_docfinal,
@@ -391,6 +393,7 @@ class ForecastDataGenerator(HistoricalDataGenerator):
         # define the default value of ph and partial_doc
         ph = []
         partial_doc = []
+        is_ph_as_biomass = False
 
         # update the value of ph and partial_doc if harvest recommendation applied
         if kwargs.get("use_harvest_recommendation", False):
@@ -405,9 +408,9 @@ class ForecastDataGenerator(HistoricalDataGenerator):
             partial_doc = optimal_harvest_strategy[2]
             forecast_docfinal = optimal_harvest_strategy[0]
             wt = optimal_harvest_strategy[3]
+            is_ph_as_biomass = True
 
         # handler wether a simulation or not
-        is_ph_as_biomass = False
         is_final_harvest_defined = False
         if kwargs.get("partial_harvest_data", None):
             (

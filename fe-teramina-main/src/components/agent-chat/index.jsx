@@ -1,3 +1,4 @@
+import ActionConfirm from "./action-confirm";
 import { useState, useEffect, useRef } from "react";
 import { useLocation, useParams } from "react-router-dom";
 import {
@@ -204,7 +205,7 @@ const AgentChat = ({ open, onClose, onAlertsLoaded, initialMessage, onInitialMes
               setMessages((prev) => {
                 const next = [...prev];
                 const last = next[next.length - 1];
-                if (last?.role === "assistant") next[next.length - 1] = { ...last, streaming: false, toolStatus: null };
+                if (last?.role === "assistant") next[next.length - 1] = { ...last, content: event.response ?? last.content, recommendations: event.recommendations || [], streaming: false, toolStatus: null };
                 return next;
               });
             } else if (event.type === "error") {
@@ -597,6 +598,11 @@ const AgentChat = ({ open, onClose, onAlertsLoaded, initialMessage, onInitialMes
                   {msg.streaming && msg.content && (
                     <span style={{ color: "#474DA4", fontWeight: "bold", fontSize: 14 }}>▋</span>
                   )}
+                  {msg.recommendations?.map((card, index) => (
+                    <ActionConfirm key={index} farmId={dashboardContext.farm_id} pondId={dashboardContext.pond_id} cycleId={dashboardContext.cycle_id}
+                      sourceId={`chat:${sessionId}:${msg.timestamp || messages.indexOf(msg)}:${index}`}
+                      action={card.action} reason={card.reason} tradeoff={card.tradeoff} successSignal={card.success_signal} snapshot={card} />
+                  ))}
                   {msg.memoryCandidate && (
                     <Box style={{ marginTop: 8 }}>
                       <TextField

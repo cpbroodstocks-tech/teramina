@@ -227,6 +227,8 @@ class ControlLoopRecord(Document):
     cycle_id = fields.StringField(default="")
     source_type = fields.StringField(choices=["alert", "recommendation", "manual"], default="manual")
     source_id = fields.StringField(default="")
+    request_id = fields.StringField(default="")
+    source_snapshot = fields.DictField()
     action = fields.StringField(required=True)
     reason = fields.StringField(default="")
     expected_benefit = fields.StringField(default="")
@@ -258,11 +260,12 @@ class ControlLoopRecord(Document):
             "source_type": self.source_type,
             "source_id": self.source_id,
             "action": self.action,
+            "source_snapshot": self.source_snapshot,
             "reason": self.reason,
             "expected_benefit": self.expected_benefit,
             "tradeoff": self.tradeoff,
             "confidence": self.confidence,
-            "next_check_at": self.next_check_at.isoformat() if self.next_check_at else None,
+            "next_check_at": self.next_check_at.isoformat() + "Z" if self.next_check_at else None,
             "success_signal": self.success_signal,
             "follow_up_task_id": self.follow_up_task_id,
             "outcome": self.outcome,

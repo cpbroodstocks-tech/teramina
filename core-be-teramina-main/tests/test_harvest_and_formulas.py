@@ -200,9 +200,9 @@ class TestGrowthWt:
 
 class TestHarvestOptimization:
     """
-    Tests on Optimization methods using directly injected synthetic matrices.
-    We bypass the heavy __init__ (CSV loading, Growth, Biomass) and test
-    generate_revenue, generate_cost, and get_optimal_harvest in isolation.
+    Tests on Optimization methods using directly injected synthetic data.
+    We bypass the heavy __init__ (CSV loading, Growth, Biomass) while exercising
+    candidate generation, revenue, cost, and selection invariants.
     """
 
     @pytest.fixture()
@@ -211,14 +211,14 @@ class TestHarvestOptimization:
         from scipy.interpolate import CubicSpline
 
         n_rows = 5     # combinations
-        n_cols = 70    # DOC columns (docfinal=60, total_obs=10)
+        n_cols = 130   # DOC columns through the configured maximum cycle length
         doc_final = 60
 
         o = object.__new__(Optimization)
 
         # Synthetic matrices
         o.combined_wt = np.linspace(0.5, 20.0, n_cols)
-        o.forecast_population = np.full(10, 40_000.0)
+        o.forecast_population = np.full(n_cols - doc_final, 40_000.0)
         o.historical_population = np.full(doc_final, 50_000.0)
 
         o.historical_population_config = {
@@ -277,6 +277,15 @@ class TestHarvestOptimization:
         revenue = opt.generate_revenue(wt, harv_bio)
         assert (revenue == 0).all()
 
+    def test_generate_revenue_is_zero_outside_supported_price_sizes(self, opt):
+        sizes = np.array([[20.0, 50.0, 150.0]])
+        wt = 1000 / sizes
+        revenue = opt.generate_revenue(wt, np.ones_like(wt))
+
+        assert revenue[0, 0] == 0
+        assert revenue[0, 1] > 0
+        assert revenue[0, 2] == 0
+
     def test_generate_cost_positive(self, opt):
         wt, _, biomass, harv_bio = self._make_matrices()
         n_rows, n_cols = wt.shape
@@ -296,6 +305,88 @@ class TestHarvestOptimization:
             total_observation=10, total_combination=n_rows,
         )
         assert cost.shape == wt.shape
+
+    def test_generate_cost_stops_after_terminal_harvest(self, opt):
+        biomass = np.array([[100.0, 0.0, 0.0]])
+        harvested_biomass = np.array([[0.0, 100.0, 0.0]])
+        temp_fr = np.full((1, 3), 0.05)
+        opt.historical_population_config["doc_final"] = 0
+
+        cost = opt.generate_cost(
+            temp_fr,
+            harvested_biomass,
+            biomass,
+            total_observation=3,
+            total_combination=1,
+        )
+
+        assert cost[0, 0] > 0
+        assert cost[0, 1] > 0
+        assert cost[0, 2] == 0
+
+    def test_candidates_are_deterministic_and_end_with_full_harvest(self, opt):
+        first = opt.generate_required_matrices(max_doc=70)
+        second = opt.generate_required_matrices(max_doc=70)
+
+        assert first[6] < 1_000
+        for first_matrix, second_matrix in zip(first[:5], second[:5]):
+            np.testing.assert_array_equal(first_matrix, second_matrix)
+
+        population = first[1][:, 60:]
+        harvested = first[4][:, 60:]
+        for population_row, harvested_row in zip(population, harvested):
+            harvest_days = np.flatnonzero(harvested_row)
+            assert len(harvest_days) == 4
+            for harvest_day in harvest_days[:-1]:
+                population_before_harvest = (
+                    harvested_row[harvest_day] + population_row[harvest_day]
+                )
+                assert harvested_row[harvest_day] == pytest.approx(
+                    population_before_harvest * opt.PARTIAL_HARVEST_FRACTION
+                )
+            final_day = harvest_days[-1]
+            assert harvested_row[final_day] == pytest.approx(
+                harvested_row[final_day] + population_row[final_day]
+            )
+            assert population_row[harvest_days[-1]] == pytest.approx(0)
+            assert np.all(population_row[harvest_days[-1] :] == 0)
+
+    def test_optimal_harvest_returns_biomass_kg_not_population(
+        self, opt, monkeypatch
+    ):
+        wt = np.ones((2, 3))
+        biomass = np.ones((2, 3))
+        harvested_biomass = np.array([[0.0, 10.0, 0.0], [0.0, 0.0, 25.0]])
+        harvested_population = np.array([[0.0, 10_000.0, 0.0], [0.0, 0.0, 25_000.0]])
+        monkeypatch.setattr(
+            opt,
+            "generate_required_matrices",
+            lambda: (
+                wt,
+                np.ones((2, 3)),
+                biomass,
+                harvested_biomass,
+                harvested_population,
+                3,
+                2,
+            ),
+        )
+        monkeypatch.setattr(
+            opt,
+            "generate_revenue",
+            lambda *_: np.array([[0.0, 100.0, 0.0], [0.0, 0.0, 200.0]]),
+        )
+        monkeypatch.setattr(
+            opt,
+            "_Optimization__generate_fr",
+            lambda *_: (np.zeros((2, 3)), np.tile(np.arange(1, 4), (2, 1))),
+        )
+        monkeypatch.setattr(opt, "generate_cost", lambda *_args, **_kwargs: np.zeros((2, 3)))
+
+        amounts, docs = opt.get_optimal_harvest()
+
+        np.testing.assert_array_equal(amounts, [25.0])
+        np.testing.assert_array_equal(docs, [3])
 
     def test_optimal_harvest_selects_max_profit_row(self, opt):
         """argmax(revenue - cost) should select the row with highest net profit."""

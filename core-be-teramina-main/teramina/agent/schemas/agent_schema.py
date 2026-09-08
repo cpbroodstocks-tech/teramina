@@ -51,6 +51,8 @@ class ExplainSchema(BaseModel):
 
 
 class ControlLoopCreateSchema(BaseModel):
+    request_id: str = Field(default="", max_length=200)
+    source_snapshot: dict = Field(default_factory=dict)
     farm_id: Optional[str] = ""
     pond_id: Optional[str] = ""
     cycle_id: Optional[str] = ""
@@ -68,3 +70,7 @@ class ControlLoopCreateSchema(BaseModel):
 class ControlLoopOutcomeSchema(BaseModel):
     outcome: str
     outcome_status: str = "unknown"
+
+
+class ControlLoopRescheduleSchema(BaseModel):
+    next_check_at: str

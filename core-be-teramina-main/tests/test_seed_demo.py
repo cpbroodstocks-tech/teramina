@@ -109,7 +109,7 @@ def test_seed_demo_command_persists_complete_onboarding_template():
         assert len(ForecastData.objects(cycle_id=cycle_id).first().result_data) == 120
         assert FeedRealization.objects(cycle_id=cycle_id).count() == CURRENT_DOC
         assert HarvestRecord.objects(cycle_id=cycle_id).count() == 1
-        assert CostData.objects(farm_id=cycle_id).first().data
+        assert CostData.objects(cycle_id=cycle_id).first().data
 
     healthy_cycle = scenarios["healthy"][1]
     risk_cycle = scenarios["at_risk"][1]

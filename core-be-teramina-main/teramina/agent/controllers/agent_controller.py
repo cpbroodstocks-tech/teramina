@@ -1,3 +1,4 @@
+from ..schemas.agent_schema import ControlLoopRescheduleSchema
 # pylint: disable=missing-function-docstring, unused-argument
 
 from django.http import StreamingHttpResponse
@@ -127,6 +128,12 @@ def get_control_loops(request, farm_id: str = "", cycle_id: str = "", include_cl
     if not _owns_context(str(user.id), farm_id=farm_id, cycle_id=cycle_id):
         return _unauthorized()
     return AgentService.get_control_loops(str(user.id), farm_id, cycle_id, include_closed)
+
+
+@router.patch("/control-loops/{loop_id}/reschedule", response=response_schema, auth=AuthBearer())
+def reschedule_control_loop(request, loop_id: str, data: ControlLoopRescheduleSchema = Body(...)):
+    user = get_signed_in_user(request)
+    return AgentService.reschedule_control_loop(str(user.id), loop_id, data)
 
 
 @router.patch("/control-loops/{loop_id}/outcome", response=response_schema, auth=AuthBearer())

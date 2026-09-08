@@ -8,7 +8,7 @@ from datetime import datetime
 import anthropic
 
 from teramina.cycle_data.models.cycle_data_model import CycleData, ForecastData
-from teramina.cost_data.models.cost_data_model import CostData
+from teramina.cost_data.selectors import get_cycle_cost_data
 from teramina.feeding.models.feed_realization_model import FeedRealization
 from teramina.cycle.models.cycle_model import Cycle
 from teramina.pond.models.pond_model import Pond
@@ -94,7 +94,7 @@ def _build_cycle_context(cycle_id: str) -> dict:
         context["forecast_final_sr"] = forecast[-1].get("sr") or forecast[-1].get("survival_rate") if forecast else None
 
     # Cost data
-    cost_doc = CostData.objects(farm_id=cycle_id).first()
+    cost_doc = get_cycle_cost_data(cycle_id)
     if cost_doc and cost_doc.data:
         total_cost = sum(r.get("total", 0) or 0 for r in cost_doc.data)
         context["total_cost_idr"] = total_cost
@@ -284,7 +284,7 @@ def _tool_get_feeding_summary(cycle_id: str) -> dict:
 
 
 def _tool_get_economics(cycle_id: str) -> dict:
-    cost_doc = CostData.objects(farm_id=cycle_id).first()
+    cost_doc = get_cycle_cost_data(cycle_id)
     total_cost = 0
     cost_breakdown: dict = {}
     if cost_doc and cost_doc.data:

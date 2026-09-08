@@ -1,10 +1,15 @@
+from .recommendation_contract import validate_recommendation
+from teramina.cycle_data.services.cycle_state import get_cycle_state
 # pylint: disable=broad-except, too-many-locals
 
 import json
 import logging
 import os
 import uuid
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
+from bson import ObjectId
+import hashlib
+from zoneinfo import ZoneInfo
 
 import anthropic
 import requests
@@ -63,7 +68,8 @@ def _enforce_safety_disclaimer(text: str) -> str:
     return text
 
 
-SYSTEM_PROMPT = """You are Teramina's farm management assistant for shrimp aquaculture operations.
+SYSTEM_PROMPT = """For an action recommendation, return only JSON: {"recommendation": {"state": "...", "risk": "...", "action": "...", "reason": "...", "tradeoff": "...", "next_check": "what and when", "success_signal": "...", "assumptions": [], "evidence": [{"tool": "get_cycle_metrics", "source": "exact metric source", "value": 0}]}}. Fetch get_cycle_metrics for dated evidence first. Evidence must be fresh. Never portray farmer-reported outcomes as causal proof. All model suggestions remain experimental with uncalibrated uncertainty. If data is missing, request measurements instead. For other questions, return JSON {"response": "your answer", "recommendation": null}. Never emit unstructured advice.
+You are Teramina's farm management assistant for shrimp aquaculture operations.
 You help farmers understand their data, identify risks, and make better decisions.
 
 Memory:
@@ -82,11 +88,6 @@ Guidelines:
 - Be specific and data-driven. Always cite actual numbers from the data.
 - Lead with the most important insight first.
 - When recommending action, say what to do, why, and what impact to expect.
-- Every recommendation must use this exact compact format:
-  Recommendation: <action>
-  Reason: <why this action follows from the data>
-  Source: <tool name and exact metric returned; "data unavailable" if not fetched>
-  Confidence: <high|medium|low>
 - When using durable memory, include memory ref/pond/cycle when using durable memory in the Source or Reason.
 - Respond in Indonesian if the user writes in Indonesian, otherwise in English.
 - Keep responses concise — farmers read on mobile.
@@ -237,6 +238,7 @@ class AgentService:
         )
 
         final_text = ""
+        traces = []
         current_messages = claude_messages.copy()
         for _ in range(5):
             response = client.messages.create(
@@ -258,6 +260,7 @@ class AgentService:
                 for block in response.content:
                     if block.type == "tool_use":
                         result_content = _run_tool(block.name, block.input, user_id=user_id)
+                        traces.append({"tool": block.name, "result": json.loads(result_content)})
                         tool_results.append({
                             "type": "tool_result",
                             "tool_use_id": block.id,
@@ -274,12 +277,13 @@ class AgentService:
         if not final_text:
             final_text = "I wasn't able to generate a response. Please try again."
 
+        final_text, recommendations = validate_recommendation(final_text, traces, "id" if any(word in message.lower() for word in ("tambak", "pakan", "kolam")) else "en")
         final_text = _enforce_safety_disclaimer(final_text)
 
         now = datetime.utcnow().isoformat()
         msgs = list(conversation.messages)
         msgs.append({"role": "user", "content": message, "timestamp": now})
-        msgs.append({"role": "assistant", "content": final_text, "timestamp": now})
+        msgs.append({"role": "assistant", "content": final_text, "timestamp": now, "recommendations": recommendations})
         conversation.messages = msgs[-(MAX_HISTORY_TURNS * 2):]
         conversation.save()
 
@@ -289,6 +293,7 @@ class AgentService:
             payload={
                 "session_id": session_id,
                 "response": final_text,
+                "recommendations": recommendations,
                 "farm_id": conversation.farm_id,
                 "pond_id": conversation.pond_id,
                 "cycle_id": conversation.cycle_id,
@@ -414,7 +419,7 @@ class AgentService:
                 "farm_id": t.farm_id,
                 "pond_id": t.pond_id,
                 "cycle_id": t.cycle_id,
-                "due_at": t.due_at.isoformat() if t.due_at else None,
+                "due_at": t.due_at.isoformat() + "Z" if t.due_at else None,
                 "is_completed": t.is_completed,
                 "created_at": t.created_at.isoformat() if t.created_at else None,
             }
@@ -452,14 +457,51 @@ class AgentService:
             cycle = Cycle.objects(id=cycle_id).only("pond_id").first()
             pond_id = cycle.pond_id if cycle else ""
 
+        source_snapshot = getattr(data, "source_snapshot", {})
+        if data.source_type == "recommendation" and data.source_id:
+            if ObjectId.is_valid(data.source_id):
+                from teramina.feeding.models.feeding_recommendation_model import FeedingRecommendation
+                recommendation = FeedingRecommendation.objects(id=data.source_id, cycle_id=cycle_id).first()
+                if not recommendation or not verify_cycle_owner(cycle_id, user_id):
+                    return 400, DataErrorSchema(code=400, message="Owned recommendation not found")
+                source_snapshot = recommendation.result_payload
+            elif data.source_id.startswith("advisory-report:"):
+                from teramina.advisory.models.advisory_model import AdvisoryReport, AdvisoryCase
+                parts = data.source_id.split(":")
+                if len(parts) != 3 or not ObjectId.is_valid(parts[1]) or not parts[2].isdigit():
+                    return 400, DataErrorSchema(code=400, message="Invalid report action reference")
+                report = AdvisoryReport.objects(id=parts[1], user_id=user_id, status="delivered").first()
+                action_index = int(parts[2])
+                if not report or action_index >= len(report.corrective_action_plan):
+                    return 400, DataErrorSchema(code=400, message="Delivered report action not found")
+                case = AdvisoryCase.objects(id=report.case_id, user_id=user_id).first()
+                if not case or (cycle_id and cycle_id != case.cycle_id) or data.action != report.corrective_action_plan[action_index]:
+                    return 400, DataErrorSchema(code=400, message="Report action context mismatch")
+                farm_id, pond_id, cycle_id = case.farm_id, case.pond_id, case.cycle_id
+                source_snapshot = {"report_id": str(report.id), "citations": report.source_citations,
+                                   "delivered_at": report.delivered_at.isoformat() if report.delivered_at else None}
+
         next_check_at = None
         if data.next_check_at:
             try:
-                next_check_at = datetime.fromisoformat(data.next_check_at.replace("Z", "+00:00")).replace(tzinfo=None)
+                parsed_check = datetime.fromisoformat(data.next_check_at.replace("Z", "+00:00"))
+                if parsed_check.tzinfo is None:
+                    raise ValueError("Timezone required")
+                next_check_at = parsed_check.astimezone(timezone.utc).replace(tzinfo=None)
+                if next_check_at <= datetime.utcnow():
+                    raise ValueError("Future check required")
             except ValueError:
                 return 400, DataErrorSchema(code=400, message="Invalid next check time")
 
+        request_id = getattr(data, "request_id", "")
+        loop_id = ObjectId(hashlib.sha256(f"{user_id}:{request_id}".encode()).hexdigest()[:24]) if request_id else ObjectId()
+        previous = ControlLoopRecord.objects(id=loop_id, user_id=user_id).first()
+        if previous:
+            return 200, DataSuccessSchema(code=200, message="Action already recorded", payload=previous.to_dict())
         loop = ControlLoopRecord(
+            id=loop_id,
+            request_id=request_id,
+            source_snapshot=source_snapshot,
             user_id=user_id,
             farm_id=farm_id,
             pond_id=pond_id,
@@ -478,7 +520,8 @@ class AgentService:
         if not loop.action:
             return 400, DataErrorSchema(code=400, message="Action is required")
         if next_check_at:
-            task = WorkflowTask.objects.create(
+            task = WorkflowTask(
+                id=loop_id,
                 user_id=user_id,
                 farm_id=farm_id,
                 pond_id=pond_id,
@@ -489,6 +532,7 @@ class AgentService:
                 due_at=next_check_at,
                 source_alert_id=data.source_id if data.source_type == "alert" else "",
             )
+            task.save()
             loop.follow_up_task_id = str(task.id)
         loop.save()
 
@@ -513,12 +557,33 @@ class AgentService:
 
     @staticmethod
     def record_control_loop_outcome(user_id: str, loop_id: str, data) -> tuple:
+        if not ObjectId.is_valid(loop_id):
+            return 400, DataErrorSchema(code=400, message="Action not found")
         if data.outcome_status not in {"worked", "partial", "failed", "unknown"}:
             return 400, DataErrorSchema(code=400, message="Unsupported outcome status")
         loop = ControlLoopRecord.objects(id=loop_id, user_id=user_id).first()
         if not loop:
             return 400, DataErrorSchema(code=400, message="Control loop not found")
 
+        if loop.status == "closed" or (loop.outcome and loop.outcome == data.outcome.strip() and loop.outcome_status == data.outcome_status):
+            return 200, DataSuccessSchema(code=200, message="Outcome already recorded", payload=loop.to_dict())
+        if not data.outcome.strip():
+            return 400, DataErrorSchema(code=400, message="Outcome is required")
+        if data.outcome_status == "unknown":
+            loop.outcome = data.outcome.strip()
+            loop.outcome_status = "unknown"
+            loop.status = "awaiting_outcome"
+            loop.next_check_at = datetime.utcnow() + timedelta(days=1)
+            loop.save()
+            task = WorkflowTask.objects(id=loop.follow_up_task_id or loop.id, user_id=user_id).first() or WorkflowTask(
+                id=loop.id, user_id=user_id, farm_id=loop.farm_id, pond_id=loop.pond_id,
+                cycle_id=loop.cycle_id, task_type="follow_up", title=f"Recheck: {loop.action}")
+            task.due_at = loop.next_check_at
+            task.is_completed = False
+            task.save()
+            loop.follow_up_task_id = str(task.id)
+            loop.save()
+            return 200, DataSuccessSchema(code=200, message="Outcome unknown; recheck tomorrow", payload=loop.to_dict())
         loop.outcome = data.outcome.strip()
         loop.outcome_status = data.outcome_status
         loop.status = "closed"
@@ -529,18 +594,20 @@ class AgentService:
                 set__is_completed=True,
                 set__completed_at=datetime.utcnow(),
             )
-        memory = AgentMemory.objects.create(
+        memory = AgentMemory(
+            id=loop.id,
             user_id=user_id,
             farm_id=loop.farm_id,
             pond_id=loop.pond_id,
             cycle_id=loop.cycle_id,
             memory_type="event",
-            content=f"Action: {loop.action} | Outcome ({data.outcome_status}): {loop.outcome}",
+            content=f"Farmer-reported outcome; causation unverified. Action: {loop.action} | Outcome ({data.outcome_status}): {loop.outcome}",
             tags=["control_loop_outcome", data.outcome_status, loop.source_type],
             source="user_input",
             confidence=0.9,
             is_verified=True,
         )
+        memory.save()
         index_agent_memory(memory)
         loop.outcome_memory_id = str(memory.id)
         loop.save()
@@ -550,6 +617,36 @@ class AgentService:
                 set__outcome_memory_id=str(memory.id),
             )
         return 200, DataSuccessSchema(code=200, message="Outcome recorded", payload=loop.to_dict())
+
+    @staticmethod
+    def reschedule_control_loop(user_id: str, loop_id: str, data) -> tuple:
+        if not ObjectId.is_valid(loop_id):
+            return 400, DataErrorSchema(code=400, message="Action not found")
+        loop = ControlLoopRecord.objects(id=loop_id, user_id=user_id).first()
+        if not loop or loop.status == "closed":
+            return 400, DataErrorSchema(code=400, message="Open action not found")
+        try:
+            due = datetime.fromisoformat(data.next_check_at.replace("Z", "+00:00"))
+            if due.tzinfo is None:
+                raise ValueError("Timezone required")
+            due = due.astimezone(timezone.utc).replace(tzinfo=None)
+            if due <= datetime.utcnow():
+                raise ValueError("Future check required")
+        except ValueError:
+            return 400, DataErrorSchema(code=400, message="Choose a future check with timezone")
+        task_id = loop.follow_up_task_id or str(loop.id)
+        task = WorkflowTask.objects(id=task_id, user_id=user_id).first() or WorkflowTask(
+            id=task_id, user_id=user_id, farm_id=loop.farm_id, pond_id=loop.pond_id,
+            cycle_id=loop.cycle_id, task_type="follow_up", title=f"Recheck: {loop.action}")
+        task.due_at = due
+        task.is_completed = False
+        task.save()
+        loop.next_check_at = due
+        loop.follow_up_task_id = str(task.id)
+        loop.status = "awaiting_outcome"
+        loop.updated_at = datetime.utcnow()
+        loop.save()
+        return 200, DataSuccessSchema(code=200, message="Recheck rescheduled", payload=loop.to_dict())
 
     @staticmethod
     def get_memories(user_id: str, farm_id: str = "", pond_id: str = "", limit: int = 20,
@@ -892,6 +989,7 @@ class AgentService:
         )
 
         final_text = ""
+        traces = []
         current_messages = claude_messages.copy()
 
         try:
@@ -906,7 +1004,7 @@ class AgentService:
                     accumulated = ""
                     for text_delta in stream.text_stream:
                         accumulated += text_delta
-                        yield f"data: {json.dumps({'type': 'text', 'delta': text_delta})}\n\n"
+                        # Buffer recommendation text until its evidence has been validated.
                     final_msg = stream.get_final_message()
 
                 if final_msg.stop_reason == "end_turn":
@@ -919,6 +1017,7 @@ class AgentService:
                         if block.type == "tool_use":
                             yield f"data: {json.dumps({'type': 'tool_start', 'name': block.name})}\n\n"
                             result_content = _run_tool(block.name, block.input, user_id=user_id)
+                            traces.append({"tool": block.name, "result": json.loads(result_content)})
                             yield f"data: {json.dumps({'type': 'tool_done', 'name': block.name})}\n\n"
                             tool_results.append({
                                 "type": "tool_result",
@@ -938,17 +1037,20 @@ class AgentService:
         if not final_text:
             final_text = "I wasn't able to generate a response. Please try again."
 
+        final_text, recommendations = validate_recommendation(final_text, traces, "id" if any(word in message.lower() for word in ("tambak", "pakan", "kolam")) else "en")
         final_text = _enforce_safety_disclaimer(final_text)
 
         now = datetime.utcnow().isoformat()
         msgs = list(conversation.messages)
         msgs.append({"role": "user", "content": message, "timestamp": now})
-        msgs.append({"role": "assistant", "content": final_text, "timestamp": now})
+        msgs.append({"role": "assistant", "content": final_text, "timestamp": now, "recommendations": recommendations})
         conversation.messages = msgs[-(MAX_HISTORY_TURNS * 2):]
         conversation.save()
 
         done_payload = {
             "type": "done",
+            "response": final_text,
+            "recommendations": recommendations,
             "session_id": session_id,
             "farm_id": conversation.farm_id,
             "pond_id": conversation.pond_id,
@@ -994,50 +1096,23 @@ class AgentService:
                 "nh3_status": "unknown",
             }
             if pond.active_cycle_id:
-                cd = CycleData.objects(cycle_id=pond.active_cycle_id).first()
-                if cd and cd.result_data:
-                    rows = sorted(
-                        [r for r in cd.result_data if r.get("doc")],
-                        key=lambda x: x["doc"],
-                    )
-                    entry["current_doc"] = rows[-1]["doc"] if rows else None
-
-                    recent = rows[-3:]
-                    do_vals = [r.get("do_avg") for r in recent if r.get("do_avg")]
-                    temp_vals = [r.get("temp_avg") for r in recent if r.get("temp_avg")]
-                    nh3_vals = [r.get("nh3") for r in recent if r.get("nh3")]
-
-                    if do_vals:
-                        avg_do = round(sum(do_vals) / len(do_vals), 2)
-                        entry["do_avg"] = avg_do
-                        if avg_do < Constant.DO_SUITABLE_MIN:
-                            entry["do_status"] = "critical"
-                        elif avg_do < Constant.DO_OPTIMAL_MIN:
-                            entry["do_status"] = "warning"
-                        else:
-                            entry["do_status"] = "ok"
-
-                    if temp_vals:
-                        entry["temp_avg"] = round(sum(temp_vals) / len(temp_vals), 1)
-
-                    if nh3_vals:
-                        avg_nh3 = round(sum(nh3_vals) / len(nh3_vals), 3)
-                        entry["nh3"] = avg_nh3
-                        if avg_nh3 > Constant.NH3_SUITABLE_MAX * 0.8:
-                            entry["nh3_status"] = "critical"
-                        elif avg_nh3 > Constant.NH3_OPTIMAL_MAX:
-                            entry["nh3_status"] = "warning"
-                        else:
-                            entry["nh3_status"] = "ok"
-
-                    abw_rows = [(r["doc"], r["abw"]) for r in rows if r.get("abw")]
-                    if abw_rows:
-                        entry["abw_g"] = abw_rows[-1][1]
+                state = get_cycle_state(pond.active_cycle_id)
+                entry["state"] = state
+                entry["current_doc"] = state["current_doc"]
+                for key in ("do_avg", "temp_avg", "nh3"):
+                    metric = state["metrics"][key]
+                    entry[key] = metric["value"] if metric["freshness"] == "fresh" else None
+                entry["abw_g"] = state["metrics"]["abw"]["value"]
+                if entry["do_avg"] is not None:
+                    entry["do_status"] = "critical" if entry["do_avg"] < Constant.DO_SUITABLE_MIN else "warning" if entry["do_avg"] < Constant.DO_OPTIMAL_MIN else "ok"
+                if entry["nh3"] is not None:
+                    entry["nh3_status"] = "critical" if entry["nh3"] > Constant.NH3_SUITABLE_MAX * .8 else "warning" if entry["nh3"] > Constant.NH3_OPTIMAL_MAX else "ok"
 
             pond_status.append(entry)
 
         now = datetime.utcnow()
-        end_of_day = now.replace(hour=23, minute=59, second=59)
+        zone = ZoneInfo((farm.timezone if farm and isinstance(farm.timezone, str) else None) or "Asia/Jakarta")
+        end_of_day = now.replace(tzinfo=timezone.utc).astimezone(zone).replace(hour=23, minute=59, second=59).astimezone(timezone.utc).replace(tzinfo=None)
         raw_tasks = WorkflowTask.objects.filter(
             user_id=user_id, farm_id=farm_id, is_completed=False, due_at__lte=end_of_day,
         ).order_by("due_at")[:20]
@@ -1048,7 +1123,7 @@ class AgentService:
                 "title": t.title,
                 "description": t.description,
                 "pond_id": t.pond_id,
-                "due_at": t.due_at.isoformat() if t.due_at else None,
+                "due_at": t.due_at.isoformat() + "Z" if t.due_at else None,
                 "is_overdue": bool(t.due_at and t.due_at < now),
             }
             for t in raw_tasks
@@ -1068,7 +1143,8 @@ class AgentService:
             payload={
                 "farm_name": farm_name,
                 "farm_id": farm_id,
-                "as_of": now.isoformat(),
+                "as_of": now.isoformat() + "Z",
+                "timezone": zone.key,
                 "alerts": alerts_payload,
                 "ponds": pond_status,
                 "tasks": tasks_payload,

@@ -1,6 +1,9 @@
+import ActionConfirm from "components/agent-chat/action-confirm";
+import { useDashboardContextStore } from "store/dashboard-context.store";
 import { useState } from "react";
 import { useParams } from "react-router-dom";
 import {
+  Alert,
   Accordion,
   AccordionDetails,
   AccordionSummary,
@@ -41,6 +44,7 @@ const fmt = (n) => (n != null ? Number(n).toLocaleString("id-ID") : "—");
 
 const HarvestSimulator = () => {
   const { cycle_id } = useParams();
+  const context = useDashboardContextStore();
   const { setToast } = useToastStore();
 
   const [scenarioType, setScenarioType] = useState("date_range");
@@ -148,6 +152,14 @@ const HarvestSimulator = () => {
         Harvest Scenario Simulator
       </Typography>
 
+      <Alert severity="warning" sx={{ mb: 2 }}>Experimental scenarios. Sensitivity analysis does not provide probability intervals or establish an optimal harvest decision.</Alert>
+      {results?.model_evidence && (
+        <Box sx={{ mb: 2 }}>
+          <Typography variant="body2">Model: {results.model_evidence.model_version}</Typography>
+          <Typography variant="body2">Assumptions: {JSON.stringify(results.model_evidence.assumptions)}</Typography>
+          <Typography variant="body2">Source dates: {JSON.stringify(results.model_evidence.source_dates)}</Typography>
+        </Box>
+      )}
       <Grid container spacing={2}>
         {/* Left: Config panel */}
         <Grid item xs={12} md={5}>
@@ -286,6 +298,15 @@ const HarvestSimulator = () => {
               <CardContent>
                 <Box style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
                   <Typography variant="h6">Results</Typography>
+                  {resultRows.map((result, index) => (
+                    <ActionConfirm key={index} farmId={context.farm_id} pondId={context.pond_id} cycleId={cycle_id}
+                      sourceId={`harvest:${cycle_id}:${JSON.stringify(result)}`}
+                      action={`Review harvest scenario: ${result.label || `DOC ${result.doc}`}`}
+                      reason="Farmer selected an experimental harvest scenario for review"
+                      tradeoff="Waiting changes growth opportunity, cost and exposure to loss"
+                      successSignal="Recheck biological condition and current market price"
+                      snapshot={{ result, model_evidence: results.model_evidence }} />
+                  ))}
                   <Button
                     variant="outlined"
                     size="small"

@@ -18,6 +18,7 @@ class ServicePackageSchema(Schema):
 
 
 class AdvisoryCaseCreateSchema(Schema):
+    recommendation_id: str = ""
     service_package_id: Optional[str] = ""
     case_type: str
     farm_id: Optional[str] = ""

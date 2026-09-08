@@ -1,3 +1,4 @@
+from unittest.mock import patch
 from datetime import datetime, timedelta
 from types import SimpleNamespace
 
@@ -418,6 +419,7 @@ class TestAdvisoryWorkflow:
         code, other = AdvisoryService.list_cases("user-2")
         assert other.payload["cases"] == []
 
+    @patch("teramina.advisory.services.advisory_service.verify_cycle_owner", new=lambda *args: True)
     def test_user_can_list_linked_advisory_history_by_cycle(self, member_user):
         _, own_cycle = AdvisoryService.create_case(
             "member-user",
@@ -901,6 +903,7 @@ class TestAdvisoryWorkflow:
         assert empty_benchmark.payload["total_consented_case_count"] == 1
         assert empty_benchmark.payload["hatchery"]["record_count"] == 0
 
+    @patch("teramina.advisory.services.advisory_service.verify_cycle_owner", new=lambda *args: True)
     def test_admin_can_generate_internal_assistant_brief(self, admin_user):
         reference = ContentItem(
             title="Farm Failure Framework",
@@ -1174,6 +1177,10 @@ class TestBillingWorkflow:
         assert code == 200
         assert paid.payload["invoice"]["status"] == "paid"
         assert paid.payload["access_grants"][0]["access_source"] == "invoice_paid"
+        _, retried = BillingService.mark_invoice_paid(admin_user, invoice_id, CommercialInvoicePaidSchema(payment_reference="RETRY"))
+        assert retried.payload["invoice"]["payment_reference"] == "BANK-123"
+        assert ContentAccess.objects(user_id="user-1", content_id=str(item.id)).count() == 1
+
 
         code, content = ContentService.get_item(item.slug, user_id="user-1")
         assert code == 200
@@ -1254,6 +1261,7 @@ class TestCommercialSeedCommand:
         assert ServicePackage.objects.count() == 6
         assert ContentItem.objects.count() == 4
 
+    @patch("teramina.advisory.services.advisory_service.verify_cycle_owner", new=lambda *args: True)
     def test_reindex_advisory_sources_indexes_published_and_delivered_records(self, admin_user):
         _published_content("free")
         _, case_body = AdvisoryService.create_case(

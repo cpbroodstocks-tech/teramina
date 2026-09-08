@@ -9,6 +9,8 @@ Combined repository for the Teramina shrimp farming management platform.
 
 ## Current Documentation
 
+- `IMPLEMENTATION_VALIDATION.md` - trustworthy operations changes, compatibility, operator commands, and outstanding field/deployment gates.
+
 - `AGENTS.md` - engineering guidance and current architecture notes.
 - `CYBERNETIC_PRODUCT_FRAMEWORK.md` - product direction and recommendation contract.
 - `TERAMINA_COMMERCIAL_LAYER_DEV_PLAN.md` - plan for paid content, advisory workflows, manual access, and commercial reports.

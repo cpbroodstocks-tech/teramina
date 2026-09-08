@@ -150,15 +150,17 @@ export const useOverrideFeedingRecommendation = (cycle_id: string) =>
       doc,
       actual_kg,
       override_reason,
+      recommendation_id,
     }: {
       doc: number;
       actual_kg: number;
       override_reason: string;
+      recommendation_id?: string;
     }) =>
       axios
         .post(
           "/feeding/recommendation/override",
-          { actual_kg, override_reason },
+          { actual_kg, override_reason, recommendation_id },
           { params: { cycle_id, doc } }
         )
         .then((r: any) => r.payload),
@@ -216,4 +218,11 @@ export const useDownloadDummyData = () =>
       axios
         .get("/dashboard/download-dummy", { params: { start_date }, responseType: "blob" })
         .then((r: any) => r as Blob),
+  });
+
+
+export const useFeedingScenario = (cycle_id: string) =>
+  useMutation({
+    mutationFn: (data: Record<string, number>) => axios.post("/feeding/recommendation/scenarios", data, { params: { cycle_id } })
+      .then((response: any) => response.payload),
   });

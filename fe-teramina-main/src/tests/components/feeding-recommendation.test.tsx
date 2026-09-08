@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, fireEvent } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -75,6 +75,8 @@ describe("FeedingRecommendation", () => {
     const user = userEvent.setup();
     renderComponent();
     await screen.findByText("12.5");
+    expect(screen.getByRole("button", { name: /Accept/i })).toBeDisabled();
+    fireEvent.change(screen.getByLabelText(/Confirm next check/i), { target: { value: "2030-01-02T09:00" } });
     await user.click(screen.getByRole("button", { name: /Accept/i }));
     expect(mockSetToast).toHaveBeenCalledWith(
       expect.objectContaining({ variant: "success", text: "Recommendation accepted and follow-up scheduled" })
@@ -119,6 +121,7 @@ describe("FeedingRecommendation", () => {
     await user.click(screen.getByRole("button", { name: /^Override$/i }));
     await user.type(screen.getByLabelText(/Actual kg/i), "10");
     await user.type(screen.getByLabelText(/Reason/i), "Pond conditions");
+    fireEvent.change(screen.getByLabelText(/Confirm next check/i), { target: { value: "2030-01-02T09:00" } });
     await user.click(screen.getByRole("button", { name: /Submit/i }));
 
     expect(await screen.findByText("Override recorded")).toBeInTheDocument();
@@ -139,6 +142,7 @@ describe("FeedingRecommendation", () => {
     await screen.findByText("12.5");
     await user.click(screen.getByRole("button", { name: /^Override$/i }));
     await user.type(screen.getByLabelText(/Actual kg/i), "10");
+    fireEvent.change(screen.getByLabelText(/Confirm next check/i), { target: { value: "2030-01-02T09:00" } });
     await user.click(screen.getByRole("button", { name: /Submit/i }));
 
     await waitFor(() =>
@@ -147,4 +151,28 @@ describe("FeedingRecommendation", () => {
       )
     );
   });
+});
+
+it("requires explicit assumptions and keeps a hypothetical scenario separate", async () => {
+  const user = userEvent.setup();
+  const scenarioRequest = vi.fn();
+  server.use(
+    http.get("*/feeding/recommendation", () => HttpResponse.json({ payload: {
+      doc: 45, status: "needs_measurement", recommended_ration_kg: null, missing_inputs: ["abw", "population", "do_avg", "nh3"],
+    } })),
+    http.post("*/feeding/recommendation/scenarios", async ({ request }) => {
+      scenarioRequest(await request.json());
+      return HttpResponse.json({ payload: { doc: 45, id: "scenario-1", status: "assumed_scenario", recommended_ration_kg: 25 } });
+    }),
+  );
+  renderComponent();
+  await screen.findByText("Measurement needed");
+  expect(screen.getByRole("button", { name: /Generate assumed scenario/ })).toBeDisabled();
+  for (const [key, value] of Object.entries({ abw: "10", population: "100000", do_avg: "6", nh3: "0" })) {
+    await user.type(screen.getByLabelText(`Assumed ${key}`), value);
+  }
+  await user.click(screen.getByRole("button", { name: /Generate assumed scenario/ }));
+  expect(await screen.findByText("25")).toBeInTheDocument();
+  expect(scenarioRequest).toHaveBeenCalledWith({ doc: 45, abw: 10, population: 100000, do_avg: 6, nh3: 0 });
+  expect(screen.getByRole("button", { name: /^Accept$/ })).toBeDisabled();
 });

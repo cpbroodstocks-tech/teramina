@@ -17,6 +17,7 @@ from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
 
 from teramina.cost_data.models.cost_data_model import CostData
+from teramina.cost_data.selectors import delete_cycle_cost_data
 from teramina.cycle.models.cycle_model import Cycle
 from teramina.cycle_data.models.cycle_data_model import CycleData, ForecastData, ResultData
 from teramina.farm.models.farm_model import Farm
@@ -513,7 +514,7 @@ def _delete_seed_templates():
                 FeedRealization.objects(cycle_id=cycle_id).delete()
                 HarvestRecord.objects(cycle_id=cycle_id).delete()
                 HarvestRecommendation.objects(cycle_id=cycle_id).delete()
-                CostData.objects(farm_id=cycle_id).delete()
+                delete_cycle_cost_data(cycle_id)
                 cycle.delete()
             pond.delete()
         farm.delete()
@@ -573,7 +574,7 @@ class Command(BaseCommand):
                 last_updated=now,
             ).save()
             CostData(
-                farm_id=cycle_id,
+                cycle_id=cycle_id,
                 start_date=scenario_data["daily_rows"][0]["date"],
                 end_date=scenario_data["daily_rows"][-1]["date"],
                 data=scenario_data["cost_rows"],

@@ -1,3 +1,4 @@
+import ActionConfirm from "components/agent-chat/action-confirm";
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import {
@@ -375,6 +376,7 @@ export const DashboardAdvisoryDetailPage = () => {
               <Typography color="text.secondary">Submitted {item.created_at ? new Date(item.created_at).toLocaleString() : "-"}</Typography>
               <Typography variant="h6" sx={{ mt: 1 }}>Intake</Typography>
               <IntakeSummary data={item.intake_data} />
+              {item.evidence_snapshot?.captured_at && <Alert severity="info">Farm evidence captured at {item.evidence_snapshot.captured_at}. This snapshot preserves the context submitted for review.</Alert>}
               <FileList files={item.uploaded_files || []} />
               <Stack component="form" gap={1.5} onSubmit={submitFile}>
                 <Typography variant="h6">Attach Private File</Typography>
@@ -415,6 +417,14 @@ export const DashboardAdvisoryDetailPage = () => {
               <Typography>{report.executive_summary}</Typography>
               <ReportList title="Key findings" items={report.key_findings || []} />
               <ReportList title="Corrective action plan" items={report.corrective_action_plan || []} />
+              {(report.corrective_action_plan || []).map((action, index) => (
+                <Box key={index}>
+                  <Typography>{action}</Typography>
+                  <ActionConfirm farmId={item.farm_id} pondId={item.pond_id} cycleId={item.cycle_id}
+                    sourceId={`advisory-report:${report.id}:${index}`} action={action}
+                    snapshot={{ report_id: report.id, citations: report.source_citations || [] }} />
+                </Box>
+              ))}
               <CitationList citations={report.source_citations || []} />
               {report.file_url && <Button href={report.file_url} target="_blank" rel="noreferrer" variant="contained">Open Report</Button>}
             </Stack>

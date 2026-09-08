@@ -119,6 +119,8 @@ export interface ChatPayload {
 }
 
 export interface StreamEvent {
+  response?: string;
+  recommendations?: Record<string, unknown>[];
   type: "text" | "tool_start" | "tool_done" | "done" | "error";
   delta?: string;
   name?: string;

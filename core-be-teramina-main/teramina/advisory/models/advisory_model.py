@@ -58,6 +58,7 @@ class AdvisoryCase(Document):
     cycle_id = fields.StringField(default="")
     title = fields.StringField(default="")
     intake_data = fields.DictField()
+    evidence_snapshot = fields.DictField()
     uploaded_files = fields.ListField(fields.DictField())
     benchmark_consent = fields.BooleanField(default=False)
     expert_notes = fields.StringField(default="")
@@ -98,6 +99,7 @@ class AdvisoryCase(Document):
             "cycle_id": self.cycle_id,
             "title": self.title,
             "intake_data": dict(self.intake_data or {}),
+            "evidence_snapshot": self.evidence_snapshot or {},
             "uploaded_files": uploaded_files,
             "benchmark_consent": self.benchmark_consent,
             "report_id": self.report_id,
@@ -468,6 +470,7 @@ class PhaseSixRecordRevision(Document):
 
 
 class AdvisorySourceEmbedding(Document):
+    source_version = fields.StringField(default="")
     source_ref = fields.StringField(required=True, unique=True)
     source_kind = fields.StringField(choices=["content_item", "advisory_report", "expert_review"], required=True)
     source_id = fields.StringField(required=True)
@@ -499,6 +502,8 @@ class AdvisorySourceEmbedding(Document):
     def to_citation(self, score=0.0):
         return {
             "source_ref": self.source_ref,
+            "source_version": self.source_version,
+            "content_hash": self.content_hash,
             "source_kind": self.source_kind,
             "source_id": self.source_id,
             "document_id": self.source_id,

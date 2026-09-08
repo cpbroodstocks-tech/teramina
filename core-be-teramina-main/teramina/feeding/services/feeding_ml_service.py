@@ -1,7 +1,11 @@
+from teramina.harvest.models.harvest_record_model import HarvestRecord
+from teramina.scientific_validation.grouping import grouped_cycle_split
 # pylint: disable=broad-except, too-many-locals, too-many-branches, too-many-statements
 
 import logging
 import pickle
+import hashlib
+import json
 from datetime import datetime
 
 import numpy as np
@@ -78,7 +82,7 @@ class FeedingMLService:
 
             data = cycle_data.result_data
             # Only use data up to and including this doc
-            data_up_to = [r for r in data if r.get("doc") is not None and r.get("doc") <= doc]
+            data_up_to = [r for r in data if r.get("category", "historical") == "historical" and r.get("doc") is not None and r.get("doc") < doc]
             if len(data_up_to) < MIN_DATA_POINTS:
                 return None
 
@@ -92,7 +96,7 @@ class FeedingMLService:
             abw_target_at_doc = _linear_abw_target(doc)
 
             # --- ABW gap ---
-            abw_gap = (abw_current - abw_target_at_doc) if abw_current is not None else 0.0
+            abw_gap = (abw_current - abw_target_at_doc) if abw_current is not None else float("nan")
 
             # --- ADG last 7 days ---
             abw_7d = [(d, w) for d, w in abw_rows if d >= doc - 7]
@@ -133,7 +137,7 @@ class FeedingMLService:
             if latest_population is not None and initial_population:
                 sr_estimate = min(100.0, (latest_population / initial_population) * 100.0)
             else:
-                sr_estimate = 80.0  # conservative default
+                sr_estimate = float("nan")
 
             biomass_kg = None
             if abw_current is not None and initial_population:
@@ -148,9 +152,9 @@ class FeedingMLService:
             temp_vals = [r["temp_avg"] for r in recent_3d if r.get("temp_avg") is not None]
             nh3_vals = [r["nh3"] for r in recent_3d if r.get("nh3") is not None]
 
-            do_avg_3d = float(np.mean(do_vals)) if do_vals else 5.0
-            temp_avg_3d = float(np.mean(temp_vals)) if temp_vals else 28.0
-            nh3_avg_3d = float(np.mean(nh3_vals)) if nh3_vals else 0.0
+            do_avg_3d = float(np.mean(do_vals)) if do_vals else float("nan")
+            temp_avg_3d = float(np.mean(temp_vals)) if temp_vals else float("nan")
+            nh3_avg_3d = float(np.mean(nh3_vals)) if nh3_vals else float("nan")
 
             # --- Stress days last 7 days ---
             last_7d = [r for r in data_sorted if r.get("doc") is not None and r["doc"] >= doc - 6]
@@ -171,32 +175,32 @@ class FeedingMLService:
             leftover_records = FeedRealization.objects(
                 cycle_id=cycle_id,
                 doc__gte=max(1, doc - 2),
-                doc__lte=doc,
+                doc__lt=doc,
             ).only("feed_given", "feed_leftover")
             leftover_ratios = []
             for rec in leftover_records:
-                if rec.feed_given and rec.feed_given > 0:
-                    leftover_ratios.append((rec.feed_leftover or 0) / rec.feed_given)
-            leftover_ratio_avg_3d = float(np.mean(leftover_ratios)) if leftover_ratios else 0.0
+                if rec.feed_given and rec.feed_given > 0 and rec.feed_leftover is not None:
+                    leftover_ratios.append(rec.feed_leftover / rec.feed_given)
+            leftover_ratio_avg_3d = float(np.mean(leftover_ratios)) if leftover_ratios else float("nan")
 
             features = {
                 "doc": float(doc),
                 "doc_normalized": doc / 120.0,
-                "abw_current": float(abw_current) if abw_current is not None else 0.0,
+                "abw_current": float(abw_current) if abw_current is not None else float("nan"),
                 "abw_target_at_doc": float(abw_target_at_doc),
                 "abw_gap": float(abw_gap),
                 "adg_last_7d": float(adg_last_7d),
                 "sr_estimate": float(sr_estimate),
-                "biomass_kg": float(biomass_kg) if biomass_kg is not None else 0.0,
+                "biomass_kg": float(biomass_kg) if biomass_kg is not None else float("nan"),
                 "do_avg_3d": float(do_avg_3d),
                 "temp_avg_3d": float(temp_avg_3d),
                 "nh3_avg_3d": float(nh3_avg_3d),
                 "do_stress_days_7d": float(do_stress_days_7d),
                 "nh3_stress_days_7d": float(nh3_stress_days_7d),
-                "fcr_current": float(fcr_current) if fcr_current is not None else 0.0,
+                "fcr_current": float(fcr_current) if fcr_current is not None else float("nan"),
                 "leftover_ratio_avg_3d": float(leftover_ratio_avg_3d),
-                "pond_size_m2": float(pond_size_m2) if pond_size_m2 is not None else 0.0,
-                "stocking_density": float(stocking_density) if stocking_density is not None else 0.0,
+                "pond_size_m2": float(pond_size_m2) if pond_size_m2 is not None else float("nan"),
+                "stocking_density": float(stocking_density) if stocking_density is not None else float("nan"),
             }
             return features
 
@@ -218,7 +222,7 @@ class FeedingMLService:
 
         try:
             artifact = FeedingModelArtifact.objects(is_active=True).first()
-            if not artifact or not artifact.model_bytes:
+            if not artifact or not artifact.model_bytes or (artifact.metrics or {}).get("feature_contract") != "pre-decision-v2":
                 return None
 
             features = FeedingMLService.extract_features(cycle_id, doc)
@@ -234,17 +238,14 @@ class FeedingMLService:
             predicted = float(model.predict(features_array)[0])
             predicted = max(0.0, round(predicted, 2))
 
-            # Confidence: use model r2 as proxy, clamp to [0, 1]
-            r2 = (artifact.metrics or {}).get("r2", 0.5)
-            confidence = float(max(0.0, min(1.0, r2)))
-
             shap_explanation = FeedingMLService.get_shap_explanation(
                 model, features_array, feature_names
             )
 
             return {
                 "recommended_kg": predicted,
-                "confidence": confidence,
+                "evaluation_metrics": artifact.metrics,
+                "uncertainty": "uncalibrated",
                 "shap_explanation": shap_explanation,
                 "model_version": artifact.version,
             }
@@ -286,7 +287,7 @@ class FeedingMLService:
 
         try:
             # Step 1: Load all inactive (completed) cycles with sufficient data
-            completed_cycles = Cycle.objects(is_active=False)
+            completed_cycles = [c for c in Cycle.objects(is_active=False) if not c.demo_scenario]
             cycle_fcr_list = []
 
             for cycle in completed_cycles:
@@ -311,7 +312,6 @@ class FeedingMLService:
                 abw_rows = [(r["doc"], r["abw"]) for r in data_sorted if r.get("abw")]
                 if not abw_rows:
                     continue
-                last_abw = sorted(abw_rows, key=lambda x: x[0])[-1][1]
 
                 first_row = data_sorted[0]
                 initial_population = (
@@ -325,10 +325,10 @@ class FeedingMLService:
                 if not initial_population:
                     continue
 
-                pop_rows = [(r["doc"], r["population"]) for r in data_sorted if r.get("population")]
-                last_pop = sorted(pop_rows, key=lambda x: x[0])[-1][1] if pop_rows else None
-                sr = (last_pop / initial_population) if last_pop else 0.8
-                harvest_biomass = last_abw * sr * initial_population / 1000.0
+                harvest = HarvestRecord.objects(cycle_id=cycle_id).first()
+                harvest_biomass = sum(float(event.get("biomass") or 0) for event in (harvest.harvest_data or {}).values()) if harvest else 0
+                # Cohort selection needs realized harvest biomass, including partial harvests.
+                # Do not rank a crop using invented survival or remaining standing biomass.
                 if harvest_biomass <= 0:
                     continue
 
@@ -338,12 +338,19 @@ class FeedingMLService:
             if len(cycle_fcr_list) < 4:
                 return {"error": "insufficient completed cycles for training", "n_cycles": len(cycle_fcr_list)}
 
-            # Step 3: Top 25% by FCR (lowest = most efficient)
-            cycle_fcr_list.sort(key=lambda x: x[1])
-            top_n = max(1, len(cycle_fcr_list) // 4)
-            top_cycles = [cid for cid, _ in cycle_fcr_list[:top_n]]
-
-            # Step 4: Extract features and labels for each DOC >= 30
+            # Hold out complete farms; fall back to complete cycles when only one farm exists.
+            cycle_ids = sorted(cid for cid, _ in cycle_fcr_list)
+            farms = {}
+            for cycle_id in cycle_ids:
+                cycle = Cycle.objects(id=cycle_id).first()
+                pond = Pond.objects(id=cycle.pond_id).first() if cycle else None
+                farms[cycle_id] = pond.farm_id if pond else "unknown"
+            split_kind, train_cycles, test_cycles = grouped_cycle_split(farms)
+            # Select efficient examples only inside the training partition.
+            ranked = sorted((item for item in cycle_fcr_list if item[0] in train_cycles), key=lambda item: item[1])
+            selected_train = [cid for cid, _ in ranked[:max(1, len(ranked) // 4)]]
+            top_cycles = selected_train + test_cycles
+            sample_cycles = []
             X_rows = []
             y_rows = []
 
@@ -366,6 +373,7 @@ class FeedingMLService:
                     feats = FeedingMLService.extract_features(cycle_id, row_doc)
                     if feats is None:
                         continue
+                    sample_cycles.append(cycle_id)
                     X_rows.append([feats.get(f, 0.0) for f in FEATURE_NAMES])
                     y_rows.append(float(label))
 
@@ -375,12 +383,10 @@ class FeedingMLService:
             X = np.array(X_rows, dtype=float)
             y = np.array(y_rows, dtype=float)
 
-            # Step 5: Train with 80/20 split (manual, no sklearn dependency)
-            rng = np.random.default_rng(42)
-            n = len(X)
-            indices = rng.permutation(n)
-            split = int(n * 0.8)
-            train_idx, test_idx = indices[:split], indices[split:]
+            train_idx = [i for i, cid in enumerate(sample_cycles) if cid in selected_train]
+            test_idx = [i for i, cid in enumerate(sample_cycles) if cid in test_cycles]
+            if len(train_idx) < 10 or len(test_idx) < 2:
+                return {"skipped": True, "reason": "insufficient grouped evidence"}
             X_train, X_test = X[train_idx], X[test_idx]
             y_train, y_test = y[train_idx], y[test_idx]
 
@@ -404,6 +410,15 @@ class FeedingMLService:
             r2 = 1.0 - ss_res / ss_tot if ss_tot > 0 else 0.0
 
             metrics = {
+                "feature_contract": "pre-decision-v2",
+                "purpose": "historical_feeding_imitation",
+                "split_kind": split_kind,
+                "train_cycles": selected_train,
+                "test_cycles": test_cycles,
+                "dataset_fingerprint": hashlib.sha256(json.dumps([X_rows, y_rows, sample_cycles], sort_keys=True).encode()).hexdigest(),
+                "bias": float(np.mean(y_pred - y_test)),
+                "by_farm": {farm: {"mae": float(np.mean(np.abs(y_pred[[j for j, i in enumerate(test_idx) if farms[sample_cycles[i]] == farm]] - y_test[[j for j, i in enumerate(test_idx) if farms[sample_cycles[i]] == farm]])))} for farm in set(farms[cid] for cid in test_cycles) if any(farms[sample_cycles[i]] == farm for i in test_idx)},
+                "by_cycle": {cid: {"mae": float(np.mean(np.abs(y_pred[[j for j, i in enumerate(test_idx) if sample_cycles[i] == cid]] - y_test[[j for j, i in enumerate(test_idx) if sample_cycles[i] == cid]])))} for cid in test_cycles if cid in sample_cycles},
                 "rmse": rmse,
                 "mae": mae,
                 "r2": r2,
@@ -419,8 +434,7 @@ class FeedingMLService:
             model_bytes = pickle.dumps(model)
             version = datetime.utcnow().strftime("v%Y%m%d_%H%M%S")
 
-            # Step 9: Deactivate previous active artifact
-            FeedingModelArtifact.objects(is_active=True).update(set__is_active=False)
+            # Artifacts require explicit operator selection for experimental comparison.
 
             artifact = FeedingModelArtifact(
                 version=version,
@@ -428,7 +442,7 @@ class FeedingMLService:
                 feature_names=FEATURE_NAMES,
                 metrics=metrics,
                 trained_at=datetime.utcnow(),
-                is_active=True,
+                is_active=False,
             )
             artifact.save()
 

@@ -29,7 +29,7 @@ class FarmService:
     def add_farm(user_id, data: FarmDataSchema):
         """Add farm function"""
         try:
-            farm = Farm(name=data.name, location=data.location, user_id=str(user_id))
+            farm = Farm(name=data.name, location=data.location, timezone=data.timezone, user_id=str(user_id))
             farm.save()
 
             update_price_table(data.location)
@@ -54,6 +54,7 @@ class FarmService:
             Farm.objects(id=farm_id).update(
                 set__name=data.name,
                 set__location=data.location,
+                **({"set__timezone": data.timezone} if "timezone" in data.model_fields_set else {}),
                 set__last_updated=datetime.now(),
             )
             update_price_table(data.location)

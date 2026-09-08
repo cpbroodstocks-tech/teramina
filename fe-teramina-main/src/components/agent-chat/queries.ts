@@ -119,6 +119,8 @@ export const useCreateControlLoop = () => {
     cycle_id?: string;
     source_type: ControlLoop["source_type"];
     source_id?: string;
+    request_id?: string;
+    source_snapshot?: Record<string, unknown>;
     action: string;
     reason?: string;
     expected_benefit?: string;
@@ -266,3 +268,13 @@ export const createAgentSummary = (question: string, model?: string) =>
 
 export const getAgentSummaryStatus = (taskId: string) =>
   axios.get(`/agent/summary/${taskId}`).then((r: any) => r?.payload);
+
+
+export const useRescheduleControlLoop = () => {
+  const invalidate = useInvalidateControlLoops();
+  return useMutation({
+    mutationFn: ({ loopId, next_check_at }: { loopId: string; next_check_at: string }) =>
+      axios.patch(`/agent/control-loops/${loopId}/reschedule`, { next_check_at }).then((r: any) => r?.payload),
+    onSuccess: () => invalidate(),
+  });
+};

@@ -128,6 +128,7 @@ class ContentRevision(Document):
 
 
 class ContentAccess(Document):
+    invoice_id = fields.StringField(default="")
     user_id = fields.StringField(required=True)
     content_id = fields.StringField(required=True)
     access_source = fields.StringField(

@@ -10,7 +10,7 @@ from teramina.farm.models.farm_model import Farm
 from teramina.pond.models.pond_model import Pond
 from teramina.cycle.models.cycle_model import Cycle
 from teramina.cycle_data.models.cycle_data_model import CycleData
-from teramina.cost_data.models.cost_data_model import CostData
+from teramina.cost_data.selectors import get_cycle_cost_data
 from teramina.schemas.general_schema import DataSuccessSchema, DataErrorSchema
 
 from ..models.benchmark_model import (
@@ -155,7 +155,7 @@ def _extract_cycle_metrics(cycle_id: str, farm_id: str, pond_id: str,
             break
 
     # Cost per kg
-    cost_doc = CostData.objects(farm_id=cycle_id).first()
+    cost_doc = get_cycle_cost_data(cycle_id)
     cost_per_kg = None
     revenue_per_m2 = None
     if cost_doc and cost_doc.data:

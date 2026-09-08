@@ -12,7 +12,7 @@ from teramina.schemas.general_schema import DataErrorSchema, DataSuccessSchema
 from teramina.cycle_data.models.cycle_data_model import CycleData
 from ..models.feed_realization_model import FeedRealization
 from ..models.feeding_recommendation_model import FeedingRecommendation
-from ..schemas.feeding_recommendation_schema import FeedingOverrideSchema
+from ..schemas.feeding_recommendation_schema import FeedingOverrideSchema, FeedingScenarioSchema
 from ..services.feeding_recommendation_service import FeedingRecommendationService
 
 logger = logging.getLogger("teramina")
@@ -27,14 +27,18 @@ def get_recommendation(request, cycle_id: str, doc: int = None):
     user = get_signed_in_user(request)
     if not verify_cycle_owner(cycle_id, str(user.id)):
         return 401, DataErrorSchema(code=401, message="Unauthorized")
-    if doc is None:
-        cycle_data = CycleData.objects(cycle_id=cycle_id).first()
-        if cycle_data and cycle_data.result_data:
-            docs = [r.get("doc") for r in cycle_data.result_data if r.get("doc")]
-            doc = max(docs) if docs else 1
-        else:
-            doc = 1
     return FeedingRecommendationService.get_recommendation(cycle_id, doc)
+
+
+@router.post("/recommendation/scenarios", response=response_schema, auth=AuthBearer())
+def create_scenario(request, cycle_id: str, data: FeedingScenarioSchema = Body(...)):
+    user = get_signed_in_user(request)
+    if not verify_cycle_owner(cycle_id, str(user.id)):
+        return 401, DataErrorSchema(code=401, message="Unauthorized")
+    assumptions = data.model_dump(exclude_none=True, exclude={"doc", "n_rations"})
+    if not assumptions:
+        return 400, DataErrorSchema(code=400, message="Explicit assumptions required")
+    return FeedingRecommendationService.get_recommendation(cycle_id, data.doc, data.n_rations, assumptions)
 
 
 @router.post("/recommendation/override", response=response_schema, auth=AuthBearer())

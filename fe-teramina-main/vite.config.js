@@ -166,6 +166,7 @@ const CONFIG = {
     alias: ALIAS,
   },
   build: {
+    minify: "terser",
     rollupOptions: {
       output: OUTPUT,
     },

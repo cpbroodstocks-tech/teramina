@@ -15,7 +15,9 @@ class FeedingRecommendation(Document):
     model_layer = fields.StringField(default="rule_v1")  # "blind_feed"|"rule_v1"|"ml_v1"
     model_version = fields.StringField(default="1.0")
     features_used = fields.DictField()               # snapshot of inputs used
-    confidence = fields.FloatField(default=1.0)
+    confidence = fields.FloatField(null=True)
+    input_fingerprint = fields.StringField()
+    result_payload = fields.DictField()
     created_at = fields.DateTimeField(default=datetime.now)
     last_updated = fields.DateTimeField(default=datetime.now)
 
@@ -27,6 +29,7 @@ class FeedingRecommendation(Document):
 
 
 class FeedingOverride(Document):
+    recommendation_id = fields.StringField(default="")
     """Records when a farmer overrides a recommendation — used as training signal."""
     cycle_id = fields.StringField(required=True)
     doc = fields.IntField(required=True)

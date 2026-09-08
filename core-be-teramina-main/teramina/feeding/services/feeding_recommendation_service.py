@@ -1,35 +1,19 @@
 # pylint: disable=broad-except, too-many-locals, too-many-branches
-"""
-Feeding Recommendation Service
+"""Experimental feeding scenarios using dated biomass and observed appetite.
 
-Decision framing
-----------------
-Feeding is a decision under uncertainty, not a deterministic lookup.
-The system maintains two latent states that are not directly observable:
-
-  B_t — true biomass (approximated by Kalman-filtered estimates)
-  A_t — appetite (estimated from tray leftover observations)
-
-The penalty function is asymmetric:
-  • Overfeeding → convex cost (exponential): water quality degrades
-    non-linearly; an oxygen crash can wipe out a crop.
-  • Underfeeding → linear cost: growth loss proportional to deficit.
-
-The environmental risk is modelled with a sigmoid:
-  P(stress) = σ(α·FR + β/DO + γ·NH3 − intercept)
-  This captures the interaction: the same FR at DO=3 is far riskier
-  than at DO=6.
-
-Three-layer decision:
-  Layer 1  (DOC ≤ 30)   — blind_feed: biomass-unaware, early-stage schedule
-  Layer 2  (DOC > 30)   — rule_v1:   appetite + asymmetric penalty + sigmoid risk
-  Layer 3  (DOC ≥ 60,   — ml_v1:     ML model override when confidence > threshold
-            confidence > ML_CONFIDENCE_THRESHOLD)
+The environmental sigmoid and adjustment constants are uncalibrated heuristics,
+not probabilities or guarantees. ML reproduces historical feeding behavior and
+is shown only as a separate, environmentally adjusted comparison. Missing
+required measurements require explicit hypothetical assumptions.
 """
 
 import logging
 import math
+import hashlib
+import json
+from teramina.cycle_data.services.cycle_state import get_cycle_state
 from datetime import datetime
+from bson import ObjectId
 
 import numpy as np
 
@@ -45,7 +29,6 @@ from teramina.schemas.general_schema import DataSuccessSchema, DataErrorSchema
 from teramina.helpers.constant_value import Constant
 
 ML_LAYER_DOC_THRESHOLD = 60
-ML_CONFIDENCE_THRESHOLD = 0.6
 
 # Leftover thresholds for asymmetric adjustment
 LEFTOVER_HIGH_THRESHOLD = 0.15   # > 15% leftover triggers overfeeding penalty
@@ -105,48 +88,10 @@ def _get_recent_leftover_ratio(cycle_id: str, doc: int, n_days: int = 3) -> floa
     return float(np.mean(ratios)) if ratios else None
 
 
-def _get_current_metrics(cycle_id: str) -> dict:
-    """Extract current ABW, DOC, biomass, DO, temp, NH3 from CycleData."""
-    cycle_data = CycleData.objects(cycle_id=cycle_id).first()
-    metrics = {
-        "current_doc": 1,
-        "abw": None,
-        "do_avg": None,
-        "temp_avg": None,
-        "nh3": None,
-        "biomass": None,
-        "total_feed_given": 0.0,
-    }
-    if not cycle_data or not cycle_data.result_data:
-        return metrics
-
-    data = cycle_data.result_data
-    docs = [r.get("doc") for r in data if r.get("doc")]
-    if docs:
-        metrics["current_doc"] = max(docs)
-
-    abw_rows = [(r["doc"], r["abw"]) for r in data if r.get("abw")]
-    if abw_rows:
-        metrics["abw"] = sorted(abw_rows, key=lambda x: x[0])[-1][1]
-
-    recent = sorted(
-        [r for r in data if r.get("doc")],
-        key=lambda x: x["doc"],
-    )[-3:]
-    do_vals = [r["do_avg"] for r in recent if r.get("do_avg")]
-    temp_vals = [r["temp_avg"] for r in recent if r.get("temp_avg")]
-    nh3_vals = [r["nh3"] for r in recent if r.get("nh3")]
-    if do_vals:
-        metrics["do_avg"] = float(np.mean(do_vals))
-    if temp_vals:
-        metrics["temp_avg"] = float(np.mean(temp_vals))
-    if nh3_vals:
-        metrics["nh3"] = float(np.mean(nh3_vals))
-
-    metrics["total_feed_given"] = sum(
-        r.get("feed_given_kg", 0) or 0 for r in data
-    )
-    return metrics
+def _get_current_metrics(cycle_id: str, doc: int | None = None) -> dict:
+    state = get_cycle_state(cycle_id, doc=doc)
+    return {**{key: metric["value"] for key, metric in state["metrics"].items()},
+            "current_doc": state["current_doc"], "state": state}
 
 
 def _base_ration_from_formula(doc: int, abw: float | None, biomass: float | None) -> float:
@@ -279,7 +224,7 @@ def _build_adjustment_reason(
     if nh3 is not None and nh3 > Constant.NH3_OPTIMAL_MAX:
         parts.append(f"NH3 elevated ({nh3:.3f} mg/L — sigmoid penalty applied)")
     if confidence < 0.3:
-        parts.append(f"low appetite confidence ({confidence:.0%}) — conservative estimate")
+        parts.append("few feeding observations — appetite evidence is incomplete")
     if not parts:
         return "standard recommendation"
     delta_pct = (final_ration - base_ration) / base_ration * 100 if base_ration else 0
@@ -293,159 +238,83 @@ def _build_adjustment_reason(
 class FeedingRecommendationService:
 
     @staticmethod
-    def get_recommendation(cycle_id: str, doc: int, n_rations: int = 4) -> tuple:
-        """
-        Get or generate feeding recommendation for a specific DOC.
-
-        Parameters
-        ----------
-        n_rations : int
-            Number of feeding slots (1-10). Controls ration split weights.
-        """
-        try:
-            n_rations = max(1, min(n_rations, Constant.MAX_FEED_TIME))
-
-            # Return cached if exists for this DOC
-            existing = FeedingRecommendation.objects(
-                cycle_id=cycle_id, doc=doc
-            ).first()
-            if existing:
-                return 200, DataSuccessSchema(
-                    code=200,
-                    message="OK",
-                    payload={
-                        "cycle_id": cycle_id,
-                        "doc": doc,
-                        "recommended_ration_kg": existing.recommended_ration_kg,
-                        "recommended_frequency": existing.recommended_frequency,
-                        "ration_per_feeding": existing.ration_per_feeding,
-                        "adjustment_reason": existing.adjustment_reason,
-                        "model_layer": existing.model_layer,
-                        "appetite_belief": existing.features_used.get("appetite_belief"),
-                    },
-                )
-
-            metrics = _get_current_metrics(cycle_id)
-            abw = metrics.get("abw")
-            do_avg = metrics.get("do_avg")
-            nh3 = metrics.get("nh3")
-            biomass = metrics.get("biomass")
-
-            # ── Latent state estimation ───────────────────────────────────────
-            leftover_ratio = _get_recent_leftover_ratio(cycle_id, doc)
-            appetite_belief = compute_appetite_belief(cycle_id, doc)
-            appetite = appetite_belief["appetite"]
-            appetite_confidence = appetite_belief["confidence"]
-
-            # ── Layer selection ───────────────────────────────────────────────
-            if doc <= Constant.EARLY_STAGE_DOC_THRESHOLD:
-                model_layer = "blind_feed"
-            else:
-                model_layer = "rule_v1"
-
-            # ── Base ration ───────────────────────────────────────────────────
-            base_ration = _base_ration_from_formula(doc, abw, biomass)
-
-            # ── Asymmetric adjustment (appetite + leftover) ───────────────────
-            adjusted_ration = _asymmetric_ration_adjustment(
-                base_ration, appetite, leftover_ratio
-            )
-
-            # ── Sigmoid risk cap (DO + NH3 + feed-load interaction) ───────────
-            risk_mult = _sigmoid_risk_multiplier(adjusted_ration, biomass, do_avg, nh3)
-            adjusted_ration = round(adjusted_ration * risk_mult, 2)
-
-            # ── Layer 3: ML override ──────────────────────────────────────────
-            final_ration = adjusted_ration
-            final_confidence = appetite_confidence
-            final_model_version = "2.0"
-            ml_reason = None
-
-            if doc >= ML_LAYER_DOC_THRESHOLD:
-                ml_result = FeedingMLService.predict(cycle_id, doc)
-                if (
-                    ml_result is not None
-                    and ml_result.get("confidence", 0) > ML_CONFIDENCE_THRESHOLD
-                ):
-                    final_ration = ml_result["recommended_kg"]
-                    final_confidence = ml_result["confidence"]
-                    final_model_version = ml_result.get("model_version", "ml")
-                    model_layer = "ml_v1"
-                    ml_reason = ml_result.get("shap_explanation", "")
-
-            # ── Ration split ──────────────────────────────────────────────────
-            weights = _feeding_time_weights(n_rations)
-            ration_per_feeding = [round(final_ration * w, 3) for w in weights]
-
-            # ── Reason string ─────────────────────────────────────────────────
-            if model_layer == "ml_v1":
-                reason = f"ML model ({final_model_version})"
-                if ml_reason:
-                    reason += f": {ml_reason}"
-            else:
-                reason = _build_adjustment_reason(
-                    base_ration, final_ration, leftover_ratio,
-                    do_avg, nh3, appetite, appetite_confidence,
-                )
-
-            features = {
-                "abw_g": abw,
-                "do_avg_3d": do_avg,
-                "temp_avg_3d": metrics.get("temp_avg"),
-                "nh3_avg_3d": nh3,
-                "leftover_ratio_3d": leftover_ratio,
-                "biomass_kg": biomass,
-                "appetite_belief": {
-                    "appetite": appetite,
-                    "confidence": appetite_confidence,
-                    "n_observations": appetite_belief["n_observations"],
-                },
-                "risk_multiplier": risk_mult,
-                "base_ration_kg": base_ration,
-            }
-
-            FeedingRecommendation(
-                cycle_id=cycle_id,
-                doc=doc,
-                recommended_ration_kg=final_ration,
-                recommended_frequency=n_rations,
-                ration_per_feeding=ration_per_feeding,
-                adjustment_reason=reason,
-                model_layer=model_layer,
-                model_version=final_model_version,
-                confidence=final_confidence,
-                features_used=features,
-            ).save()
-
-            return 200, DataSuccessSchema(
-                code=200,
-                message="OK",
-                payload={
-                    "cycle_id": cycle_id,
-                    "doc": doc,
-                    "recommended_ration_kg": final_ration,
-                    "recommended_frequency": n_rations,
-                    "ration_per_feeding": ration_per_feeding,
-                    "adjustment_reason": reason,
-                    "model_layer": model_layer,
-                    "appetite_belief": {
-                        "appetite": appetite,
-                        "confidence": appetite_confidence,
-                    },
-                },
-            )
-        except Exception as exc:
-            logger.exception(
-                "Recommendation error for cycle %s DOC %s: %s", cycle_id, doc, exc
-            )
-            return 400, DataErrorSchema(code=400, message=str(exc))
+    def get_recommendation(cycle_id: str, doc: int | None = None, n_rations: int = 4, assumptions=None) -> tuple:
+        metrics = _get_current_metrics(cycle_id, doc)
+        state = metrics["state"]
+        doc = doc or state["current_doc"] or 1
+        assumptions = assumptions or {}
+        inputs = {key: dict(value) for key, value in state["metrics"].items()}
+        for key, value in assumptions.items():
+            inputs[key] = {"value": value, "unit": inputs[key]["unit"], "provenance": "assumed",
+                           "freshness": "assumed", "source": "explicit_scenario_input", "observed_at": None}
+        required = ("abw", "population", "do_avg", "nh3")
+        missing = [key for key in required if inputs[key]["value"] is None or inputs[key]["freshness"] not in {"fresh", "assumed"}]
+        base_payload = {"cycle_id": cycle_id, "doc": doc, "input_snapshot": inputs,
+                        "data_quality": state["data_quality"], "decision_cutoff": state["cutoff"],
+                        "assumptions": assumptions, "uncertainty": "uncalibrated",
+                        "experimental": True, "missing_inputs": missing}
+        if missing:
+            return 200, DataSuccessSchema(code=200, message="Measurements required", payload={
+                **base_payload, "status": "needs_measurement", "recommended_ration_kg": None,
+                "adjustment_reason": "Measure or explicitly supply scenario assumptions for: " + ", ".join(missing)})
+        abw, population, do_avg, nh3 = [inputs[key]["value"] for key in required]
+        biomass = abw * population / 1000
+        if biomass <= 0:
+            return 200, DataSuccessSchema(code=200, message="No living biomass", payload={
+                **base_payload, "status": "needs_measurement", "recommended_ration_kg": None,
+                "adjustment_reason": "Confirm positive living biomass before generating a feeding scenario"})
+        inputs["biomass"] = {"value": biomass, "unit": "kg", "provenance": "derived",
+                             "inputs": [inputs["abw"], inputs["population"]]}
+        n_rations = max(1, min(n_rations, Constant.MAX_FEED_TIME))
+        appetite_belief = compute_appetite_belief(cycle_id, doc)
+        leftover = _get_recent_leftover_ratio(cycle_id, doc)
+        ml_result = FeedingMLService.predict(cycle_id, doc) if doc >= ML_LAYER_DOC_THRESHOLD and not assumptions else None
+        snapshot = {"inputs": inputs, "doc": doc, "cutoff": state["cutoff"], "n_rations": n_rations,
+                    "appetite": appetite_belief, "leftover": leftover, "ml": ml_result, "version": "3.0"}
+        fingerprint = hashlib.sha256(json.dumps(snapshot, sort_keys=True, default=str).encode()).hexdigest()
+        existing = FeedingRecommendation.objects(cycle_id=cycle_id, input_fingerprint=fingerprint).first()
+        if existing:
+            return 200, DataSuccessSchema(code=200, message="OK", payload={**existing.result_payload, "id": str(existing.id)})
+        base = _base_ration_from_formula(doc, abw, biomass)
+        candidate = _asymmetric_ration_adjustment(base, appetite_belief["appetite"], leftover)
+        risk_mult = _sigmoid_risk_multiplier(candidate, biomass, do_avg, nh3)
+        final = round(candidate * risk_mult, 2)
+        comparison = None
+        if ml_result:
+            ml_candidate = ml_result["recommended_kg"]
+            comparison = {**ml_result, "recommended_kg": round(ml_candidate * _sigmoid_risk_multiplier(ml_candidate, biomass, do_avg, nh3), 2),
+                          "label": "Experimental historical-behavior comparison", "uncertainty": "uncalibrated"}
+        slots = [round(final * w, 3) for w in _feeding_time_weights(n_rations)]
+        slots[-1] = round(final - sum(slots[:-1]), 3)
+        reason = _build_adjustment_reason(base, final, leftover, do_avg, nh3, appetite_belief["appetite"], appetite_belief["confidence"])
+        payload = {**base_payload, "status": "assumed_scenario" if assumptions else "experimental_suggestion",
+                   "recommended_ration_kg": final, "recommended_frequency": n_rations, "ration_per_feeding": slots,
+                   "adjustment_reason": reason, "model_layer": "rule_v1", "model_version": "3.0",
+                   "appetite_belief": {"appetite": appetite_belief["appetite"], "n_observations": appetite_belief["n_observations"]},
+                   "observation_completeness": appetite_belief["n_observations"] / 7,
+                   "environmental_multiplier": risk_mult, "ml_comparison": comparison,
+                   "generated_at": datetime.utcnow().isoformat() + "Z", "input_fingerprint": fingerprint}
+        rec = FeedingRecommendation(id=ObjectId(fingerprint[:24]), cycle_id=cycle_id, doc=doc, recommended_ration_kg=final,
+                                    recommended_frequency=n_rations, ration_per_feeding=slots,
+                                    adjustment_reason=reason, model_version="3.0", confidence=None,
+                                    features_used=snapshot, input_fingerprint=fingerprint, result_payload=payload)
+        rec.save()
+        logger.info("feeding_result_generated cycle=%s status=%s", cycle_id, payload["status"])
+        return 200, DataSuccessSchema(code=200, message="OK", payload={**payload, "id": str(rec.id)})
 
     @staticmethod
     def record_override(cycle_id: str, doc: int, data) -> tuple:
         """Log a farmer override — used as training signal for Layer 3."""
         try:
-            rec = FeedingRecommendation.objects(cycle_id=cycle_id, doc=doc).first()
+            recommendation_id = getattr(data, "recommendation_id", "")
+            if recommendation_id:
+                rec = FeedingRecommendation.objects(id=recommendation_id, cycle_id=cycle_id, doc=doc).first()
+                if not rec:
+                    return 400, DataErrorSchema(code=400, message="Recommendation not found in this cycle and DOC")
+            else:
+                rec = FeedingRecommendation.objects(cycle_id=cycle_id, doc=doc).order_by("-created_at").first()
             FeedingOverride(
+                recommendation_id=str(rec.id) if rec else "",
                 cycle_id=cycle_id,
                 doc=doc,
                 recommended_kg=rec.recommended_ration_kg if rec else None,
@@ -468,6 +337,9 @@ class FeedingRecommendationService:
         ).order_by("-doc").limit(30)
         payload = [
             {
+                "id": str(r.id),
+                "status": "historical_result",
+                "provenance": r.result_payload or {"status": "legacy", "uncertainty": "unknown"},
                 "doc": r.doc,
                 "recommended_ration_kg": r.recommended_ration_kg,
                 "adjustment_reason": r.adjustment_reason,

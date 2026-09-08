@@ -12,6 +12,7 @@ from types import SimpleNamespace
 # conftest.py handles Django setup and heavy-dep mocking
 
 from teramina.harvest.services.harvest_service import HarvestService
+from teramina.harvest.services.harvest_scenario_service import HarvestScenarioService
 from teramina.harvest.schemas.harvest_schema import HarvestDataSchema
 
 
@@ -29,6 +30,31 @@ def _single_final(doc=80, biomass=1000.0, revenue=50_000_000):
     d = _empty_harvest_data()
     d["final"] = {"doc": doc, "biomass": biomass, "revenue": revenue}
     return d
+
+
+def test_scenario_presets_use_non_prescriptive_model_wording():
+    forecast = {
+        50: {"abw": 10, "biomass": 100, "sr": 80},
+        57: {"abw": 11, "biomass": 120, "sr": 79},
+        64: {"abw": 12, "biomass": 140, "sr": 78},
+        71: {"abw": 13, "biomass": 500, "sr": 77},
+    }
+    with (
+        patch(
+            "teramina.harvest.services.harvest_scenario_service._build_forecast_lookup",
+            return_value=forecast,
+        ),
+        patch(
+            "teramina.harvest.services.harvest_scenario_service._get_current_doc_and_cost",
+            return_value=(50, 1_000_000, 10_000),
+        ),
+    ):
+        status, response = HarvestScenarioService.get_presets("cycle-1", "user-1")
+
+    labels = [preset["label"] for preset in response.payload["presets"]]
+    assert status == 200
+    assert "Experimental modeled scenario (DOC 71)" in labels
+    assert all("Optimal" not in label for label in labels)
 
 
 @pytest.fixture()

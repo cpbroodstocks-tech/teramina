@@ -1,18 +1,21 @@
 import copy
+from itertools import combinations
+
 import pandas as pd
 import numpy as np
-from scipy.interpolate import CubicSpline, interp1d
+from scipy.interpolate import interp1d
 
 # from .weight.weight_kalman import WeightKalman
 from .weight.weight_adg import Growth
 from .biomass.biomass_formula_based_adg import Biomass
 
 from ..helpers.constant_value import Constant
-from ..helpers.utils import combinate
-
-
 class Optimization:
     """Optimization service"""
+
+    PARTIAL_HARVEST_FRACTION = 0.25
+    HARVEST_DECISION_INTERVAL_DAYS = 7
+    HARVEST_SEARCH_WINDOW_DAYS = 60
 
     def __init__(
         self, historical_df: pd.DataFrame, forecast_df: pd.DataFrame, **kwargs
@@ -156,53 +159,105 @@ class Optimization:
         return forecast_wt, forecasting.get_population_values()
 
     def __set_price_function(self):
-        price_data = np.append([[0, 0]], self.price_array, axis=0)
-        f_price = CubicSpline(price_data[:, 0], price_data[:, 1])
-        return f_price
+        price_data = np.asarray(self.price_array, dtype=float)
+        price_data = price_data[np.argsort(price_data[:, 0])]
+        return interp1d(
+            price_data[:, 0],
+            price_data[:, 1],
+            bounds_error=False,
+            fill_value=0,
+        )
+
+    def __generate_candidate_populations(self, t_harvest):
+        """Build feasible harvest quantities and post-harvest populations.
+
+        Non-terminal harvests use a fixed, auditable fraction of the living
+        population. The final event harvests every remaining animal. Forecast
+        survival is applied to the population remaining after each harvest.
+        """
+        total_combination, total_observation = t_harvest.shape
+        if total_observation == 0:
+            empty = np.zeros((total_combination, 0), dtype=float)
+            return empty, empty.copy()
+
+        matrix_population = np.zeros(
+            (total_combination, total_observation), dtype=float
+        )
+        matrix_harvest = np.zeros_like(matrix_population)
+        remaining_population = np.full(
+            total_combination, float(self.forecast_population[0])
+        )
+        future_events = np.flip(
+            np.cumsum(np.flip(t_harvest, axis=1), axis=1), axis=1
+        )
+
+        for day in range(total_observation):
+            if day:
+                previous_forecast = self.forecast_population[day - 1]
+                survival_ratio = (
+                    self.forecast_population[day] / previous_forecast
+                    if previous_forecast > 0
+                    else 0
+                )
+                remaining_population *= np.clip(survival_ratio, 0, 1)
+
+            event_today = t_harvest[:, day].astype(bool)
+            terminal_event = event_today & (future_events[:, day] == 1)
+            partial_event = event_today & ~terminal_event
+
+            harvest_population = np.zeros(total_combination, dtype=float)
+            harvest_population[partial_event] = (
+                remaining_population[partial_event]
+                * self.PARTIAL_HARVEST_FRACTION
+            )
+            harvest_population[terminal_event] = remaining_population[terminal_event]
+
+            remaining_population -= harvest_population
+            matrix_harvest[:, day] = harvest_population
+            matrix_population[:, day] = remaining_population
+
+        return matrix_population, matrix_harvest
+
+    def __generate_harvest_schedules(self, total_observation):
+        """Return a bounded, deterministic matrix of candidate harvest dates."""
+        event_count = max(
+            0,
+            Constant.MAX_PARTIAL_HARVEST
+            - len(self.historical_population_config["ph"]),
+        )
+        if total_observation <= 0 or event_count == 0:
+            return np.zeros((1, max(total_observation, 0)), dtype=int)
+
+        search_start = max(
+            0, total_observation - self.HARVEST_SEARCH_WINDOW_DAYS
+        )
+        candidate_days = list(
+            range(
+                search_start,
+                total_observation,
+                self.HARVEST_DECISION_INTERVAL_DAYS,
+            )
+        )
+        if candidate_days[-1] != total_observation - 1:
+            candidate_days.append(total_observation - 1)
+
+        if len(candidate_days) < event_count:
+            candidate_days = list(range(search_start, total_observation))
+        event_count = min(event_count, len(candidate_days))
+        schedules = list(combinations(candidate_days, event_count))
+        result = np.zeros((len(schedules), total_observation), dtype=int)
+        result[np.arange(len(schedules))[:, None], schedules] = 1
+        return result
 
     def generate_required_matrices(self, max_doc=Constant.MAX_DOC):
         """generate required matrices"""
         docfinal = self.historical_population_config["doc_final"]
         total_observation = max_doc - docfinal
-        if total_observation > 60:
-            # generate the harvested combination matrix
-            t_harvest = combinate(
-                60,
-                Constant.MAX_PARTIAL_HARVEST
-                - len(self.historical_population_config["ph"]),
-            )
+        t_harvest = self.__generate_harvest_schedules(total_observation)
 
-            # combined with forecasted data that under doc 60
-            t_harvest = np.concatenate(
-                (np.zeros((t_harvest.shape[0], total_observation - 60)), t_harvest),
-                axis=1,
-            )
-        else:
-            # set total forecasted data that will be observed tobe zero
-            # means there is no any actions when doc < 60
-            achieved = False
-            while not achieved:
-                try:
-                    t_harvest = combinate(
-                        total_observation,
-                        Constant.MAX_PARTIAL_HARVEST
-                        - len(self.historical_population_config["ph"]),
-                    )
-
-                    achieved = True
-                except IndexError:
-                    t_harvest = combinate(total_observation, total_observation)
-                    achieved = True
-
-        # define population of forecasted matrix
-        # genearate matrix forecast population based on t_harvest
-        # print(t_harvest.shape, self.forecast_population)
-        matrix_forecast_population = np.full_like(t_harvest, self.forecast_population)
-        # generate the percentage value and then multiply it with forecast population
-        matrix_forecast_ph = (
-            matrix_forecast_population * np.random.rand(*t_harvest.shape) * t_harvest
+        matrix_forecast_population, matrix_forecast_ph = (
+            self.__generate_candidate_populations(t_harvest)
         )
-        cumsum_matrix_forecast_ph = np.cumsum(matrix_forecast_ph, axis=1)
 
         historical_ph = np.zeros(docfinal)
         if self.historical_population_config["partial_doc"]:
@@ -213,11 +268,10 @@ class Optimization:
         matrix_population_combined = np.concatenate(
             (
                 np.full((t_harvest.shape[0], docfinal), self.historical_population),
-                matrix_forecast_population - cumsum_matrix_forecast_ph,
+                matrix_forecast_population,
             ),
             axis=1,
         )
-        matrix_population_combined[matrix_population_combined < 0] = 0
 
         matrix_ph = np.concatenate(
             (
@@ -226,9 +280,10 @@ class Optimization:
             ),
             axis=1,
         )
-        matrix_ph[matrix_population_combined == 0] = 0
-
-        matrix_wt = np.tile(self.combined_wt, (t_harvest.shape[0], 1))
+        matrix_wt = np.tile(
+            self.combined_wt[: docfinal + total_observation],
+            (t_harvest.shape[0], 1),
+        )
 
         # get matrix biomass
         matrix_biomass = (matrix_wt * matrix_population_combined) / 1000
@@ -259,7 +314,7 @@ class Optimization:
         matrix_size = 1000 / matrix_wt
 
         # get matrix price
-        matrix_price = f_price(matrix_size)
+        matrix_price = np.maximum(f_price(matrix_size), 0)
 
         # revenue
         matrix_revenue = matrix_harvested_biomass * matrix_price
@@ -340,22 +395,23 @@ class Optimization:
         )
 
         # total energy cost
+        activity = (matrix_biomass > 0) | (matrix_harvested_biomass > 0)
         matrix_energy = np.tile(
             np.ones(length_cycle) * np.mean(self.cost_config["energy_cost"]) * 820 * 24,
             (total_combination, 1),
-        )
+        ) * activity
 
         # total probiotics cost
         matrix_probiotics = np.tile(
             np.ones(length_cycle) * np.mean(self.cost_config["probiotics_cost"]),
             (total_combination, 1),
-        )
+        ) * activity
 
         # total labor cost
         matrix_labor = np.tile(
             np.ones(length_cycle) * np.mean(self.cost_config["labor_cost"]),
             (total_combination, 1),
-        )
+        ) * activity
 
         # total bonus
         matrix_bonus = matrix_harvested_biomass * np.mean(self.cost_config["bonus"])
@@ -374,7 +430,7 @@ class Optimization:
         matrix_other = np.tile(
             np.ones(length_cycle) * np.mean(self.cost_config["other"]),
             (total_combination, 1),
-        )
+        ) * activity
 
         # total daily cost
         matrix_day_cost = (
@@ -420,7 +476,9 @@ class Optimization:
         # Get index of max profit
         max_index = np.argmax(np.sum(matrix_revenue - daily_cost, axis=1))
 
-        # Get the PH and related amounts for the row with max profit
+        # Persist and expose harvest quantities in the platform's canonical kg unit.
         selected_ph = matrix_ph[max_index]
+        selected_harvested_biomass = matrix_harvested_biomass[max_index]
+        selected = selected_ph != 0
 
-        return selected_ph[selected_ph != 0], matrix_doc[max_index, selected_ph != 0]
+        return selected_harvested_biomass[selected], matrix_doc[max_index, selected]

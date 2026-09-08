@@ -1,4 +1,6 @@
 import copy
+from datetime import datetime
+
 import numpy as np
 
 from teramina.harvest.models.harvest_recommendation_model import HarvestRecommendation
@@ -58,11 +60,28 @@ def parse_harvest_data_simulation(data: dict) -> dict:
     return parse_harvest_data(doc_data, harvest_data, final_doc, final_harvest)
 
 
-def update_harvest_recommendation_table(cycle_id, harvest_data):
+def update_harvest_recommendation_table(cycle_id, harvest_data, provenance=None):
     """updater for harvest recommendation table"""
+    provenance = provenance or {}
+    generated_at = datetime.now()
     harvest_object = HarvestRecommendation.objects(cycle_id=cycle_id).first()
     if harvest_object:
         harvest_object.harvest_data = harvest_data
+        harvest_object.model_version = provenance.get("model_version", "")
+        harvest_object.input_snapshot = provenance.get("input_snapshot", {})
+        harvest_object.assumptions = provenance.get("assumptions", {})
+        harvest_object.source_dates = provenance.get("source_dates", {})
+        harvest_object.generated_at = generated_at
+        harvest_object.last_updated = generated_at
         harvest_object.save()
     else:
-        HarvestRecommendation(cycle_id=cycle_id, harvest_data=harvest_data).save()
+        HarvestRecommendation(
+            cycle_id=cycle_id,
+            harvest_data=harvest_data,
+            model_version=provenance.get("model_version", ""),
+            input_snapshot=provenance.get("input_snapshot", {}),
+            assumptions=provenance.get("assumptions", {}),
+            source_dates=provenance.get("source_dates", {}),
+            generated_at=generated_at,
+            last_updated=generated_at,
+        ).save()

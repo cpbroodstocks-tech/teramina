@@ -10,6 +10,7 @@ import pandas as pd
 from mongoengine.errors import ValidationError
 
 from ..cost_data.models.cost_data_model import CostData
+from ..cost_data.selectors import delete_cycle_cost_data, get_cycle_cost_data
 from ..cycle.models.cycle_model import Cycle
 from ..cycle_data.models.cycle_data_model import CycleData, ForecastData, ResultData
 from ..dashboard.services.readiness import is_dashboard_ready_cycle
@@ -118,7 +119,7 @@ class DataSeeder:
             FeedRealization.objects(cycle_id=cycle_id).delete()
             HarvestRecord.objects(cycle_id=cycle_id).delete()
             HarvestRecommendation.objects(cycle_id=cycle_id).delete()
-            CostData.objects(farm_id=cycle_id).delete()
+            delete_cycle_cost_data(cycle_id)
             cycle.delete()
         pond.delete()
 
@@ -172,7 +173,7 @@ class DataSeeder:
                 last_updated=now,
             ).save()
 
-        source_cost = CostData.objects(farm_id=str(source_cycle.id)).first()
+        source_cost = get_cycle_cost_data(str(source_cycle.id))
         if source_cost:
             cost_rows = copy.deepcopy(source_cost.data or [])
             for row in cost_rows:
@@ -185,7 +186,7 @@ class DataSeeder:
                 except (TypeError, ValueError):
                     pass
             CostData(
-                farm_id=cycle_id,
+                cycle_id=cycle_id,
                 start_date=cycle_rows[0]["date"],
                 end_date=cycle_rows[-1]["date"],
                 data=cost_rows,

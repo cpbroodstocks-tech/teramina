@@ -351,11 +351,15 @@ class TestGetTodaySummary:
             patch("teramina.agent.services.agent_service.Farm") as MockFarm,
             patch("teramina.agent.services.agent_service.Pond") as MockPond,
             patch("teramina.agent.services.agent_service.CycleData") as MockCD,
+            patch("teramina.agent.services.agent_service.get_cycle_state") as state_reader,
         ):
             MockFarm.objects.return_value.first.return_value = farm
             MockPond.objects.return_value = [pond]
             MockCD.objects.return_value.first.return_value = cd
 
+            from teramina.cycle_data.services.cycle_state import build_cycle_state
+            state_reader.return_value = build_cycle_state(cd.result_data, cycle_id=CYCLE_ID,
+                start_date=datetime.utcnow() - timedelta(days=9))
             status, response = AgentService.get_today_summary(USER_ID, FARM_ID)
 
         assert status == 200
@@ -416,7 +420,7 @@ class TestControlLoop:
                 source_id=str(alert.id),
                 action="Turn on backup aerator",
                 expected_benefit="Restore dissolved oxygen",
-                next_check_at=(datetime.utcnow() + timedelta(hours=2)).isoformat(),
+                next_check_at=(datetime.utcnow() + timedelta(hours=2)).isoformat() + "Z",
                 success_signal="DO above 5 mg/L",
             ),
         )

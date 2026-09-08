@@ -19,6 +19,7 @@ from teramina.cycle_data.services.data_validator import validate_cycle_data
 from teramina.feeding.models.feed_realization_model import FeedRealization
 from teramina.harvest.models.harvest_record_model import HarvestRecord
 from teramina.cost_data.models.cost_data_model import CostData
+from teramina.cost_data.selectors import get_cycle_cost_data
 from teramina.pond.models.pond_model import Pond
 from teramina.schemas.general_schema import DataSuccessSchema, DataErrorSchema
 
@@ -988,7 +989,7 @@ class SheetService:
             rows = rows_by_tab[TAB_COST]
             inserted = updated = deleted = skipped = rejected = 0
 
-            cost_doc = CostData.objects(farm_id=cycle_id).first()
+            cost_doc = get_cycle_cost_data(cycle_id, model=CostData)
             existing_key_to_index = {}
             if cost_doc and cost_doc.data:
                 existing_key_to_index = {
@@ -1071,7 +1072,7 @@ class SheetService:
                     cost_doc.save()
                 else:
                     CostData(
-                        farm_id=cycle_id,
+                        cycle_id=cycle_id,
                         data=new_costs,
                         last_updated=datetime.utcnow(),
                     ).save()

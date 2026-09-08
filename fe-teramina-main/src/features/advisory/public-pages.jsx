@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import {
   Alert,
   Box,
@@ -165,13 +165,14 @@ export const ServicesPage = () => {
 
 export const AdvisoryIntakePage = () => {
   const { service_slug = "" } = useParams();
+  const [searchParams] = useSearchParams();
   const { data: apiPackage } = useServicePackage(service_slug);
   const fallbackPackage = servicePackageFallbacks.find((pkg) => pkg.slug === service_slug) || servicePackageFallbacks[0];
   const servicePackage = apiPackage || fallbackPackage;
   const token = localStorage.getItem("authentication");
   const { data: farms = [] } = useFarmHierarchy(false, !!token);
   const [submittedCase, setSubmittedCase] = useState(null);
-  const [form, setForm] = useState(() => buildInitialForm(servicePackage));
+  const [form, setForm] = useState(() => ({ ...buildInitialForm(servicePackage), ...Object.fromEntries(["farm_id", "pond_id", "cycle_id"].filter((key) => searchParams.has(key)).map((key) => [key, searchParams.get(key)])) }));
   const { mutateAsync, isPending, isError } = useCreateAdvisoryCase();
 
   const caseType = useMemo(
@@ -204,6 +205,7 @@ export const AdvisoryIntakePage = () => {
       farm_id: form.farm_id,
       pond_id: form.pond_id,
       cycle_id: form.cycle_id,
+      recommendation_id: searchParams.get("recommendation_id") || "",
       title: form.title,
       intake_data: intakeData,
       uploaded_files: [],

@@ -6,6 +6,7 @@ from mongoengine import Document, fields, QuerySetManager
 class Farm(Document):
     name = fields.StringField()
     location = fields.StringField()
+    timezone = fields.StringField(default="Asia/Jakarta")
     user_id = fields.StringField()
     demo_bundle_version = fields.StringField(default="")
     archived_at = fields.DateTimeField()
@@ -24,6 +25,7 @@ class Farm(Document):
             "id": str(self.id),
             "name": self.name,
             "location": self.location,
+            "timezone": self.timezone,
             "user_id": self.user_id,
             "demo_bundle_version": self.demo_bundle_version,
             "archived_at": self.archived_at,

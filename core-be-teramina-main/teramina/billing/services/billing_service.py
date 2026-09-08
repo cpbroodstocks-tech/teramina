@@ -1,3 +1,5 @@
+import hashlib
+from bson import ObjectId
 from datetime import datetime
 
 from mongoengine.errors import NotUniqueError, ValidationError
@@ -71,6 +73,9 @@ class BillingService:
         if invoice.status == "cancelled":
             return 400, DataErrorSchema(code=400, message="Cancelled invoices cannot be paid")
 
+        if invoice.status == "paid":
+            grants = BillingService._grant_invoice_content_access(invoice)
+            return 200, DataSuccessSchema(code=200, message="Invoice already paid", payload={"invoice": invoice.to_dict(), "access_grants": grants})
         invoice.status = "paid"
         invoice.paid_at = data.paid_at or datetime.now()
         invoice.payment_method = data.payment_method or invoice.payment_method
@@ -118,14 +123,21 @@ class BillingService:
         for content_id in invoice.content_ids or []:
             if not ContentItem.objects(id=content_id).first():
                 continue
+            grant_id = ObjectId(hashlib.sha256(f"invoice:{invoice.id}:{content_id}".encode()).hexdigest()[:24])
+            invoice_grant = ContentAccess.objects(id=grant_id).first()
+            if invoice_grant:
+                grants.append(invoice_grant.to_dict())
+                continue
             existing = ContentAccess.objects(
                 user_id=invoice.user_id,
                 content_id=content_id,
             ).order_by("-created_at").first()
-            if existing and existing.is_valid():
+            if existing and (existing.is_valid()):
                 grants.append(existing.to_dict())
                 continue
             access = ContentAccess(
+                id=grant_id,
+                invoice_id=str(invoice.id),
                 user_id=invoice.user_id,
                 content_id=content_id,
                 access_source="invoice_paid",

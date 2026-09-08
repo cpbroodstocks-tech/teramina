@@ -1,3 +1,10 @@
+from teramina.cycle.models.cycle_model import Cycle
+from teramina.pond.models.pond_model import Pond
+from bson import ObjectId
+from teramina.cycle_data.services.cycle_state import get_cycle_state
+from teramina.helpers.ownership import verify_cycle_owner
+from teramina.feeding.models.feeding_recommendation_model import FeedingRecommendation
+from teramina.agent.models.agent_model import ControlLoopRecord
 import os
 from datetime import datetime
 from uuid import uuid4
@@ -198,6 +205,28 @@ class AdvisoryService:
         if package_id and not ServicePackage.objects(id=package_id, is_active=True).first():
             return 400, DataErrorSchema(code=400, message="Service package is not available")
 
+        evidence_snapshot = {}
+        if data.cycle_id:
+            if not verify_cycle_owner(data.cycle_id, user_id):
+                return 401, DataErrorSchema(code=401, message="Unauthorized cycle")
+            cycle = Cycle.objects(id=data.cycle_id).first() if ObjectId.is_valid(data.cycle_id) else None
+            pond = Pond.objects(id=cycle.pond_id).first() if cycle else None
+            if pond:
+                if (data.pond_id and data.pond_id != str(pond.id)) or (data.farm_id and data.farm_id != pond.farm_id):
+                    return 400, DataErrorSchema(code=400, message="Farm/pond/cycle context does not match")
+                data.pond_id = str(pond.id)
+                data.farm_id = pond.farm_id
+            evidence_snapshot = {"state": get_cycle_state(data.cycle_id), "captured_at": datetime.now().isoformat(),
+                                 "open_actions": [loop.to_dict() for loop in ControlLoopRecord.objects(
+                                     user_id=user_id, cycle_id=data.cycle_id, status__ne="closed")]}
+            recommendation_id = getattr(data, "recommendation_id", "")
+            if recommendation_id:
+                recommendation = FeedingRecommendation.objects(id=recommendation_id, cycle_id=data.cycle_id).first()
+                if not recommendation:
+                    return 400, DataErrorSchema(code=400, message="Scenario not found in this cycle")
+                evidence_snapshot["scenario"] = recommendation.result_payload
+        elif getattr(data, "recommendation_id", ""):
+            return 400, DataErrorSchema(code=400, message="A scenario requires its cycle")
         case = AdvisoryCase(
             user_id=user_id,
             service_package_id=package_id,
@@ -207,6 +236,7 @@ class AdvisoryService:
             cycle_id=data.cycle_id or "",
             title=data.title or data.case_type.replace("_", " ").title(),
             intake_data=data.intake_data or {},
+            evidence_snapshot=evidence_snapshot,
             uploaded_files=[],
         )
         try:

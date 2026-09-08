@@ -1,3 +1,4 @@
+from teramina.cycle_data.services.cycle_state import get_cycle_state
 # pylint: disable=broad-except
 
 """
@@ -12,7 +13,7 @@ from teramina.farm.models.farm_model import Farm
 from teramina.pond.models.pond_model import Pond
 from teramina.cycle.models.cycle_model import Cycle
 from teramina.cycle_data.models.cycle_data_model import CycleData, ForecastData
-from teramina.cost_data.models.cost_data_model import CostData
+from teramina.cost_data.selectors import get_cycle_cost_data
 from teramina.feeding.models.feed_realization_model import FeedRealization
 from teramina.helpers.constant_value import Constant
 from teramina.agent.models.agent_model import (
@@ -132,19 +133,11 @@ def get_farm_overview(farm_id: str) -> dict:
             "do_avg_3d": None,
         }
         if pond.active_cycle_id:
-            cd = CycleData.objects(cycle_id=pond.active_cycle_id).first()
-            if cd and cd.result_data:
-                rows = sorted(
-                    [r for r in cd.result_data if r.get("doc")],
-                    key=lambda x: x["doc"],
-                )
-                if rows:
-                    latest = rows[-1]
-                    pond_entry["current_doc"] = latest.get("doc")
-                    pond_entry["latest_abw_g"] = latest.get("abw")
-                    recent_do = [r.get("do_avg") for r in rows[-3:] if r.get("do_avg")]
-                    if recent_do:
-                        pond_entry["do_avg_3d"] = round(sum(recent_do) / len(recent_do), 2)
+            state = get_cycle_state(pond.active_cycle_id)
+            pond_entry["state"] = state
+            pond_entry["current_doc"] = state["current_doc"]
+            pond_entry["latest_abw_g"] = state["metrics"]["abw"]["value"]
+            pond_entry["do_avg_3d"] = state["averages"]["do_avg_3d"]
         result["ponds"].append(pond_entry)
     return result
 
@@ -155,30 +148,12 @@ def get_cycle_metrics(cycle_id: str) -> dict:
     if not cycle:
         return {"error": f"Cycle {cycle_id} not found"}
 
-    cd = CycleData.objects(cycle_id=cycle_id).first()
-    if not cd or not cd.result_data:
-        return {"error": "No cycle data available", "cycle_id": cycle_id}
-
-    rows = sorted([r for r in cd.result_data if r.get("doc")], key=lambda x: x["doc"])
-    if not rows:
-        return {"error": "No DOC data in cycle", "cycle_id": cycle_id}
-
-    latest = rows[-1]
-    recent = rows[-7:]
-    do_vals = [r.get("do_avg") for r in recent if r.get("do_avg")]
-    nh3_vals = [r.get("nh3") for r in recent if r.get("nh3")]
-    temp_vals = [r.get("temp_avg") for r in recent if r.get("temp_avg")]
-
-    return {
-        "cycle_id": cycle_id,
-        "cycle_name": cycle.name,
-        "current_doc": latest.get("doc"),
-        "latest_abw_g": latest.get("abw"),
-        "do_avg_7d": round(sum(do_vals) / len(do_vals), 2) if do_vals else None,
-        "nh3_avg_7d": round(sum(nh3_vals) / len(nh3_vals), 3) if nh3_vals else None,
-        "temp_avg_7d": round(sum(temp_vals) / len(temp_vals), 1) if temp_vals else None,
-        "status": cycle.status if hasattr(cycle, "status") else "active",
-    }
+    state = get_cycle_state(cycle_id)
+    return {"cycle_id": cycle_id, "cycle_name": cycle.name, "current_doc": state["current_doc"],
+            "state": state, "latest_abw_g": state["metrics"]["abw"]["value"],
+            "do_avg_7d": state["averages"]["do_avg_7d"], "nh3_avg_7d": state["averages"]["nh3_7d"],
+            "temp_avg_7d": state["averages"]["temp_avg_7d"], "status": "active" if cycle.is_active else "completed",
+            "instruction": "Use metric freshness and provenance; unknown or stale data is not current evidence."}
 
 
 def get_water_quality_trend(cycle_id: str, days: int = 7) -> dict:
@@ -234,7 +209,7 @@ def get_cost_breakdown(cycle_id: str) -> dict:
     cycle = Cycle.objects(id=cycle_id).first()
     if not cycle:
         return {"error": f"Cycle {cycle_id} not found"}
-    cost_doc = CostData.objects(cycle_id=cycle_id).first()
+    cost_doc = get_cycle_cost_data(cycle_id)
     if not cost_doc or not cost_doc.data:
         return {"error": "No cost data", "cycle_id": cycle_id}
 
@@ -593,39 +568,15 @@ def save_farm_memory(farm_id: str, memory_type: str, content: str,
 
 def get_latest_water_quality(cycle_id: str) -> dict:
     """Return the single most-recent water quality reading for a cycle."""
-    cd = CycleData.objects(cycle_id=cycle_id).first()
-    if not cd or not cd.result_data:
-        return {"error": "No water quality data", "cycle_id": cycle_id}
+    state = get_cycle_state(cycle_id)
+    metrics = state["metrics"]
+    do_val = metrics["do_avg"]["value"] if metrics["do_avg"]["freshness"] == "fresh" else None
+    nh3 = metrics["nh3"]["value"] if metrics["nh3"]["freshness"] == "fresh" else None
+    return {"cycle_id": cycle_id, "doc": state["current_doc"], "state": state,
+            "do_mg_l": do_val, "nh3_mg_l": nh3, "temp_c": metrics["temp_avg"]["value"],
+            "do_status": "unknown" if do_val is None else "critical" if do_val < Constant.DO_SUITABLE_MIN else "warning" if do_val < Constant.DO_OPTIMAL_MIN else "ok",
+            "nh3_status": "unknown" if nh3 is None else "critical" if nh3 > Constant.NH3_SUITABLE_MAX else "warning" if nh3 > Constant.NH3_OPTIMAL_MAX else "ok"}
 
-    rows = sorted([r for r in cd.result_data if r.get("doc")], key=lambda x: x["doc"])
-    if not rows:
-        return {"error": "No readings found", "cycle_id": cycle_id}
-
-    latest = rows[-1]
-    from teramina.helpers.constant_value import Constant
-    do_val = latest.get("do_avg")
-    nh3_val = latest.get("nh3")
-    return {
-        "cycle_id": cycle_id,
-        "doc": latest.get("doc"),
-        "do_mg_l": do_val,
-        "do_status": (
-            "critical" if do_val and do_val < Constant.DO_SUITABLE_MIN
-            else "warning" if do_val and do_val < Constant.DO_OPTIMAL_MIN
-            else "ok"
-        ) if do_val is not None else "unknown",
-        "temp_c": latest.get("temp_avg"),
-        "nh3_mg_l": nh3_val,
-        "nh3_status": (
-            "critical" if nh3_val and nh3_val > Constant.NH3_SUITABLE_MAX
-            else "warning" if nh3_val and nh3_val > Constant.NH3_OPTIMAL_MAX * 0.8
-            else "ok"
-        ) if nh3_val is not None else "unknown",
-        "ph": latest.get("ph"),
-        "salinity_ppt": latest.get("salinity"),
-        "turbidity_ntu": latest.get("turbidity"),
-        "recorded_at_doc": latest.get("doc"),
-    }
 
 
 # Tool definitions for Claude API

@@ -40,6 +40,7 @@ import {
   useInvalidateAgentAlerts,
   useInvalidateAgentTasks,
   useRecordControlLoopOutcome,
+  useRescheduleControlLoop,
 } from "components/agent-chat/queries";
 import { useDashboardContextStore } from "store/dashboard-context.store";
 import { useToastStore } from "store/toast.store";
@@ -153,6 +154,23 @@ const PondCard = ({ pond }) => {
           )}
         </Stack>
 
+        {pond.state && (
+          <Box sx={{ mt: 1 }}>
+            <Typography variant="caption">Observation ages · {pond.state.timezone} · provisional freshness limits</Typography>
+            {Object.entries(pond.state.metrics).map(([key, metric]) => (
+              <Typography key={key} variant="caption" display="block">
+                {key}: {metric.value ?? "Unknown"} {metric.unit} · {metric.observed_at || "Date unknown"} · {metric.freshness} · {metric.provenance}
+              </Typography>
+            ))}
+            {Object.entries(pond.state.trends || {}).map(([key, trend]) => (
+              <Typography key={`trend-${key}`} variant="caption" display="block">
+                {key} trend: {trend.change_per_day == null ? "Insufficient evidence" : `${Number(trend.change_per_day).toFixed(2)} per day (${trend.from} to ${trend.to})`}
+              </Typography>
+            ))}
+            {pond.state.data_quality.length > 0 && <Alert severity="warning">Resolve conflicting or invalid observations before using this pond&apos;s suggestions.</Alert>}
+          </Box>
+        )}
+
         {pond.active_cycle_id && (
           <Stack direction="row" gap={0.75} sx={{ mt: "auto", pt: 2 }}>
             <Button
@@ -171,6 +189,9 @@ const PondCard = ({ pond }) => {
               }}
             >
               Ask
+            </Button>
+            <Button size="small" onClick={() => navigate(`/advisory/intake/farm-diagnostic-review?${new URLSearchParams({ cycle_id: pond.active_cycle_id, pond_id: pond.pond_id })}`)}>
+              Request expert review
             </Button>
             <Button
               size="small"
@@ -249,20 +270,24 @@ const TaskRow = ({ task, onComplete }) => {
   );
 };
 
-const ControlLoopRow = ({ loop, onRecordOutcome }) => (
-  <Stack direction={{ xs: "column", sm: "row" }} gap={1.25} sx={{ alignItems: { sm: "center" }, py: 1.25 }}>
-    <Box flex={1}>
-      <Typography variant="body2" fontWeight={700}>{loop.action}</Typography>
-      <Typography variant="caption" color="text.secondary">
-        {loop.next_check_at ? `Check ${new Date(loop.next_check_at).toLocaleString()}` : "Outcome check not scheduled"}
-        {loop.success_signal ? ` · Success: ${loop.success_signal}` : ""}
-      </Typography>
-    </Box>
-    <Button size="small" variant="outlined" onClick={() => onRecordOutcome(loop)}>
-      Record outcome
-    </Button>
-  </Stack>
-);
+const ControlLoopRow = ({ loop, onRecordOutcome }) => {
+  const [due, setDue] = useState("");
+  const mutation = useRescheduleControlLoop();
+  return (
+    <Stack gap={1} sx={{ py: 1.25 }}>
+      <Typography fontWeight={700}>{loop.action}</Typography>
+      <Typography variant="caption">{loop.next_check_at ? `Check ${new Date(loop.next_check_at).toLocaleString()}` : "Check not scheduled"}</Typography>
+      <Typography variant="body2">Success: {loop.success_signal || "Record what changed"}</Typography>
+      <Stack direction="row" gap={1}>
+        <TextField type="datetime-local" label="Reschedule check" value={due} onChange={(event) => setDue(event.target.value)}
+          slotProps={{ inputLabel: { shrink: true } }} size="small" />
+        <Button disabled={!due || mutation.isPending} onClick={() => mutation.mutate({ loopId: loop.id, next_check_at: new Date(due).toISOString() })}>Reschedule</Button>
+        <Button onClick={() => onRecordOutcome(loop)}>Record outcome</Button>
+      </Stack>
+      {mutation.isError && <Alert severity="error">Could not reschedule. Choose a future check.</Alert>}
+    </Stack>
+  );
+};
 
 const tomorrowLocalInput = () => {
   const value = new Date(Date.now() + 24 * 60 * 60 * 1000);
@@ -421,6 +446,34 @@ const TodayView = () => {
             </Box>
           )}
 
+          {/* ── Tasks ── */}
+          {data.tasks?.length > 0 && (
+            <Box>
+              <SectionTitle count={data.tasks.length}>Tasks Due Today</SectionTitle>
+              <Paper variant="outlined" sx={{ ...panelSx, px: 2.5 }}>
+                <Stack divider={<Divider />}>
+                  {data.tasks.map((t) => (
+                    <TaskRow key={t.id} task={t} onComplete={handleComplete} />
+                  ))}
+                </Stack>
+              </Paper>
+            </Box>
+          )}
+
+          {/* ── Other alerts ── */}
+          {otherAlerts.length > 0 && (
+            <Box>
+              <SectionTitle count={otherAlerts.length}>Active Alerts</SectionTitle>
+              <Paper variant="outlined" sx={{ ...panelSx, px: 2.5 }}>
+                <Stack divider={<Divider />}>
+                  {otherAlerts.map((a) => (
+                    <AlertRow key={a.id} alert={a} onResolve={openResolve} onDismiss={handleDismiss} />
+                  ))}
+                </Stack>
+              </Paper>
+            </Box>
+          )}
+
           {/* ── Pond status grid ── */}
           {data.ponds?.length > 0 && (
             <Box>
@@ -439,34 +492,6 @@ const TodayView = () => {
             </Box>
           )}
 
-          {/* ── Other alerts ── */}
-          {otherAlerts.length > 0 && (
-            <Box>
-              <SectionTitle count={otherAlerts.length}>Active Alerts</SectionTitle>
-              <Paper variant="outlined" sx={{ ...panelSx, px: 2.5 }}>
-                <Stack divider={<Divider />}>
-                  {otherAlerts.map((a) => (
-                    <AlertRow key={a.id} alert={a} onResolve={openResolve} onDismiss={handleDismiss} />
-                  ))}
-                </Stack>
-              </Paper>
-            </Box>
-          )}
-
-          {/* ── Tasks ── */}
-          {data.tasks?.length > 0 && (
-            <Box>
-              <SectionTitle count={data.tasks.length}>Tasks Due Today</SectionTitle>
-              <Paper variant="outlined" sx={{ ...panelSx, px: 2.5 }}>
-                <Stack divider={<Divider />}>
-                  {data.tasks.map((t) => (
-                    <TaskRow key={t.id} task={t} onComplete={handleComplete} />
-                  ))}
-                </Stack>
-              </Paper>
-            </Box>
-          )}
-
           {data.control_loops?.length > 0 && (
             <Box>
               <SectionTitle count={data.control_loops.length}>Actions Awaiting Outcome</SectionTitle>
@@ -482,7 +507,7 @@ const TodayView = () => {
 
           {criticalAlerts.length === 0 && otherAlerts.length === 0 && data.tasks?.length === 0 && data.control_loops?.length === 0 && (
             <Alert severity="success" icon={<MdCheckCircleOutline />}>
-              All clear — no urgent alerts or tasks due today.
+              No urgent alerts or tasks due today. Check measurement freshness before making decisions.
             </Alert>
           )}
         </Stack>

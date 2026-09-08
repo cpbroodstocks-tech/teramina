@@ -114,6 +114,7 @@ class AdvisoryRetrievalService:
         return AdvisoryRetrievalService._upsert_source(
             source_ref=f"content_item:{item.id}",
             source_kind="content_item",
+            source_version=item.version,
             source_id=str(item.id),
             title=item.title,
             category=item.category,
@@ -194,6 +195,7 @@ class AdvisoryRetrievalService:
         embedding, model = AdvisoryRetrievalService._embed(content, provider=provider)
         AdvisorySourceEmbedding.objects(source_ref=data["source_ref"]).update_one(
             set__source_kind=data["source_kind"],
+            set__source_version=data.get("source_version", ""),
             set__source_id=data["source_id"],
             set__title=data.get("title", ""),
             set__category=data.get("category", ""),

@@ -87,7 +87,8 @@
     "typescript": "^6.0.3",
     "vite": "^6.0.0",
     "vitest": "^3.2.4",
-    "web-vitals": "^2.1.0"
+    "web-vitals": "^2.1.0",
+    "terser": "^5.17.4"
   },
   "husky": {
     "hooks": {

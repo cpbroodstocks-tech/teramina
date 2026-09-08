@@ -1561,13 +1561,14 @@ const CommercialAdminPage = () => {
             </Stack>
             <Stack gap={1}>
               <Typography variant="subtitle2">Upcoming Cadences</Typography>
-              {retainerCadences.slice(0, 5).map((cadence) => (
+              {[...retainerCadences].sort((a, b) => (a.status === "active" ? 0 : 1) - (b.status === "active" ? 0 : 1) || new Date(a.next_review_at || "9999-01-01") - new Date(b.next_review_at || "9999-01-01")).map((cadence) => (
                 <Paper key={cadence.id} variant="outlined" sx={{ p: 1.5 }}>
                   <Stack direction="row" gap={1} sx={{ justifyContent: "space-between", flexWrap: "wrap" }}>
                     <Typography variant="body2">{cadence.cadence_type}</Typography>
                     <Chip size="small" label={cadence.status} />
                   </Stack>
                   <Typography variant="body2" color="text.secondary">
+                    {cadence.status === "active" && cadence.next_review_at && new Date(cadence.next_review_at) < new Date() ? "Review overdue. " : ""}
                     Next: {cadence.next_review_at ? new Date(cadence.next_review_at).toLocaleString() : "-"}
                   </Typography>
                 </Paper>
@@ -2018,7 +2019,7 @@ const CommercialAdminPage = () => {
                 <Paper key={score.id} variant="outlined" sx={{ p: 1.5 }}>
                   <Stack direction="row" gap={1} sx={{ justifyContent: "space-between", flexWrap: "wrap" }}>
                     <Typography variant="body2" fontWeight={700}>{score.project_type} | {score.location || "-"}</Typography>
-                    <Chip size="small" label={`${score.overall_score} / ${score.risk_level}`} />
+                    <Chip size="small" label={`Expert assessment: ${score.overall_score} / ${score.risk_level}`} />
                   </Stack>
                   <Typography variant="body2" color="text.secondary">{score.planned_capacity || "-"}</Typography>
                   {!!score.red_flags?.length && <Typography variant="body2">{score.red_flags[0]}</Typography>}
