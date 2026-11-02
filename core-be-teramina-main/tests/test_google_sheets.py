@@ -972,7 +972,8 @@ class TestSyncCycle:
         MockCycle.objects.return_value.first.return_value = self._make_cycle()
         cycle_data = MagicMock()
         cycle_data.result_data = [
-            {"date": "2024-01-05", "sheet_row_id": "MORTALITY-3", "mortality_count": 12},
+            {"date": "2024-01-05", "sheet_row_id": "MORTALITY-3", "mortality_count": 12,
+             "mortality_source": {"spreadsheet_id": SPREADSHEET_ID, "row_id": "MORTALITY-3"}},
             {"date": "2024-01-06", "sheet_row_id": "MORTALITY-4", "mortality_count": 8},
         ]
         MockCycleData.objects.return_value.first.return_value = cycle_data
@@ -1016,17 +1017,19 @@ class TestSyncCycle:
         MockHarvest.objects.return_value = []
         existing_feed = MagicMock()
         existing_feed.doc = 1
-        MockFeed.objects.return_value.only.return_value = [existing_feed]
+        existing_feed.source = "google_sheets"
+        existing_feed.spreadsheet_id = SPREADSHEET_ID
+        existing_feed.sheet_row_id = "2024-01-01"
+        existing_feed.feed_ration = 4.25
+        MockFeed.objects.return_value.__iter__.return_value = iter([existing_feed])
         MockSyncLog.return_value.save.return_value = MockSyncLog.return_value
 
         SheetService.sync_cycle(CYCLE_ID)
 
-        MockFeed.objects.return_value.update_one.assert_called_with(
-            set__feed_given=25.0,
-            set__feed_ration=25.0,
-            set__last_updated=MockFeed.objects.return_value.update_one.call_args.kwargs["set__last_updated"],
-            set__feed_leftover=2.5,
-        )
+        assert existing_feed.feed_given == 25.0
+        assert existing_feed.feed_leftover == 2.5
+        assert existing_feed.feed_ration == 4.25
+        existing_feed.save.assert_called_once()
 
 
 # ── CreateTemplate tests ──────────────────────────────────────────────────

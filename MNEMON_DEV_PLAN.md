@@ -1,5 +1,7 @@
 # Teramina Mnemon Development Plan
 
+**Mission update 2026-10-12.** [The research strategy](TERAMINA_RESEARCH_STRATEGY.md) now owns execution priorities: the owner supplies Excel/Google Sheets data and research questions; Mnemon contributes evidence retrieval and research memory. The farmer-beta goals below are historical. The [updated architecture decision](SECOND_BRAIN_ARCHITECTURE_DECISION.md) replaces the farmer-beta migration gate with a research evidence gate. Existing memory integrity and compatibility contracts remain applicable.
+
 ## Goal
 
 Build Mnemon as Teramina's farmer-facing graph memory layer: the assistant should know the active farm, pond, cycle, and page context, retrieve relevant prior facts/actions/patterns, ask for confirmation before storing inferred memories, and surface remembered context where farmers make decisions.

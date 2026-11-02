@@ -27,5 +27,7 @@ def user_signed_using_firebase(request, data: FirebaseTokenSchema = Body(...)):
 
 @router.get("/verify-with-refresh-token", response=response_schema)
 def user_signed_with_refresh_token(request):
-    token = request.META.get("HTTP_AUTHORIZATION", " ").split(" ")[-1]
-    return signed_with_refresh_token(request, token)
+    parts = request.META.get("HTTP_AUTHORIZATION", "").split()
+    if len(parts) != 2 or parts[0].lower() != "bearer":
+        return 401, DataErrorSchema(code=401, message="Invalid refresh credential.")
+    return signed_with_refresh_token(request, parts[1])

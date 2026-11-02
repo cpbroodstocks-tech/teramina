@@ -231,11 +231,16 @@ class FeedRealizationService:
                 data.result_data = df.to_dict("records")
                 data.save()
 
+    def __validate_manual_feed_source(self, current_doc):
+        if FeedRealization.objects(cycle_id=self.cycle_id, doc=current_doc, source="google_sheets").first():
+            raise ValueError("Daily feed is managed by Google Sheets. Edit the source Sheet or clear its feed observation before adding or editing manual rations.")
+
     def add_feed_data(self, data: FeedDataSchema):
         """add feed data function"""
         try:
             self.__ration_validation(data.ration_number)
             current_doc = self.__get_doc(data.date)
+            self.__validate_manual_feed_source(current_doc)
 
             result_data = (
                 ResultData.objects(cycle_id=self.cycle_id).only("result_data").first()
@@ -296,6 +301,13 @@ class FeedRealizationService:
     def edit_feed_data(self, ration_id, data: FeedUpdateSchema):
         """edit feed data function"""
         try:
+            ration = FeedRealization.objects(id=str(ration_id), cycle_id=self.cycle_id)
+            current_ration = ration.only("doc").first()
+            if not current_ration:
+                raise ValueError("Data not found.")
+            current_doc = current_ration.doc
+            self.__validate_manual_feed_source(current_doc)
+
             result_data = (
                 ResultData.objects(cycle_id=self.cycle_id).only("result_data").first()
             )
@@ -304,15 +316,12 @@ class FeedRealizationService:
                 raise ValueError("Data not found.")
             df = pd.DataFrame(result_data.result_data)
 
-            current_doc = FeedRealization.objects(id=str(ration_id)).only("doc").first()
-            current_doc = current_doc.doc
-
             current_biomass = df.loc[current_doc - 1, "biomass_kg"]
             if current_biomass == 0:
                 current_biomass = df.loc[current_doc - 1, "harvest_biomass_kg"]
 
             feed_ration = data.feed_given / current_biomass * 100
-            FeedRealization.objects(id=str(ration_id)).update(
+            ration.update(
                 set__feed_given=data.feed_given,
                 set__feed_ration=feed_ration,
                 set__feed_leftover=data.feed_leftover,
@@ -330,7 +339,7 @@ class FeedRealizationService:
         return 200, DataSuccessSchema(
             code=200,
             message=f"Update feed data for ration with id - {ration_id} success",
-            payload=data,
+            payload=data.model_dump(),
         )
 
     def __generata_ration_for_empty_feed_data(self, number_of_ration: int) -> list:

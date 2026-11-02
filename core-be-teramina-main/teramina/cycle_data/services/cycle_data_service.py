@@ -30,6 +30,7 @@ from ...helpers.data_preprocessor import (
     detect_gap_windows,
 )
 from .data_validator import validate_cycle_data
+from .cycle_state import OBSERVATION_ALIASES
 from ...helpers.farm_data_collecting import combine_with_df
 
 from ...helpers.pinecone_data_indexing import PineconeIndexing
@@ -99,25 +100,24 @@ class CycleService:
         """
         try:
             df = pd.read_excel(path_file, sheet_name="daily_data")
-
-            df = self.__completing_data(df)
-
             columns = set(df.columns)
+            df = self.__completing_data(df)
             cost_set = set(Column.cost_columns)
 
             if "feed_given" in columns:
-                df = df[Column.required_columns_simple + ["feed_given"]]
+                selected = Column.required_columns_simple + ["feed_given"]
             else:
-                df = df[Column.required_columns_simple]
+                selected = Column.required_columns_simple
 
             if not cost_set.issubset(columns):
+                df = df[selected]
                 cost_spending = pd.read_excel(path_file, sheet_name="cost_spending")
                 cost_item = pd.read_excel(path_file, sheet_name="cost_item")
 
                 cost_df = cost_data_preprocessing(cost_item, cost_spending)
                 df = pd.concat([df, cost_df], axis=1)
             else:
-                raise KeyError("Missing required columns")
+                df = df[selected + Column.cost_columns]
 
         except KeyError as exc:
             raise KeyError("Missing required columns") from exc
@@ -156,14 +156,34 @@ class CycleService:
 
         # set the date
         df["date"] = pd.to_datetime(df["date"])
+        recorded_dates = df["date"].notna()
         if df["date"].isna().any():
             first_valid_datetime = df["date"].first_valid_index()
             initial_date = df.loc[first_valid_datetime, "date"] - pd.Timedelta(
                 days=int(first_valid_datetime)
             )
-            df["date"] = pd.date_range(
+            dates = pd.Series(pd.date_range(
                 start=initial_date, periods=df.shape[0], freq="D"
-            )
+            ), index=df.index)
+            df["date"] = df["date"].fillna(dates)
+
+        # Preserve source cells before any interpolation, fill, or SR adjustment.
+        # Completed numeric rows remain available to existing model consumers.
+        self._observation_metadata = []
+        for index, row in df.iterrows():
+            metadata = {}
+            for key, aliases in OBSERVATION_ALIASES.items():
+                value = next((row[alias] for alias in aliases if alias in row and pd.notna(row[alias])), None)
+                if isinstance(value, np.generic):
+                    value = value.item()
+                metadata[key] = {
+                    "is_observation": value is not None, "value": value,
+                    "observed_at": row["date"].date().isoformat() if value is not None and pd.notna(row["date"]) else None,
+                    "date_source": "recorded" if recorded_dates.loc[index] else "cycle_start_and_doc",
+                    "provenance": "measured" if value is not None else "unknown",
+                    "source": getattr(self, "_source_type", "unknown"),
+                }
+            self._observation_metadata.append(metadata)
 
         # Detect missing sensor values and store summary for the API response
         sensor_cols = ["temperature", "do", "nh3", "sr", "initial_stocking"]
@@ -214,6 +234,7 @@ class CycleService:
         self._missing_sensor_summary = {}
         self._gap_windows = {}
         self._validation_report = None
+        self._source_type = source_type
         try:
             cycle = Cycle.objects(id=str(cycle_id)).only("start_date").first()
             start_date = cycle.start_date
@@ -261,8 +282,11 @@ class CycleService:
             )
 
             # Pipeline succeeded — persist raw data and derived results
+            records = df.to_dict("records")
+            for row, metadata in zip(records, self._observation_metadata):
+                row["measurement_metadata"] = metadata
             CycleData.objects(cycle_id=cycle_id).update_one(
-                set__result_data=df.to_dict("records"),
+                set__result_data=records,
                 upsert=True,
             )
             update_historical_data_result(cycle_id, historical_df)

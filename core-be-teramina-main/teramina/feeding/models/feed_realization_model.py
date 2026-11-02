@@ -10,6 +10,9 @@ class FeedRealization(Document):
     feed_ration = fields.FloatField()
     feed_given = fields.FloatField()
     feed_leftover = fields.FloatField()
+    source = fields.StringField(default="")
+    spreadsheet_id = fields.StringField(default="")
+    sheet_row_id = fields.StringField(default="")
     last_updated = fields.DateTimeField(default=datetime.now)
 
     # Define the objects manager

@@ -57,7 +57,7 @@ Transform tasks into verifiable goals:
 
 ## Repository Structure
 
-This is a **shrimp farming management platform** (Teramina) with two sub-projects:
+Teramina is now a **personal aquaculture research platform**, built on its existing shrimp farming software, with two sub-projects. The project owner is the intended user and supplies operational data primarily through Excel and Google Sheets; external research is welcome. Follow `TERAMINA_RESEARCH_STRATEGY.md` for the active software-only mission and staged, evaluation-driven agent self-improvement. Farmer adoption, product–market fit, commercial validation and hardware integration are outside the current scope.
 
 - `fe-teramina-main/` — React 18 + Vite frontend
 - `core-be-teramina-main/` — Django + Django Ninja backend
@@ -159,6 +159,7 @@ Key modules:
 | `dashboard/`, `water_quality_dashboard/` | Aggregated metric views |
 | `benchmark/` | Cohort benchmarking and scheduled recomputation |
 | `google_sheets/` | Sheet template creation, preview, sync, logs, and feedback |
+| `research/` | Versioned Excel/Sheets inputs, leased experiments, forecast-policy search and recursive configurations and sandboxed MicroPython source evolution on synthetic benchmarks; see `RESEARCH_WORKSPACE.md` and `RSI_IMPLEMENTATION.md` and `CODE_RSI_DEVELOPMENT.md` |
 | `agent/` | Mnemon assistant, memory, alerts, tasks, timeline, and evals |
 | `pl_report/` | Cycle/farm/year profit-and-loss reports and share links |
 | `summarize/` | LangChain + OpenAI AI-generated farm insights |
@@ -167,6 +168,6 @@ Key modules:
 
 **`formulas/harvest_optimization_formula.py`** implements Kalman filter–based state estimation for harvest optimization — the most mathematically complex part of the system.
 
-**Second Brain / Mnemon** currently stays on MongoEngine + MongoDB. Postgres, TimescaleDB, pgvector, voice notes, offline daily log, Temporal workflows, native mobile, and full graph visualization are deferred until the beta gate in `SECOND_BRAIN_ARCHITECTURE_DECISION.md` is met.
+**Second Brain / Mnemon** starts from MongoEngine + MongoDB. Architecture experiments follow the research gate in `SECOND_BRAIN_ARCHITECTURE_DECISION.md`; external farmer-beta approval is no longer a prerequisite. Database/workflow migrations require a demonstrated research need, comparison and migration/rollback plan. Voice notes, offline daily log, native mobile and full graph visualization are not prerequisites for the active Excel/Google Sheets research workflow.
 
 **Settings** (`teramina/settings.py`): MongoDB, Firebase Admin SDK, Google Cloud Storage, Redis/Celery, CORS/CSRF, Sentry, and production security settings are configured via environment variables. Do not relax production env validation without a deployment reason.

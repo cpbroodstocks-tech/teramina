@@ -1,9 +1,7 @@
 import os
 import logging
-from datetime import datetime, timedelta, timezone
 from mongoengine.errors import DoesNotExist
-import jwt
-from jwt.exceptions import DecodeError, InvalidTokenError
+from jwt.exceptions import InvalidTokenError
 from django.contrib.auth.hashers import check_password
 from ninja.errors import AuthenticationError
 
@@ -11,6 +9,7 @@ logger = logging.getLogger(__name__)
 
 from ...user.models.user_model import User
 from ..schemas.authentication_schema import UserLoginSchema
+from .token_service import decode_token, issue_access_token
 from ...schemas.general_schema import DataErrorSchema, DataSuccessSchema
 
 
@@ -34,15 +33,7 @@ def user_login(data: UserLoginSchema):
     """login based function"""
     user = authenticate(data.email, data.password)
     if user is not None:
-        jwt_payload = {
-            "exp": datetime.now(timezone.utc) + timedelta(minutes=120),
-            "iat": datetime.now(timezone.utc),
-            "data": {"id": str(user.id), "email": user.email},
-        }
-
-        jwt_token = jwt.encode(
-            jwt_payload, os.getenv("JWT_SECRET_KEY"), algorithm="HS256"
-        )
+        jwt_token = issue_access_token(user)
 
         return 200, DataSuccessSchema(
             code=200, message="Login success.", payload={"token": jwt_token}
@@ -81,13 +72,11 @@ def get_signed_in_user(request):
         if len(parts) != 2 or parts[0].lower() != "bearer":
             raise AuthenticationError()
         user_token = parts[1]
-        decoded_token = jwt.decode(
-            user_token, os.getenv("JWT_SECRET_KEY"), algorithms=["HS256"]
-        )
+        decoded_token = decode_token(user_token, "access")
         user = User.objects(id=decoded_token["data"]["id"]).first()
         if not user:
             raise AuthenticationError()
         return user
-    except (DecodeError, InvalidTokenError, KeyError, IndexError) as exc:
+    except (InvalidTokenError, KeyError, IndexError) as exc:
         logger.warning("get_signed_in_user failed: %s", exc)
         raise AuthenticationError() from exc

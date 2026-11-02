@@ -6,9 +6,11 @@ import logging
 import pickle
 import hashlib
 import json
-from datetime import datetime
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 
 import numpy as np
+from bson import ObjectId
 
 logger = logging.getLogger("teramina")
 
@@ -27,9 +29,11 @@ except Exception:
     _SHAP_AVAILABLE = False
 
 from teramina.cycle.models.cycle_model import Cycle
+from teramina.farm.models.farm_model import Farm
 from teramina.cycle_data.models.cycle_data_model import CycleData
+from teramina.cycle_data.services.cycle_state import observation_date, observation_row
 from teramina.feeding.models.feed_realization_model import FeedRealization
-from teramina.feeding.models.feeding_ml_model import FeedingModelArtifact
+from teramina.feeding.models.feeding_ml_model import FEATURE_CONTRACT, FeedingModelArtifact
 from teramina.pond.models.pond_model import Pond
 from teramina.helpers.constant_value import Constant
 
@@ -80,9 +84,17 @@ class FeedingMLService:
             if not cycle_data or not cycle_data.result_data:
                 return None
 
-            data = cycle_data.result_data
-            # Only use data up to and including this doc
+            data = [observation_row(row) for row in cycle_data.result_data]
+            cycle = Cycle.objects(id=cycle_id).first()
+            pond = Pond.objects(id=cycle.pond_id).first() if cycle else None
+            farm = Farm.objects(id=pond.farm_id).first() if pond and ObjectId.is_valid(pond.farm_id) else None
+            zone = ZoneInfo((farm.timezone if farm else None) or "Asia/Jakarta")
+            start = observation_date(cycle.start_date, zone) if cycle else None
+            # Completed model inputs are not observations; use only days before this decision.
             data_up_to = [r for r in data if r.get("category", "historical") == "historical" and r.get("doc") is not None and r.get("doc") < doc]
+            if start:
+                data_up_to = [r for r in data_up_to if not r.get("date") or
+                              observation_date(r["date"], zone) == start + timedelta(days=r["doc"] - 1)]
             if len(data_up_to) < MIN_DATA_POINTS:
                 return None
 
@@ -108,16 +120,12 @@ class FeedingMLService:
                 adg_last_7d = delta_w / delta_d if delta_d > 0 else 0.0
 
             # --- Survival rate and biomass ---
-            cycle = Cycle.objects(id=cycle_id).first()
-            pond = None
             pond_size_m2 = None
             initial_population = None
             stocking_density = None
 
-            if cycle:
-                pond = Pond.objects(id=cycle.pond_id).first()
-                if pond:
-                    pond_size_m2 = pond.size
+            if pond:
+                pond_size_m2 = pond.size
 
             # Try to read initial_stocking from first result_data row
             first_row = data_sorted[0] if data_sorted else {}
@@ -222,7 +230,7 @@ class FeedingMLService:
 
         try:
             artifact = FeedingModelArtifact.objects(is_active=True).first()
-            if not artifact or not artifact.model_bytes or (artifact.metrics or {}).get("feature_contract") != "pre-decision-v2":
+            if not artifact or not artifact.model_bytes or (artifact.metrics or {}).get("feature_contract") != FEATURE_CONTRACT:
                 return None
 
             features = FeedingMLService.extract_features(cycle_id, doc)
@@ -410,7 +418,7 @@ class FeedingMLService:
             r2 = 1.0 - ss_res / ss_tot if ss_tot > 0 else 0.0
 
             metrics = {
-                "feature_contract": "pre-decision-v2",
+                "feature_contract": FEATURE_CONTRACT,
                 "purpose": "historical_feeding_imitation",
                 "split_kind": split_kind,
                 "train_cycles": selected_train,

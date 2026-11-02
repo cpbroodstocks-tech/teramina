@@ -11,6 +11,7 @@ import { useUserProfile } from "features/user/queries";
 
 const dashboardRoutes = routes.filter((r) => r.path === "/dashboard")[0].children;
 const GROUP_ORDER = [
+  "MENU_GROUP.RESEARCH",
   "MENU_GROUP.TODAY",
   "MENU_GROUP.OPERATE",
   "MENU_GROUP.ANALYZE",

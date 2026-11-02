@@ -1,9 +1,7 @@
 import json
 import logging
 import os
-from datetime import datetime, timedelta, timezone
 import re
-import jwt
 import firebase_admin
 from firebase_admin import credentials
 from firebase_admin import auth
@@ -11,6 +9,7 @@ from firebase_admin._auth_utils import InvalidIdTokenError
 from mongoengine.errors import DoesNotExist
 
 from ..auth_bearer import AuthBearer
+from .token_service import create_session_tokens
 from ...user.models.user_model import BetaAccessRequest, User
 from ...schemas.general_schema import DataErrorSchema, DataSuccessSchema
 
@@ -93,17 +92,12 @@ def decode_token(token):
 
 def signed_with_refresh_token(request, token):
     """signed with refresh token"""
-    try:
-        user = AuthBearer().authenticate_with_refresh_token(request, token)
-        return 200, DataSuccessSchema(
-            code=200,
-            message="user verification success.",
-            payload=user
-        )
-    except (ValueError, TypeError) as exception:
-        return 400, DataErrorSchema(code=400, message=str(exception))
-    except AttributeError as exception:
-        return 400, DataErrorSchema(code=400, message=str(exception))
+    tokens = AuthBearer().authenticate_with_refresh_token(request, token)
+    if not tokens:
+        return 401, DataErrorSchema(code=401, message="Invalid refresh credential.")
+    return 200, DataSuccessSchema(
+        code=200, message="user verification success.", payload=tokens
+    )
 
 
 def signed_token_using_firebase(token):
@@ -126,31 +120,12 @@ def signed_token_using_firebase(token):
         except Exception as exc:  # pylint: disable=broad-except
             logger.warning("Default data seeding skipped for user %s: %s", user.email, exc)
 
-        jwt_payload = {
-            "exp": datetime.now(timezone.utc) + timedelta(minutes=120),
-            "iat": datetime.now(timezone.utc),
-            "data": {"id": str(user.id), "email": user.email, "name": user.name},
-        }
-
-        jwt_token = jwt.encode(
-            jwt_payload, os.getenv("JWT_SECRET_KEY"), algorithm="HS256"
-        )
-
-        # Refresh Token
-        refresh_payload = {
-            "exp": datetime.now(timezone.utc)
-            + timedelta(days=7),  # Set the expiration time for the refresh token
-            "iat": datetime.now(timezone.utc),
-            "data": {"id": str(user.id), "email": user.email, "name": user.name},
-        }
-        refresh_token = jwt.encode(
-            refresh_payload, os.getenv("JWT_SECRET_KEY"), algorithm="HS256"
-        )
+        tokens = create_session_tokens(user)
 
         return 200, DataSuccessSchema(
             code=200,
             message="user verification success.",
-            payload={"token": jwt_token, "refresh_token": refresh_token},
+            payload=tokens,
         )
     except ValueError as exception:
         return 400, DataErrorSchema(code=400, message=str(exception))

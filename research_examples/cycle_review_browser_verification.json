@@ -1,0 +1,60 @@
+{
+  "version": "cycle-review-browser-v1",
+  "scope": "Real research feature and HTTP API in isolated local shell; test authentication and mongomock storage; production login and deployment not assessed",
+  "evidence_kind": "synthetic",
+  "checks": {
+    "upload_mapping_freeze_review": true,
+    "endpoint_change_1_2_g": true,
+    "daily_change_0_24_g": true,
+    "partial_daily_feed_sum_3_kg": true,
+    "mixed_measurement_labels": true,
+    "measured_only_excludes_unknown_feed": true,
+    "status_corrections_counted": true,
+    "correction_creates_new_snapshot": true,
+    "historical_export_unchanged": true
+  },
+  "correction_preview": "4 valid rows \u00b7 0 added \u00b7 3 corrected \u00b7 0 removed in this version",
+  "viewports": {
+    "desktop": {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "errors": []
+    },
+    "mobile": {
+      "width": 390,
+      "scrollWidth": 390,
+      "errors": []
+    }
+  },
+  "source_hashes": {
+    "inputs.py": "5e35f9b8aa27b812b1226fa9bc4af2db8c5412754bf9a0ced2c9e4eb1098c235",
+    "schemas.py": "6ccb99741f5ad4f049640e289cb324f2dc964f9b6a26a64e35786a4923969821",
+    "reviews.py": "64c82cae87e0193f1e59cd0a1d065290538c8e3415c5c3f75be4d1fbe1a5f8e8",
+    "experiments.py": "1ae8baf27b6a54b6242c181d067a7c804a36e47d777dc34a262728411b33dd4e",
+    "services.py": "649760e606da017a6749a9409e759b5160ec5e0c5eb5da3e0fdd527b241f74c7",
+    "models.py": "3fb93e2e01c2b03b83b641d14585c4bbd02acc1e9c206c6c6ce18ea53030a9eb",
+    "tasks.py": "9bcf24b6ecaad0211137293a745313bea594c8bfd423bc9a5a2ad2d0ddf986b9",
+    "rsi.py": "f0e5a5a1f679a4475f07cb0d9ae2c2f7438d2b9ecc2003a9dc9e1afb530ffeca",
+    "rsi_agents.py": "dbaf3cd9a8b7a68d9b574f72ffd5b44522399051954da7c0f8436fdc7a7b59a8",
+    "code_benchmark.py": "f6d39441f1230bb332dd794893f25dae3826f28883964afd854545a20997d07e",
+    "code_rsi.py": "93462ecd0d58cc61fa1f1c7868018e525786fce8e8ab939deb527ca696f4bd9f",
+    "code_sandbox.py": "dc99b51b6de6135b7a144a79099dea66e8fc5dd3f1336492117d6ba7786e4ae0",
+    "code_seed.py": "88db09ec3cf4eea1f06e13617b9d03d003af0316e3a77b929a752eca889044be",
+    "_wasm_worker.py": "6b07e0da467a5e3b17691aaa83d3740be8dc1affcb2e510e923832810c57465a"
+  },
+  "frontend_hashes": {
+    "api.ts": "2c913d5bec636e2377b20c05c4dbf7451df24a316d3e57fbd75a4082a898fdd2",
+    "index.tsx": "e15e0a4ce23e561672f30e0affab3b4ef519d45298869dc66950e47761968a6f",
+    "reviews.tsx": "2de099bfd763883f2fbf70bc30b014a56dd025d40152432d3596a04cbe5726f3"
+  },
+  "screenshots": {
+    "desktop": {
+      "path": "cycle_review_desktop.png",
+      "sha256": "35e5e7948d7b7bdf1b5a33ee8b2347d63808012c6c31f45918e0cbf047a2e2dc"
+    },
+    "mobile": {
+      "path": "cycle_review_mobile.png",
+      "sha256": "b898c22d25beb19099a3d424341ec61465a475835753f8bfefb3b6b923e26868"
+    }
+  }
+}

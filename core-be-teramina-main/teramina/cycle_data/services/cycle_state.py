@@ -22,6 +22,24 @@ METRICS = {
     "feed_given_kg": (("feed_given_kg", "feed_given"), "kg", 1),
 }
 
+OBSERVATION_ALIASES = {key: value[0] for key, value in METRICS.items()} | {
+    "sr": ("sr",), "initial_stocking": ("initial_stocking",),
+}
+
+
+def observation_row(row):
+    """Restore original observations without changing legacy model inputs."""
+    observed = dict(row)
+    metadata = row.get("measurement_metadata") or {}
+    for key, aliases in OBSERVATION_ALIASES.items():
+        item = metadata.get(key, {})
+        if "is_observation" not in item:
+            continue
+        value = item.get("value") if item["is_observation"] else None
+        for alias in set(aliases) | {key}:
+            observed[alias] = value
+    return observed
+
 
 def observation_date(value, zone):
     if isinstance(value, datetime):
@@ -45,6 +63,7 @@ def build_cycle_state(rows, *, cycle_id, start_date=None, farm_timezone="Asia/Ja
     cutoff = min(today, start + timedelta(days=doc - 1)) if start and doc is not None else today
     issues, candidates = [], {key: [] for key in METRICS}
     for index, row in enumerate(rows):
+        row = observation_row(row)
         if row.get("category", "historical") != "historical":
             continue
         row_doc = row.get("doc")
@@ -85,13 +104,18 @@ def build_cycle_state(rows, *, cycle_id, start_date=None, farm_timezone="Asia/Ja
             if not valid:
                 issues.append({"code": "invalid_measurement", "metric": key, "row": index})
                 continue
-            age = (cutoff - observed).days if observed else None
-            provenance = (row.get("measurement_metadata") or {}).get(key, {}).get("provenance", "unknown")
+            metadata = (row.get("measurement_metadata") or {}).get(key, {})
+            metric_date = observation_date(metadata.get("observed_at"), zone) or observed
+            if metric_date and metric_date > cutoff:
+                continue
+            age = (cutoff - metric_date).days if metric_date else None
+            provenance = metadata.get("provenance", "unknown")
             if provenance not in {"measured", "derived", "assumed", "unknown"}:
                 provenance = "unknown"
             candidates[key].append({
-                "value": value, "unit": unit, "observed_at": observed.isoformat() if observed else None,
-                "date_source": date_source, "age_days": age, "provenance": provenance,
+                "value": value, "unit": unit, "observed_at": metric_date.isoformat() if metric_date else None,
+                "date_source": metadata.get("date_source", date_source), "age_days": age, "provenance": provenance,
+                "observation_source": metadata.get("source", "unknown"),
                 "source": f"cycle:{cycle_id}:row:{row.get('sheet_row_id') or index}:{key}",
                 "freshness": "unknown" if age is None else "fresh" if age <= max_age else "stale",
             })
@@ -132,13 +156,11 @@ def get_cycle_state(cycle_id, doc=None, now=None):
     farm = Farm.objects(id=pond.farm_id).first() if pond and ObjectId.is_valid(pond.farm_id) else None
     raw = CycleData.objects(cycle_id=cycle_id).first()
     rows = list(raw.result_data or []) if raw else []
-    # Derived population/biomass live in ResultData. Do not substitute processed
-    # measurements for the original observations or duplicate their values.
+    # Retrospective model outputs have no dependency/as-of lineage. Their row
+    # dates alone cannot prove that future measurements were not used.
     derived = ResultData.objects(cycle_id=cycle_id).first()
-    for row in (derived.result_data or []) if derived else []:
-        if any(raw_row.get("doc") == row.get("doc") and any(raw_row.get(key) is not None for key in ("population", "biomass", "biomass_kg")) for raw_row in rows):
-            continue
-        rows.append({k: v for k, v in row.items() if k in {"date", "doc", "category", "population", "biomass", "biomass_kg", "pond_biomass"}} |
-                    {"measurement_metadata": {key: {"provenance": "derived"} for key in ("population", "biomass")}})
-    return build_cycle_state(rows, cycle_id=cycle_id, start_date=cycle.start_date if cycle else None,
+    state = build_cycle_state(rows, cycle_id=cycle_id, start_date=cycle.start_date if cycle else None,
                              farm_timezone=(farm.timezone if farm else None) or "Asia/Jakarta", doc=doc, now=now)
+    if derived and any(any(row.get(key) is not None for key in ("population", "biomass", "biomass_kg", "pond_biomass")) for row in derived.result_data or []):
+        state["data_quality"].append({"code": "unverified_derived_lineage", "metrics": ["population", "biomass"], "source": "ResultData"})
+    return state

@@ -2,37 +2,37 @@
 
 ## Status
 
-Accepted for the current beta branch.
+Updated 2026-10-12 for the personal aquaculture research mission. Retain the current stack as the implementation baseline; replace the external farmer-beta migration gate with a research evidence gate.
 
 ## Decision
 
-The current second-brain beta will continue on the existing Django Ninja + MongoEngine + MongoDB platform. `MNEMON_DEV_PLAN.md`, `MNEMON_BETA_TODO.md`, and `MNEMON_BETA_RUNBOOK.md` are the active execution documents for the current branch.
+Begin research development on the existing Django Ninja + MongoEngine + MongoDB platform. `TERAMINA_RESEARCH_STRATEGY.md` owns the active mission, Excel/Google Sheets input workflow, agent-improvement sequence and acceptance gates. The Mnemon development plan and beta runbooks retain implementation and compatibility details.
 
-`CYBERNETIC_PRODUCT_FRAMEWORK.md` is the product-level framework above these technical plans. Architecture decisions should support that framework: state, trajectory, margin, uncertainty, feedback, and risk-adjusted profit.
+Architecture decisions support reproducible aquaculture research for the project owner, including evidence provenance, uncertainty, experiment replay and measured improvement of agents. The earlier customer/hardware direction in `CYBERNETIC_PRODUCT_FRAMEWORK.md` is superseded.
 
-Postgres, TimescaleDB, pgvector, voice notes, offline daily log, and Temporal workflows are deferred until the beta path is validated with real farmer data.
+Postgres, TimescaleDB, pgvector and Temporal may be evaluated when a specific research workload justifies the experiment. None is a prerequisite for the first research slice. Voice notes, offline daily log, native mobile and full graph visualization remain outside that slice. No external farmer adoption gate applies.
 
 ## Rationale
 
-- The MongoEngine Mnemon implementation is already close to beta readiness.
+- The MongoEngine Mnemon implementation provides an existing foundation for research memory and tools.
 - Memory CRUD, graph observations, scoped retrieval, chat context, alert/task workflows, Today view, Memory review, and pond timeline are already implemented and tested in the current stack.
-- Starting the data-platform migration now would mix product validation with infrastructure migration, increasing risk and making failures harder to diagnose.
-- Real beta usage should inform whether MongoDB/local embedding retrieval is insufficient before introducing pgvector or TimescaleDB.
+- Starting with a broad data-platform migration would delay measuring agent capability and mix changes with different causes.
+- The owner's actual datasets and experiment workloads should reveal when existing storage, retrieval or task execution becomes inadequate.
 
 ## Active Track
 
-The active beta track is:
+The initial research track is:
 
 - Keep MongoEngine as the source of truth for second-brain memory.
 - Keep flat memory and graph observations in sync.
 - Use Celery + Redis for scheduled monitoring and pattern jobs.
-- Use the existing chat and memory UI for farmer-facing beta feedback.
-- Finish authenticated smoke testing with seeded farmer data.
-- Refresh or open the `feature/second-brain-production-readiness` PR after beta checks pass.
+- Extend the existing UI for the owner's questions, Excel/Google Sheets input previews and inspectable research results.
+- Repair evaluation integrity and introduce frozen datasets, run provenance and recorded tool evidence.
+- Establish a baseline research run before automatic candidate promotion.
 
 ## Deferred Tracks
 
-The following tracks are intentionally out of scope for the current beta branch:
+The following are candidate future tracks, not selected dependencies of the first research slice:
 
 - Postgres canonical data model.
 - TimescaleDB water-quality and observation hypertables.
@@ -46,18 +46,19 @@ The following tracks are intentionally out of scope for the current beta branch:
 
 ## Migration Gate
 
-Revisit Postgres, TimescaleDB, and pgvector only after:
+Before replacing storage, retrieval or workflow infrastructure:
 
-- Authenticated beta smoke tests pass with real Firebase session and seeded farm data.
-- Mnemon eval gates pass for the beta answer set.
-- Memory CRUD, correction, verification, deletion, and backfill are stable in staging.
-- Pattern jobs run manually and through Celery Beat without unexpected duplicates.
-- Product feedback shows MongoDB/local embedding retrieval is not enough, or reporting/audit requirements require relational storage.
+- Identify a concrete research workload and reproduce the limitation on versioned inputs.
+- Compare the proposed component with the existing implementation on capability, correctness, cost and recovery.
+- Preserve data ownership, provenance, memory correction/deletion semantics and experiment reproducibility.
+- Specify a bounded migration, compatibility checks and rollback before adopting a replacement.
+- Record the decision and measured evidence; customer approval or paid adoption is not required.
 
 ## Documentation Ownership
 
-- `CYBERNETIC_PRODUCT_FRAMEWORK.md`: product philosophy, feature contract, and decision standard.
-- `SECOND_BRAIN_ARCHITECTURE_DECISION.md`: current architecture boundary, deferred tracks, and migration gate.
-- `MNEMON_DEV_PLAN.md`: active MongoEngine Mnemon implementation plan.
-- `MNEMON_BETA_TODO.md`: current beta checklist.
-- `MNEMON_BETA_RUNBOOK.md`: rollout and smoke-test procedure.
+- `TERAMINA_RESEARCH_STRATEGY.md`: active mission, research workflow, architecture proposal and staged delivery gates.
+- `SECOND_BRAIN_ARCHITECTURE_DECISION.md`: starting stack and evidence required for architecture changes.
+- `CYBERNETIC_PRODUCT_FRAMEWORK.md`: historical direction and reusable domain concepts.
+- `MNEMON_DEV_PLAN.md`: existing MongoEngine Mnemon implementation reference.
+- `MNEMON_BETA_TODO.md`: historical beta checklist.
+- `MNEMON_BETA_RUNBOOK.md`: retained rollout and smoke-test procedures; farmer beta is not a research prerequisite.

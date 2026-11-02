@@ -1,0 +1,109 @@
+{
+  "phases": {
+    "development": {
+      "worlds": 36,
+      "investigations": 180,
+      "attempts": 1440,
+      "checks": {
+        "familiar/triggered_variance/started": 12,
+        "familiar/triggered_variance/completed": 7,
+        "familiar/triggered_variance/retries": 0,
+        "familiar/triggered_signal/started": 12,
+        "familiar/triggered_signal/completed": 7,
+        "familiar/triggered_signal/retries": 0,
+        "familiar/signal_retry/started": 12,
+        "familiar/signal_retry/completed": 12,
+        "familiar/signal_retry/retries": 6,
+        "shifted/triggered_variance/started": 12,
+        "shifted/triggered_variance/completed": 9,
+        "shifted/triggered_variance/retries": 0,
+        "shifted/triggered_signal/started": 12,
+        "shifted/triggered_signal/completed": 9,
+        "shifted/triggered_signal/retries": 0,
+        "shifted/signal_retry/started": 12,
+        "shifted/signal_retry/completed": 11,
+        "shifted/signal_retry/retries": 4,
+        "novel/triggered_variance/started": 8,
+        "novel/triggered_variance/completed": 7,
+        "novel/triggered_variance/retries": 0,
+        "novel/triggered_signal/started": 8,
+        "novel/triggered_signal/completed": 7,
+        "novel/triggered_signal/retries": 0,
+        "novel/signal_retry/started": 8,
+        "novel/signal_retry/completed": 8,
+        "novel/signal_retry/retries": 1
+      },
+      "variance_signal_action_differences": 0,
+      "transfer_gate_passed": false,
+      "novelty_gate": {
+        "baseline": "scratch_active",
+        "passed": false,
+        "checks": {
+          "novel_rejection_gain": false,
+          "known_prediction": false,
+          "final_identification": true,
+          "transient_confidence": true,
+          "known_query_cost": false
+        }
+      }
+    },
+    "reserved": {
+      "worlds": 288,
+      "investigations": 1440,
+      "attempts": 11520,
+      "checks": {
+        "familiar/triggered_variance/started": 96,
+        "familiar/triggered_variance/completed": 68,
+        "familiar/triggered_variance/retries": 0,
+        "familiar/triggered_signal/started": 96,
+        "familiar/triggered_signal/completed": 67,
+        "familiar/triggered_signal/retries": 0,
+        "familiar/signal_retry/started": 96,
+        "familiar/signal_retry/completed": 96,
+        "familiar/signal_retry/retries": 36,
+        "shifted/triggered_variance/started": 96,
+        "shifted/triggered_variance/completed": 67,
+        "shifted/triggered_variance/retries": 0,
+        "shifted/triggered_signal/started": 96,
+        "shifted/triggered_signal/completed": 68,
+        "shifted/triggered_signal/retries": 0,
+        "shifted/signal_retry/started": 96,
+        "shifted/signal_retry/completed": 93,
+        "shifted/signal_retry/retries": 37,
+        "novel/triggered_variance/started": 85,
+        "novel/triggered_variance/completed": 60,
+        "novel/triggered_variance/retries": 0,
+        "novel/triggered_signal/started": 85,
+        "novel/triggered_signal/completed": 60,
+        "novel/triggered_signal/retries": 0,
+        "novel/signal_retry/started": 85,
+        "novel/signal_retry/completed": 83,
+        "novel/signal_retry/retries": 30
+      },
+      "variance_signal_action_differences": 10,
+      "transfer_gate_passed": false,
+      "novelty_gate": {
+        "baseline": "scratch_active",
+        "passed": false,
+        "checks": {
+          "novel_rejection_gain": true,
+          "known_prediction": true,
+          "final_identification": true,
+          "transient_confidence": true,
+          "known_query_cost": false
+        }
+      }
+    }
+  },
+  "identical_preexecution_protocol": true,
+  "identical_reserved_seed_commitment": true,
+  "identical_numerical_environment": true,
+  "fresh_world_seeds": true,
+  "previous_world_seeds_checked": 990,
+  "checkpoint_archive_verified": true,
+  "changed_checkpoint_files": [
+    "core-be-teramina-main/teramina/research/cumulative_learning.py",
+    "core-be-teramina-main/teramina/research/cumulative_learning_cli.py"
+  ],
+  "auditor_source": "import gzip\nimport hashlib\nimport json\nimport statistics\nimport sys\nfrom collections import Counter\nfrom pathlib import Path\n\nroot = Path(sys.argv[1])\n\n\ndef digest(value):\n    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(\",\", \":\"), allow_nan=False).encode()).hexdigest()\n\n\ndef events(path):\n    with gzip.open(path, \"rt\") as stream:\n        return [json.loads(line) for line in stream]\n\n\nphases, seeds, protocols, commitments, environments = {}, {}, [], [], []\nfor phase, expected_worlds in ((\"development\", 36), (\"reserved\", 288)):\n    base = root / \"research_examples\" / (\"sensitivity_\" + phase)\n    report = json.loads(base.with_suffix(\".json\").read_text())\n    manifest = json.loads(base.with_suffix(\".manifest.json\").read_text())\n    assert manifest.pop(\"hash\") == report[\"manifest_hash\"] == digest(manifest)\n    for name, source in manifest[\"sources\"].items():\n        assert digest(source) == manifest[\"source_hashes\"][name]\n        assert (root / \"core-be-teramina-main/teramina\" / name).read_text() == source\n    protocols.append(digest(manifest[\"protocol\"]))\n    commitments.append(manifest[\"reserved_seed_commitment\"])\n    environments.append((manifest[\"python\"], manifest[\"packages\"]))\n    journal = base.with_suffix(\".events.jsonl.gz\")\n    assert hashlib.sha256(journal.read_bytes()).hexdigest() == report[\"journal_hash\"]\n    rows = events(journal)\n    frozen = {row[\"replicate\"]: row[\"hash\"] for row in rows if row[\"kind\"] == \"memory_frozen\"}\n    assert max(i for i, row in enumerate(rows) if row[\"kind\"] == \"memory_frozen\") < next(i for i, row in enumerate(rows) if row[\"kind\"] == \"evaluation\")\n    assert not any(row[\"kind\"] == \"training_finding\" for row in rows)\n    worlds, observations, checks, selections = {}, {}, Counter(), {}\n    evaluation = [row for row in rows if row[\"kind\"] == \"evaluation\"]\n    assert len(evaluation) == expected_worlds * 5\n    for row in evaluation:\n        identity = (row[\"replicate\"], row[\"cohort\"], row[\"index\"])\n        if identity in worlds:\n            assert worlds[identity] == row[\"host_world\"]\n        worlds[identity] = row[\"host_world\"]\n        assert row[\"memory_hash\"] == frozen[row[\"replicate\"]]\n        finding, metrics, curve = row[\"finding\"], row[\"metrics\"], row[\"curve\"]\n        assert len(finding[\"observations\"]) == metrics[\"queries\"] == 8 and len(curve) == 9\n        assert metrics[\"post_evidence_loss\"] == statistics.mean(point[\"loss\"] for point in curve[2:])\n        assert metrics[\"false_confidence_fraction\"] == statistics.mean(point[\"false_confidence\"] for point in curve[1:])\n        assert metrics[\"final_false_identification\"] == float(curve[-1][\"false_confidence\"])\n        assert metrics[\"novel_rejection\"] == float(curve[-1][\"rejected\"])\n        actions = [point[\"action\"] for point in finding[\"observations\"]]\n        selections[(identity, row[\"arm\"])] = actions\n        for step, observation in enumerate(finding[\"observations\"]):\n            key = (identity, step, tuple(observation[\"action\"]))\n            if key in observations:\n                assert observations[key] == observation[\"value\"]\n            observations[key] = observation[\"value\"]\n        if \"temporal_check\" not in finding:\n            continue\n        check = finding[\"temporal_check\"]\n        positions = [index - 1 for index in check[\"measurement_attempts\"]]\n        assert check[\"attempts\"] == len(positions)\n        if not positions:\n            continue\n        assert positions[0] <= 6\n        assert finding[\"observations\"][positions[0]][\"before\"][\"status\"] == \"identified\"\n        selected = [finding[\"observations\"][index] for index in positions]\n        assert [point[\"action\"][0] for point in selected[:2]] == [0, 14]\n        assert len({tuple(point[\"action\"][1:]) for point in selected}) == 1\n        assert len(selected) <= min(4 if row[\"arm\"] == \"signal_retry\" else 2, 8 - positions[0])\n        observed = set()\n        for index, point in enumerate(selected):\n            action = tuple(point[\"action\"])\n            if index >= 2:\n                assert action not in observed\n            if point[\"value\"] is not None:\n                observed.add(action)\n        assert check[\"completed\"] == all(tuple(action) in observed for action in check[\"actions\"])\n        prefix = row[\"cohort\"] + \"/\" + row[\"arm\"]\n        checks[prefix + \"/started\"] += 1\n        checks[prefix + \"/completed\"] += check[\"completed\"]\n        checks[prefix + \"/retries\"] += max(0, len(selected) - 2)\n    assert len(worlds) == expected_worlds\n    seeds[phase] = {world[\"seed\"] for world in worlds.values()}\n    assert len(seeds[phase]) == expected_worlds\n    assert report[\"result\"][\"counts\"][\"evaluation_queries\"] == len(evaluation) * 8\n    assert report[\"result\"][\"counts\"][\"training_worlds\"] == report[\"result\"][\"counts\"][\"acquisition_queries\"] == 0\n    phases[phase] = {\"worlds\": len(worlds), \"investigations\": len(evaluation), \"attempts\": len(evaluation) * 8,\n                     \"checks\": dict(checks), \"variance_signal_action_differences\": sum(\n                         selections[(identity, \"triggered_variance\")] != selections[(identity, \"triggered_signal\")] for identity in worlds),\n                     \"transfer_gate_passed\": report[\"result\"][\"transfer_gate_passed\"],\n                     \"novelty_gate\": report[\"result\"][\"novelty_gate\"]}\n\nexpected_commitment = digest([int(digest((314159, \"reserved\", index, \"evaluation\"))[:16], 16) for index in range(8)])\nassert protocols[0] == protocols[1] and commitments == [expected_commitment] * 2\nassert environments[0] == environments[1]\nassert seeds[\"development\"].isdisjoint(seeds[\"reserved\"])\nold_seeds = set()\nfor name in (\"cumulative_development\", \"cumulative_reserved\", \"temporal_development\", \"temporal_reserved\"):\n    old_seeds.update(row[\"host_world\"][\"seed\"] for row in events(root / \"research_examples\" / (name + \".events.jsonl.gz\")) if \"host_world\" in row)\nassert all(values.isdisjoint(old_seeds) for values in seeds.values())\ncheckpoint = json.loads((root / \"research_examples/checkpoints/before_sensitivity_2026-10-17.json\").read_text())\nassert hashlib.sha256((root / checkpoint[\"archive\"]).read_bytes()).hexdigest() == checkpoint[\"archive_sha256\"]\nallowed = {\"README.md\", \"RESEARCH_WORKSPACE.md\", \"TERAMINA_PROJECT_SUMMARY_2026-10-17.md\",\n           \"core-be-teramina-main/teramina/research/cumulative_learning.py\",\n           \"core-be-teramina-main/teramina/research/cumulative_learning_cli.py\"}\nchanged = [name for name, expected in checkpoint[\"files\"].items() if hashlib.sha256((root / name).read_bytes()).hexdigest() != expected]\nassert set(changed) <= allowed\noutput = {\"phases\": phases, \"identical_preexecution_protocol\": True, \"identical_reserved_seed_commitment\": True,\n          \"identical_numerical_environment\": True,\n          \"fresh_world_seeds\": True, \"previous_world_seeds_checked\": len(old_seeds),\n          \"checkpoint_archive_verified\": True, \"changed_checkpoint_files\": changed,\n          \"auditor_source\": Path(__file__).read_text()}\ndestination = root / \"research_examples/sensitivity_verification.json\"\nwith destination.open(\"x\") as stream:\n    json.dump(output, stream, indent=2)\n    stream.write(\"\\n\")\nprint(json.dumps({key: value for key, value in output.items() if key != \"auditor_source\"}, indent=2))\n"
+}

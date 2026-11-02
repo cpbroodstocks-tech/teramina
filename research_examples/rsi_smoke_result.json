@@ -1,0 +1,578 @@
+{
+  "evidence_kind": "synthetic",
+  "purpose": "Software recursion and comparison smoke test; no biological efficacy claim",
+  "fixture": {
+    "cycles": 9,
+    "days_per_cycle": 100,
+    "weight_formula": "2 + 0.04 * day + 0.002 * day ** 2",
+    "note": "Identical synthetic replicas are not independent biological trials",
+    "records_hash": "ba77540247d33a17a2dab2009bb53c9a73cfef66a02775a1eb64167cb410e43c"
+  },
+  "request": {
+    "snapshot_id": "synthetic-software-fixture",
+    "seed_agent_id": null,
+    "question": "Does a research agent improve its successors on unseen aquaculture cycles?",
+    "target": "abw_g",
+    "horizon": 7,
+    "generations": 3,
+    "candidates_per_generation": 3,
+    "initial_agent": {
+      "portfolio": [
+        {
+          "method": "persistence",
+          "window": 7,
+          "damping": 1.0
+        },
+        {
+          "method": "trailing_trend",
+          "window": 7,
+          "damping": 1.0
+        },
+        {
+          "method": "damped_trend",
+          "window": 7,
+          "damping": 0.5
+        },
+        {
+          "method": "trailing_trend",
+          "window": 14,
+          "damping": 1.0
+        }
+      ],
+      "window_step": 3,
+      "damping_step": 0.25,
+      "proposal_style": "balanced",
+      "proposal_instruction": "Improve forecast-tool selection and your successor search using development feedback."
+    },
+    "proposer": "deterministic",
+    "seed": 17,
+    "max_seconds": 120,
+    "max_output_tokens": 2048,
+    "max_total_tokens": 32000,
+    "min_relative_gain": 0.02,
+    "max_task_regression": 0.05,
+    "plateau_generations": 2
+  },
+  "provenance": {
+    "engine_version": "aquaculture-forecast-v1",
+    "source_hashes": {
+      "inputs.py": "6406d58417dff5836feff69f6df622876710f2b89af915126573115d83c89bfb",
+      "schemas.py": "f17f7f9e4c334028f787b3f99c4026dca70d7f0f0fd13ea4f7d67f8eb5bec4f2",
+      "experiments.py": "1ae8baf27b6a54b6242c181d067a7c804a36e47d777dc34a262728411b33dd4e",
+      "services.py": "654486b91ef0442beb83ed5cdabc223e3c1a5cedc56092a539111ab39daf0bdc",
+      "models.py": "04c72148f03abe85468004d5217eeba1d2777d626599c82b38b241199704b0b9",
+      "tasks.py": "9bcf24b6ecaad0211137293a745313bea594c8bfd423bc9a5a2ad2d0ddf986b9",
+      "rsi.py": "f0e5a5a1f679a4475f07cb0d9ae2c2f7438d2b9ecc2003a9dc9e1afb530ffeca",
+      "rsi_agents.py": "dbaf3cd9a8b7a68d9b574f72ffd5b44522399051954da7c0f8436fdc7a7b59a8"
+    },
+    "python": "3.11.13",
+    "packages": {
+      "Django": "5.2.16",
+      "mongoengine": "0.29.3",
+      "pydantic": "2.13.4",
+      "openpyxl": "3.1.1",
+      "anthropic": "0.96.0"
+    }
+  },
+  "scope": "recursive_agent_configuration",
+  "initial_agent": {
+    "id": "2da148950dc28c776f0552f1bb560428fcb7c59b331a83ab497affbf7065baaf",
+    "genome": {
+      "portfolio": [
+        {
+          "method": "persistence",
+          "window": 7,
+          "damping": 1.0
+        },
+        {
+          "method": "trailing_trend",
+          "window": 7,
+          "damping": 1.0
+        },
+        {
+          "method": "damped_trend",
+          "window": 7,
+          "damping": 0.5
+        },
+        {
+          "method": "trailing_trend",
+          "window": 14,
+          "damping": 1.0
+        }
+      ],
+      "window_step": 3,
+      "damping_step": 0.25,
+      "proposal_style": "balanced",
+      "proposal_instruction": "Improve forecast-tool selection and your successor search using development feedback."
+    },
+    "selection": {
+      "loss": 0.024582411527168942,
+      "tasks": [
+        {
+          "task_id": "crop-2",
+          "loss": 0.024582411527168942,
+          "mae": 0.19599999999999992,
+          "count": 18,
+          "selected_policy": {
+            "method": "trailing_trend",
+            "window": 7,
+            "damping": 1.0
+          }
+        },
+        {
+          "task_id": "crop-4",
+          "loss": 0.024582411527168942,
+          "mae": 0.19599999999999992,
+          "count": 18,
+          "selected_policy": {
+            "method": "trailing_trend",
+            "window": 7,
+            "damping": 1.0
+          }
+        },
+        {
+          "task_id": "crop-8",
+          "loss": 0.024582411527168942,
+          "mae": 0.19599999999999992,
+          "count": 18,
+          "selected_policy": {
+            "method": "trailing_trend",
+            "window": 7,
+            "damping": 1.0
+          }
+        }
+      ],
+      "task_count": 3,
+      "policy_evaluations": 15
+    }
+  },
+  "selected_agents": {
+    "recursive": {
+      "id": "901332761b6dea684955469ba7d104f12cc37541f85c8a4ead8c28b028ecc5f0",
+      "genome": {
+        "portfolio": [
+          {
+            "method": "persistence",
+            "window": 7,
+            "damping": 1.0
+          },
+          {
+            "method": "trailing_trend",
+            "window": 2,
+            "damping": 0.55
+          },
+          {
+            "method": "damped_trend",
+            "window": 2,
+            "damping": 0.04999999999999999
+          },
+          {
+            "method": "trailing_trend",
+            "window": 9,
+            "damping": 0.55
+          }
+        ],
+        "window_step": 1,
+        "damping_step": 0.15000000000000002,
+        "proposal_style": "short_history",
+        "proposal_instruction": "Improve forecast-tool selection and your successor search using development feedback."
+      }
+    },
+    "frozen_proposer": {
+      "id": "dfa3d7ed2d6f65b77b06e19ce37eb93a49f9d788c2ff87750364351a8a4e154d",
+      "genome": {
+        "portfolio": [
+          {
+            "method": "persistence",
+            "window": 7,
+            "damping": 1.0
+          },
+          {
+            "method": "trailing_trend",
+            "window": 4,
+            "damping": 0.75
+          },
+          {
+            "method": "damped_trend",
+            "window": 4,
+            "damping": 0.25
+          },
+          {
+            "method": "trailing_trend",
+            "window": 11,
+            "damping": 0.75
+          }
+        ],
+        "window_step": 2,
+        "damping_step": 0.2,
+        "proposal_style": "short_history",
+        "proposal_instruction": "Improve forecast-tool selection and your successor search using development feedback."
+      }
+    },
+    "random_search": {
+      "id": "987a79e15c99b6d7901f4a5f5adba0a7c5ae924a95d95c4acfcc188b7ce08c80",
+      "genome": {
+        "portfolio": [
+          {
+            "method": "damped_trend",
+            "window": 59,
+            "damping": 1.0
+          },
+          {
+            "method": "persistence",
+            "window": 47,
+            "damping": 0.75
+          },
+          {
+            "method": "trailing_trend",
+            "window": 2,
+            "damping": 0.75
+          },
+          {
+            "method": "trailing_trend",
+            "window": 16,
+            "damping": 1.0
+          }
+        ],
+        "window_step": 9,
+        "damping_step": 0.25,
+        "proposal_style": "long_history",
+        "proposal_instruction": "Improve forecast-tool selection and your successor search using development feedback."
+      }
+    }
+  },
+  "accepted_recursive_lineage": [
+    {
+      "id": "dfa3d7ed2d6f65b77b06e19ce37eb93a49f9d788c2ff87750364351a8a4e154d",
+      "parent_id": "2da148950dc28c776f0552f1bb560428fcb7c59b331a83ab497affbf7065baaf",
+      "arm": "recursive",
+      "generation": 0,
+      "slot": 0,
+      "genome": {
+        "portfolio": [
+          {
+            "method": "persistence",
+            "window": 7,
+            "damping": 1.0
+          },
+          {
+            "method": "trailing_trend",
+            "window": 4,
+            "damping": 0.75
+          },
+          {
+            "method": "damped_trend",
+            "window": 4,
+            "damping": 0.25
+          },
+          {
+            "method": "trailing_trend",
+            "window": 11,
+            "damping": 0.75
+          }
+        ],
+        "window_step": 2,
+        "damping_step": 0.2,
+        "proposal_style": "short_history",
+        "proposal_instruction": "Improve forecast-tool selection and your successor search using development feedback."
+      },
+      "changes": {
+        "portfolio": {
+          "before": [
+            {
+              "method": "persistence",
+              "window": 7,
+              "damping": 1.0
+            },
+            {
+              "method": "trailing_trend",
+              "window": 7,
+              "damping": 1.0
+            },
+            {
+              "method": "damped_trend",
+              "window": 7,
+              "damping": 0.5
+            },
+            {
+              "method": "trailing_trend",
+              "window": 14,
+              "damping": 1.0
+            }
+          ],
+          "after": [
+            {
+              "method": "persistence",
+              "window": 7,
+              "damping": 1.0
+            },
+            {
+              "method": "trailing_trend",
+              "window": 4,
+              "damping": 0.75
+            },
+            {
+              "method": "damped_trend",
+              "window": 4,
+              "damping": 0.25
+            },
+            {
+              "method": "trailing_trend",
+              "window": 11,
+              "damping": 0.75
+            }
+          ]
+        },
+        "window_step": {
+          "before": 3,
+          "after": 2
+        },
+        "damping_step": {
+          "before": 0.25,
+          "after": 0.2
+        },
+        "proposal_style": {
+          "before": "balanced",
+          "after": "short_history"
+        }
+      },
+      "selection": {
+        "loss": 0.019314751914204165,
+        "tasks": [
+          {
+            "task_id": "crop-2",
+            "loss": 0.019314751914204165,
+            "mae": 0.15399999999999991,
+            "count": 18,
+            "selected_policy": {
+              "method": "trailing_trend",
+              "window": 4,
+              "damping": 0.75
+            }
+          },
+          {
+            "task_id": "crop-4",
+            "loss": 0.019314751914204165,
+            "mae": 0.15399999999999991,
+            "count": 18,
+            "selected_policy": {
+              "method": "trailing_trend",
+              "window": 4,
+              "damping": 0.75
+            }
+          },
+          {
+            "task_id": "crop-8",
+            "loss": 0.019314751914204165,
+            "mae": 0.15399999999999991,
+            "count": 18,
+            "selected_policy": {
+              "method": "trailing_trend",
+              "window": 4,
+              "damping": 0.75
+            }
+          }
+        ],
+        "task_count": 3,
+        "policy_evaluations": 15
+      },
+      "accepted": true,
+      "decision": {
+        "gain": 0.005267659612964777,
+        "regressed_tasks": [],
+        "reason": "selection_gain"
+      }
+    },
+    {
+      "id": "901332761b6dea684955469ba7d104f12cc37541f85c8a4ead8c28b028ecc5f0",
+      "parent_id": "dfa3d7ed2d6f65b77b06e19ce37eb93a49f9d788c2ff87750364351a8a4e154d",
+      "arm": "recursive",
+      "generation": 1,
+      "slot": 0,
+      "genome": {
+        "portfolio": [
+          {
+            "method": "persistence",
+            "window": 7,
+            "damping": 1.0
+          },
+          {
+            "method": "trailing_trend",
+            "window": 2,
+            "damping": 0.55
+          },
+          {
+            "method": "damped_trend",
+            "window": 2,
+            "damping": 0.04999999999999999
+          },
+          {
+            "method": "trailing_trend",
+            "window": 9,
+            "damping": 0.55
+          }
+        ],
+        "window_step": 1,
+        "damping_step": 0.15000000000000002,
+        "proposal_style": "short_history",
+        "proposal_instruction": "Improve forecast-tool selection and your successor search using development feedback."
+      },
+      "changes": {
+        "portfolio": {
+          "before": [
+            {
+              "method": "persistence",
+              "window": 7,
+              "damping": 1.0
+            },
+            {
+              "method": "trailing_trend",
+              "window": 4,
+              "damping": 0.75
+            },
+            {
+              "method": "damped_trend",
+              "window": 4,
+              "damping": 0.25
+            },
+            {
+              "method": "trailing_trend",
+              "window": 11,
+              "damping": 0.75
+            }
+          ],
+          "after": [
+            {
+              "method": "persistence",
+              "window": 7,
+              "damping": 1.0
+            },
+            {
+              "method": "trailing_trend",
+              "window": 2,
+              "damping": 0.55
+            },
+            {
+              "method": "damped_trend",
+              "window": 2,
+              "damping": 0.04999999999999999
+            },
+            {
+              "method": "trailing_trend",
+              "window": 9,
+              "damping": 0.55
+            }
+          ]
+        },
+        "window_step": {
+          "before": 2,
+          "after": 1
+        },
+        "damping_step": {
+          "before": 0.2,
+          "after": 0.15000000000000002
+        }
+      },
+      "selection": {
+        "loss": 0.01580297883889433,
+        "tasks": [
+          {
+            "task_id": "crop-2",
+            "loss": 0.01580297883889433,
+            "mae": 0.12600000000000003,
+            "count": 18,
+            "selected_policy": {
+              "method": "trailing_trend",
+              "window": 2,
+              "damping": 0.55
+            }
+          },
+          {
+            "task_id": "crop-4",
+            "loss": 0.01580297883889433,
+            "mae": 0.12600000000000003,
+            "count": 18,
+            "selected_policy": {
+              "method": "trailing_trend",
+              "window": 2,
+              "damping": 0.55
+            }
+          },
+          {
+            "task_id": "crop-8",
+            "loss": 0.01580297883889433,
+            "mae": 0.12600000000000003,
+            "count": 18,
+            "selected_policy": {
+              "method": "trailing_trend",
+              "window": 2,
+              "damping": 0.55
+            }
+          }
+        ],
+        "task_count": 3,
+        "policy_evaluations": 15
+      },
+      "accepted": true,
+      "decision": {
+        "gain": 0.003511773075309834,
+        "regressed_tasks": [],
+        "reason": "selection_gain"
+      }
+    }
+  ],
+  "final_test_losses": {
+    "seed": 0.024582411527168942,
+    "recursive": 0.01580297883889433,
+    "frozen_proposer": 0.019314751914204165,
+    "random_search": 0.01580297883889433
+  },
+  "split": {
+    "method": "disjoint_cycle_tasks_with_inner_chronological_labels",
+    "tasks": {
+      "development": [
+        "crop-7",
+        "crop-1",
+        "crop-3"
+      ],
+      "selection": [
+        "crop-2",
+        "crop-4",
+        "crop-8"
+      ],
+      "test": [
+        "crop-5",
+        "crop-0",
+        "crop-6"
+      ]
+    },
+    "excluded_cycles": [],
+    "cross_farm_transfer_tested": false
+  },
+  "budget": {
+    "arms": {
+      "recursive": {
+        "candidate_slots": 9,
+        "policy_evaluations": 180,
+        "proposal_calls": 0
+      },
+      "frozen_proposer": {
+        "candidate_slots": 9,
+        "policy_evaluations": 180,
+        "proposal_calls": 0
+      },
+      "random_search": {
+        "candidate_slots": 9,
+        "policy_evaluations": 180,
+        "proposal_calls": 0
+      }
+    },
+    "matched_candidate_slots": true,
+    "comparison": "Matched agent and policy evaluation slots; provider tokens and wall time reported separately, not equal total compute"
+  },
+  "beats_seed": true,
+  "beats_controls": false,
+  "recursion_advantage_observed": false,
+  "generations_completed": 3,
+  "stop_reason": "generation_limit"
+}

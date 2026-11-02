@@ -19,6 +19,8 @@ import iconHarvest from "/assets/images/icons/harvest.svg";
 import iconOverview from "/assets/images/icons/overview.svg";
 import iconProfile from "/assets/images/icons/profile.svg";
 
+const Research = lazy(() => import("features/research"));
+
 const Home = lazy(() => import("pages/home"));
 const SignIn = lazy(() => import("pages/signin"));
 const NotFound = lazy(() => import("pages/notfound"));
@@ -104,9 +106,17 @@ const routes = [
     ),
     children: [
       {
+        path: "research",
+        label: "MENU.RESEARCH",
+        element: <Research />,
+        icon: <PsychologyIcon fontSize="small" />,
+        category: "parrent",
+        group: "MENU_GROUP.RESEARCH",
+      },
+      {
         path: "",
-        label: "MENU.TODAY",
-        element: <Navigate to="/dashboard/today" replace />,
+        label: "MENU.RESEARCH",
+        element: <Navigate to="/dashboard/research" replace />,
         icon: <TodayIcon fontSize="small" />,
         category: "children",
       },

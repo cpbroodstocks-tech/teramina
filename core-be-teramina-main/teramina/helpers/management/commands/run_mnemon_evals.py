@@ -29,18 +29,31 @@ class Command(BaseCommand):
             help="Return exit code 0 even when eval gates fail",
         )
 
+        parser.add_argument("--traces", help="Separate JSON file of tool traces keyed by case id (offline evidence only)")
+
     def handle(self, *args, **options):
-        cases = load_answer_cases(options["answers"])
+        try:
+            cases = load_answer_cases(options["answers"])
+            traces = {}
+            if options.get("traces"):
+                with open(options["traces"], encoding="utf-8") as handle:
+                    traces = json.load(handle)
+                if not isinstance(traces, dict) or not all(isinstance(value, list) for value in traces.values()):
+                    raise ValueError("Traces must map case ids to event lists")
+        except (OSError, ValueError) as exc:
+            raise CommandError(f"Invalid Mnemon input: {exc}") from exc
         if not cases:
             raise CommandError("No Mnemon answer cases found")
 
-        result = evaluate_answer_set(cases)
+        result = evaluate_answer_set(cases, traces=traces)
         if options["json"]:
             self.stdout.write(json.dumps(result, indent=2, sort_keys=True))
         else:
             self.stdout.write(
                 f"Mnemon eval: {result['passed_count']}/{result['total']} passed"
             )
+            for error in result["errors"]:
+                self.stdout.write(f"- ERROR {error}")
             for item in result["results"]:
                 status = "PASS" if item["passed"] else "FAIL"
                 self.stdout.write(f"- {status} {item['id']}")

@@ -43,6 +43,8 @@ from teramina.content.controllers.content_controller import router as content_ro
 from teramina.advisory.controllers.advisory_controller import router as advisory_router
 from teramina.billing.controllers.billing_controller import router as billing_router
 
+from teramina.research.controllers import router as research_router
+
 api = NinjaAPI(
     title="Teramina Backend API",
     version="v1.0.0",
@@ -79,3 +81,5 @@ api.add_router("/report", share_router)
 api.add_router("/content", content_router)
 api.add_router("/advisory", advisory_router)
 api.add_router("/billing", billing_router)
+
+api.add_router("/research", research_router)

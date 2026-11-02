@@ -1,0 +1,1794 @@
+{
+  "manifest_hash": "eb1bbf73efef69e469cab98ea26cd633e69723efc77052de52e5b841c9e9624d",
+  "request": {
+    "seed": 271828,
+    "replicates": 8,
+    "training_worlds": 18,
+    "cohort_worlds": 12,
+    "budget": 6
+  },
+  "elapsed_seconds": 64.60224358200139,
+  "journal_hash": "d6a6c06904a08267014722e5e352ca939d5cb6e34a0ba4f7d2258766e62df82d",
+  "result": {
+    "version": "farm-model-world-learning-v1",
+    "evidence_kind": "synthetic",
+    "summary": {
+      "familiar": {
+        "memory_active": {
+          "learning_curve_loss": 0.0004636416793832304,
+          "final_loss": 5.073160697008226e-18,
+          "abstention_fraction": 0,
+          "confidently_wrong_fraction": 0,
+          "false_identification": 0.0,
+          "correct_identification": 1.0,
+          "rejection_rate": 0.0,
+          "identification_steps_capped": 1.0104166666666667,
+          "rejection_steps_capped": 7,
+          "prediction_work": 347.09375,
+          "interventions": 6,
+          "evaluation_prediction_work": 414.5
+        },
+        "scratch_active": {
+          "learning_curve_loss": 0.0005765879331797113,
+          "final_loss": 4.8551313407388275e-18,
+          "abstention_fraction": 0,
+          "confidently_wrong_fraction": 0,
+          "false_identification": 0.0,
+          "correct_identification": 1.0,
+          "rejection_rate": 0.0,
+          "identification_steps_capped": 1.0104166666666667,
+          "rejection_steps_capped": 7,
+          "prediction_work": 347.09375,
+          "interventions": 6,
+          "evaluation_prediction_work": 414.5
+        },
+        "memory_random": {
+          "learning_curve_loss": 0.0005714246613021767,
+          "final_loss": 5.073160697008226e-18,
+          "abstention_fraction": 0,
+          "confidently_wrong_fraction": 0,
+          "false_identification": 0.0,
+          "correct_identification": 1.0,
+          "rejection_rate": 0.0,
+          "identification_steps_capped": 1.2604166666666667,
+          "rejection_steps_capped": 7,
+          "prediction_work": 347.84375,
+          "interventions": 6,
+          "evaluation_prediction_work": 426.5
+        },
+        "scratch_random": {
+          "learning_curve_loss": 0.0007010487787399785,
+          "final_loss": 4.8551313407388275e-18,
+          "abstention_fraction": 0,
+          "confidently_wrong_fraction": 0,
+          "false_identification": 0.0,
+          "correct_identification": 1.0,
+          "rejection_rate": 0.0,
+          "identification_steps_capped": 1.2604166666666667,
+          "rejection_steps_capped": 7,
+          "prediction_work": 347.84375,
+          "interventions": 6,
+          "evaluation_prediction_work": 426.5
+        }
+      },
+      "shifted": {
+        "memory_active": {
+          "learning_curve_loss": 0.0007032870642953315,
+          "final_loss": 3.809399842289374e-18,
+          "abstention_fraction": 0,
+          "confidently_wrong_fraction": 0,
+          "false_identification": 0.0,
+          "correct_identification": 1.0,
+          "rejection_rate": 0.0,
+          "identification_steps_capped": 1,
+          "rejection_steps_capped": 7,
+          "prediction_work": 340.29166666666663,
+          "interventions": 6,
+          "evaluation_prediction_work": 284
+        },
+        "scratch_active": {
+          "learning_curve_loss": 0.0006247000783276482,
+          "final_loss": 3.628778216749668e-18,
+          "abstention_fraction": 0,
+          "confidently_wrong_fraction": 0,
+          "false_identification": 0.0,
+          "correct_identification": 1.0,
+          "rejection_rate": 0.0,
+          "identification_steps_capped": 1,
+          "rejection_steps_capped": 7,
+          "prediction_work": 340.29166666666663,
+          "interventions": 6,
+          "evaluation_prediction_work": 284
+        },
+        "memory_random": {
+          "learning_curve_loss": 0.0007267014953580409,
+          "final_loss": 3.809399842289374e-18,
+          "abstention_fraction": 0,
+          "confidently_wrong_fraction": 0,
+          "false_identification": 0.0,
+          "correct_identification": 1.0,
+          "rejection_rate": 0.0,
+          "identification_steps_capped": 1.0416666666666667,
+          "rejection_steps_capped": 7,
+          "prediction_work": 340.41666666666663,
+          "interventions": 6,
+          "evaluation_prediction_work": 286
+        },
+        "scratch_random": {
+          "learning_curve_loss": 0.0006462094297262821,
+          "final_loss": 3.628778216749668e-18,
+          "abstention_fraction": 0,
+          "confidently_wrong_fraction": 0,
+          "false_identification": 0.0,
+          "correct_identification": 1.0,
+          "rejection_rate": 0.0,
+          "identification_steps_capped": 1.0416666666666667,
+          "rejection_steps_capped": 7,
+          "prediction_work": 340.41666666666663,
+          "interventions": 6,
+          "evaluation_prediction_work": 286
+        }
+      },
+      "novel": {
+        "memory_active": {
+          "learning_curve_loss": 1.6702830800436432,
+          "final_loss": 2.0,
+          "abstention_fraction": 0.8348214285714285,
+          "confidently_wrong_fraction": 0.020833333333333332,
+          "false_identification": 0.0,
+          "correct_identification": 0.0,
+          "rejection_rate": 1.0,
+          "identification_steps_capped": 7,
+          "rejection_steps_capped": 1.15625,
+          "prediction_work": 333.5,
+          "interventions": 6,
+          "evaluation_prediction_work": 152
+        },
+        "scratch_active": {
+          "learning_curve_loss": 1.6823532596575992,
+          "final_loss": 2.0,
+          "abstention_fraction": 0.8407738095238095,
+          "confidently_wrong_fraction": 0.01488095238095238,
+          "false_identification": 0.0,
+          "correct_identification": 0.0,
+          "rejection_rate": 1.0,
+          "identification_steps_capped": 7,
+          "rejection_steps_capped": 1.1145833333333333,
+          "prediction_work": 333.375,
+          "interventions": 6,
+          "evaluation_prediction_work": 150
+        },
+        "memory_random": {
+          "learning_curve_loss": 1.5633064202642533,
+          "final_loss": 2.0,
+          "abstention_fraction": 0.78125,
+          "confidently_wrong_fraction": 0.05952380952380952,
+          "false_identification": 0.0,
+          "correct_identification": 0.0,
+          "rejection_rate": 1.0,
+          "identification_steps_capped": 7,
+          "rejection_steps_capped": 1.53125,
+          "prediction_work": 334.9375,
+          "interventions": 6,
+          "evaluation_prediction_work": 175
+        },
+        "scratch_random": {
+          "learning_curve_loss": 1.5635200142146926,
+          "final_loss": 2.0,
+          "abstention_fraction": 0.78125,
+          "confidently_wrong_fraction": 0.05952380952380952,
+          "false_identification": 0.0,
+          "correct_identification": 0.0,
+          "rejection_rate": 1.0,
+          "identification_steps_capped": 7,
+          "rejection_steps_capped": 1.53125,
+          "prediction_work": 334.9375,
+          "interventions": 6,
+          "evaluation_prediction_work": 175
+        }
+      }
+    },
+    "comparisons": {
+      "familiar": {
+        "mean_reduction": 0.00011294625379648093,
+        "interval_95": [
+          8.309643859363982e-05,
+          0.0001474661462371532
+        ],
+        "unit": "independent curriculum seed",
+        "replicates": 8,
+        "relative_reduction": 0.19588730061278922
+      },
+      "shifted": {
+        "mean_reduction": -7.85869859676832e-05,
+        "interval_95": [
+          -0.00011616005420761477,
+          -4.727002843235085e-05
+        ],
+        "unit": "independent curriculum seed",
+        "replicates": 8,
+        "relative_reduction": -0.12579954556443196
+      },
+      "novel": {
+        "mean_reduction": 0.012070179613956067,
+        "interval_95": [
+          0.00014242486369653307,
+          0.0358615804988483
+        ],
+        "unit": "independent curriculum seed",
+        "replicates": 8,
+        "relative_reduction": 0.007174580929817706
+      }
+    },
+    "familiar_memory_benefit_observed": true,
+    "broader_transfer_gate_passed": false,
+    "replications": [
+      {
+        "replicate": 0,
+        "seed": 2753703487497879745,
+        "memory": {
+          "dpi": 4,
+          "temperature": 1,
+          "water_adjusted": 13
+        },
+        "memory_hash": "93f311f485722b6dfbfb2eea0dd0d8afbeffa06564383a9caf87a25bfe6e3929",
+        "training_interventions": 108,
+        "training_prediction_work": 6224,
+        "cohorts": {
+          "familiar": {
+            "memory_active": {
+              "learning_curve_loss": 0.0005048032158525725,
+              "final_loss": 5.273899508827529e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1,
+              "rejection_steps_capped": 7,
+              "prediction_work": 347.1666666666667,
+              "interventions": 6,
+              "evaluation_prediction_work": 416
+            },
+            "scratch_active": {
+              "learning_curve_loss": 0.0005776239593815614,
+              "final_loss": 5.273899508827529e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1,
+              "rejection_steps_capped": 7,
+              "prediction_work": 347.1666666666667,
+              "interventions": 6,
+              "evaluation_prediction_work": 416
+            },
+            "memory_random": {
+              "learning_curve_loss": 0.0005356312233156683,
+              "final_loss": 5.273899508827529e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1.25,
+              "rejection_steps_capped": 7,
+              "prediction_work": 347.9166666666667,
+              "interventions": 6,
+              "evaluation_prediction_work": 428
+            },
+            "scratch_random": {
+              "learning_curve_loss": 0.0007009359892339448,
+              "final_loss": 5.273899508827529e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1.25,
+              "rejection_steps_capped": 7,
+              "prediction_work": 347.9166666666667,
+              "interventions": 6,
+              "evaluation_prediction_work": 428
+            }
+          },
+          "shifted": {
+            "memory_active": {
+              "learning_curve_loss": 0.0006064873826053273,
+              "final_loss": 3.0983143912980096e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1,
+              "rejection_steps_capped": 7,
+              "prediction_work": 338.8333333333333,
+              "interventions": 6,
+              "evaluation_prediction_work": 256
+            },
+            "scratch_active": {
+              "learning_curve_loss": 0.0006076700133702251,
+              "final_loss": 3.0983143912980096e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1,
+              "rejection_steps_capped": 7,
+              "prediction_work": 338.8333333333333,
+              "interventions": 6,
+              "evaluation_prediction_work": 256
+            },
+            "memory_random": {
+              "learning_curve_loss": 0.0006064873826053273,
+              "final_loss": 3.0983143912980096e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1,
+              "rejection_steps_capped": 7,
+              "prediction_work": 338.8333333333333,
+              "interventions": 6,
+              "evaluation_prediction_work": 256
+            },
+            "scratch_random": {
+              "learning_curve_loss": 0.0006076700133702251,
+              "final_loss": 3.0983143912980096e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1,
+              "rejection_steps_capped": 7,
+              "prediction_work": 338.8333333333333,
+              "interventions": 6,
+              "evaluation_prediction_work": 256
+            }
+          },
+          "novel": {
+            "memory_active": {
+              "learning_curve_loss": 1.6672513435619638,
+              "final_loss": 2.0,
+              "abstention_fraction": 0.8333333333333333,
+              "confidently_wrong_fraction": 0.023809523809523808,
+              "false_identification": 0.0,
+              "correct_identification": 0.0,
+              "rejection_rate": 1.0,
+              "identification_steps_capped": 7,
+              "rejection_steps_capped": 1.1666666666666667,
+              "prediction_work": 333.5,
+              "interventions": 6,
+              "evaluation_prediction_work": 152
+            },
+            "scratch_active": {
+              "learning_curve_loss": 1.6675017680153412,
+              "final_loss": 2.0,
+              "abstention_fraction": 0.8333333333333333,
+              "confidently_wrong_fraction": 0.023809523809523808,
+              "false_identification": 0.0,
+              "correct_identification": 0.0,
+              "rejection_rate": 1.0,
+              "identification_steps_capped": 7,
+              "rejection_steps_capped": 1.1666666666666667,
+              "prediction_work": 333.5,
+              "interventions": 6,
+              "evaluation_prediction_work": 152
+            },
+            "memory_random": {
+              "learning_curve_loss": 1.5008317914997824,
+              "final_loss": 2.0,
+              "abstention_fraction": 0.75,
+              "confidently_wrong_fraction": 0.08333333333333333,
+              "false_identification": 0.0,
+              "correct_identification": 0.0,
+              "rejection_rate": 1.0,
+              "identification_steps_capped": 7,
+              "rejection_steps_capped": 1.75,
+              "prediction_work": 335.75,
+              "interventions": 6,
+              "evaluation_prediction_work": 188
+            },
+            "scratch_random": {
+              "learning_curve_loss": 1.501145020783794,
+              "final_loss": 2.0,
+              "abstention_fraction": 0.75,
+              "confidently_wrong_fraction": 0.08333333333333333,
+              "false_identification": 0.0,
+              "correct_identification": 0.0,
+              "rejection_rate": 1.0,
+              "identification_steps_capped": 7,
+              "rejection_steps_capped": 1.75,
+              "prediction_work": 335.75,
+              "interventions": 6,
+              "evaluation_prediction_work": 188
+            }
+          }
+        }
+      },
+      {
+        "replicate": 1,
+        "seed": 12025016862064697752,
+        "memory": {
+          "dpi": 3,
+          "temperature": 4,
+          "water_adjusted": 11
+        },
+        "memory_hash": "a599fa12b656499c6fe3e966036752b54b2532d13a795da7da0a5bf68e4b6a7f",
+        "training_interventions": 108,
+        "training_prediction_work": 6240,
+        "cohorts": {
+          "familiar": {
+            "memory_active": {
+              "learning_curve_loss": 0.0005193096099324741,
+              "final_loss": 5.646543811074398e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1,
+              "rejection_steps_capped": 7,
+              "prediction_work": 347.1666666666667,
+              "interventions": 6,
+              "evaluation_prediction_work": 416
+            },
+            "scratch_active": {
+              "learning_curve_loss": 0.0005916097239702323,
+              "final_loss": 5.000526237740406e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1,
+              "rejection_steps_capped": 7,
+              "prediction_work": 347.1666666666667,
+              "interventions": 6,
+              "evaluation_prediction_work": 416
+            },
+            "memory_random": {
+              "learning_curve_loss": 0.0006570239309551252,
+              "final_loss": 5.646543811074398e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1.25,
+              "rejection_steps_capped": 7,
+              "prediction_work": 347.9166666666667,
+              "interventions": 6,
+              "evaluation_prediction_work": 428
+            },
+            "scratch_random": {
+              "learning_curve_loss": 0.0007149217538226153,
+              "final_loss": 5.000526237740406e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1.25,
+              "rejection_steps_capped": 7,
+              "prediction_work": 347.9166666666667,
+              "interventions": 6,
+              "evaluation_prediction_work": 428
+            }
+          },
+          "shifted": {
+            "memory_active": {
+              "learning_curve_loss": 0.0007087040339133004,
+              "final_loss": 5.3273773676185345e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1,
+              "rejection_steps_capped": 7,
+              "prediction_work": 340.5,
+              "interventions": 6,
+              "evaluation_prediction_work": 288
+            },
+            "scratch_active": {
+              "learning_curve_loss": 0.0006454584522624448,
+              "final_loss": 4.65918758427932e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1,
+              "rejection_steps_capped": 7,
+              "prediction_work": 340.5,
+              "interventions": 6,
+              "evaluation_prediction_work": 288
+            },
+            "memory_random": {
+              "learning_curve_loss": 0.0007087040339133004,
+              "final_loss": 5.3273773676185345e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1,
+              "rejection_steps_capped": 7,
+              "prediction_work": 340.5,
+              "interventions": 6,
+              "evaluation_prediction_work": 288
+            },
+            "scratch_random": {
+              "learning_curve_loss": 0.0006454584522624448,
+              "final_loss": 4.65918758427932e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1,
+              "rejection_steps_capped": 7,
+              "prediction_work": 340.5,
+              "interventions": 6,
+              "evaluation_prediction_work": 288
+            }
+          },
+          "novel": {
+            "memory_active": {
+              "learning_curve_loss": 1.6911719891337613,
+              "final_loss": 2.0,
+              "abstention_fraction": 0.8452380952380952,
+              "confidently_wrong_fraction": 0.011904761904761904,
+              "false_identification": 0.0,
+              "correct_identification": 0.0,
+              "rejection_rate": 1.0,
+              "identification_steps_capped": 7,
+              "rejection_steps_capped": 1.0833333333333333,
+              "prediction_work": 333.25,
+              "interventions": 6,
+              "evaluation_prediction_work": 148
+            },
+            "scratch_active": {
+              "learning_curve_loss": 1.691299378292018,
+              "final_loss": 2.0,
+              "abstention_fraction": 0.8452380952380952,
+              "confidently_wrong_fraction": 0.011904761904761904,
+              "false_identification": 0.0,
+              "correct_identification": 0.0,
+              "rejection_rate": 1.0,
+              "identification_steps_capped": 7,
+              "rejection_steps_capped": 1.0833333333333333,
+              "prediction_work": 333.25,
+              "interventions": 6,
+              "evaluation_prediction_work": 148
+            },
+            "memory_random": {
+              "learning_curve_loss": 1.5485196434389765,
+              "final_loss": 2.0,
+              "abstention_fraction": 0.7738095238095237,
+              "confidently_wrong_fraction": 0.08333333333333333,
+              "false_identification": 0.0,
+              "correct_identification": 0.0,
+              "rejection_rate": 1.0,
+              "identification_steps_capped": 7,
+              "rejection_steps_capped": 1.5833333333333333,
+              "prediction_work": 334.75,
+              "interventions": 6,
+              "evaluation_prediction_work": 172
+            },
+            "scratch_random": {
+              "learning_curve_loss": 1.5486470325972332,
+              "final_loss": 2.0,
+              "abstention_fraction": 0.7738095238095237,
+              "confidently_wrong_fraction": 0.08333333333333333,
+              "false_identification": 0.0,
+              "correct_identification": 0.0,
+              "rejection_rate": 1.0,
+              "identification_steps_capped": 7,
+              "rejection_steps_capped": 1.5833333333333333,
+              "prediction_work": 334.75,
+              "interventions": 6,
+              "evaluation_prediction_work": 172
+            }
+          }
+        }
+      },
+      {
+        "replicate": 2,
+        "seed": 16934448647384572938,
+        "memory": {
+          "dpi": 0,
+          "temperature": 3,
+          "water_adjusted": 15
+        },
+        "memory_hash": "565087bc8be9b73fe624d15e38886b724709794beb61683168def0cc966ecd37",
+        "training_interventions": 108,
+        "training_prediction_work": 6267,
+        "cohorts": {
+          "familiar": {
+            "memory_active": {
+              "learning_curve_loss": 0.0005097296806294323,
+              "final_loss": 5.58305066424126e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1,
+              "rejection_steps_capped": 7,
+              "prediction_work": 346.3333333333333,
+              "interventions": 6,
+              "evaluation_prediction_work": 400
+            },
+            "scratch_active": {
+              "learning_curve_loss": 0.0006005520865845148,
+              "final_loss": 5.58305066424126e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1,
+              "rejection_steps_capped": 7,
+              "prediction_work": 346.3333333333333,
+              "interventions": 6,
+              "evaluation_prediction_work": 400
+            },
+            "memory_random": {
+              "learning_curve_loss": 0.0007155054101322341,
+              "final_loss": 5.58305066424126e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1.3333333333333333,
+              "rejection_steps_capped": 7,
+              "prediction_work": 347.3333333333333,
+              "interventions": 6,
+              "evaluation_prediction_work": 416
+            },
+            "scratch_random": {
+              "learning_curve_loss": 0.0007588411092789777,
+              "final_loss": 5.58305066424126e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1.3333333333333333,
+              "rejection_steps_capped": 7,
+              "prediction_work": 347.3333333333333,
+              "interventions": 6,
+              "evaluation_prediction_work": 416
+            }
+          },
+          "shifted": {
+            "memory_active": {
+              "learning_curve_loss": 0.0008175449729428113,
+              "final_loss": 3.320288448282115e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1,
+              "rejection_steps_capped": 7,
+              "prediction_work": 338.8333333333333,
+              "interventions": 6,
+              "evaluation_prediction_work": 256
+            },
+            "scratch_active": {
+              "learning_curve_loss": 0.0006325100215525666,
+              "final_loss": 3.320288448282115e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1,
+              "rejection_steps_capped": 7,
+              "prediction_work": 338.8333333333333,
+              "interventions": 6,
+              "evaluation_prediction_work": 256
+            },
+            "memory_random": {
+              "learning_curve_loss": 0.0008175449729428113,
+              "final_loss": 3.320288448282115e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1,
+              "rejection_steps_capped": 7,
+              "prediction_work": 338.8333333333333,
+              "interventions": 6,
+              "evaluation_prediction_work": 256
+            },
+            "scratch_random": {
+              "learning_curve_loss": 0.0006325100215525666,
+              "final_loss": 3.320288448282115e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1,
+              "rejection_steps_capped": 7,
+              "prediction_work": 338.8333333333333,
+              "interventions": 6,
+              "evaluation_prediction_work": 256
+            }
+          },
+          "novel": {
+            "memory_active": {
+              "learning_curve_loss": 1.667300046856804,
+              "final_loss": 2.0,
+              "abstention_fraction": 0.8333333333333333,
+              "confidently_wrong_fraction": 0.023809523809523808,
+              "false_identification": 0.0,
+              "correct_identification": 0.0,
+              "rejection_rate": 1.0,
+              "identification_steps_capped": 7,
+              "rejection_steps_capped": 1.1666666666666667,
+              "prediction_work": 333.5,
+              "interventions": 6,
+              "evaluation_prediction_work": 152
+            },
+            "scratch_active": {
+              "learning_curve_loss": 1.6674818266733509,
+              "final_loss": 2.0,
+              "abstention_fraction": 0.8333333333333333,
+              "confidently_wrong_fraction": 0.023809523809523808,
+              "false_identification": 0.0,
+              "correct_identification": 0.0,
+              "rejection_rate": 1.0,
+              "identification_steps_capped": 7,
+              "rejection_steps_capped": 1.1666666666666667,
+              "prediction_work": 333.5,
+              "interventions": 6,
+              "evaluation_prediction_work": 152
+            },
+            "memory_random": {
+              "learning_curve_loss": 1.5722350554076197,
+              "final_loss": 2.0,
+              "abstention_fraction": 0.7857142857142857,
+              "confidently_wrong_fraction": 0.03571428571428571,
+              "false_identification": 0.0,
+              "correct_identification": 0.0,
+              "rejection_rate": 1.0,
+              "identification_steps_capped": 7,
+              "rejection_steps_capped": 1.5,
+              "prediction_work": 335.25,
+              "interventions": 6,
+              "evaluation_prediction_work": 180
+            },
+            "scratch_random": {
+              "learning_curve_loss": 1.5724935795997772,
+              "final_loss": 2.0,
+              "abstention_fraction": 0.7857142857142857,
+              "confidently_wrong_fraction": 0.03571428571428571,
+              "false_identification": 0.0,
+              "correct_identification": 0.0,
+              "rejection_rate": 1.0,
+              "identification_steps_capped": 7,
+              "rejection_steps_capped": 1.5,
+              "prediction_work": 335.25,
+              "interventions": 6,
+              "evaluation_prediction_work": 180
+            }
+          }
+        }
+      },
+      {
+        "replicate": 3,
+        "seed": 5659618804967977250,
+        "memory": {
+          "dpi": 2,
+          "temperature": 4,
+          "water_adjusted": 12
+        },
+        "memory_hash": "5e55bf18d9caf8c9023d9285f0d92dddc5b8ceca0019278b38fa5ab85053ce11",
+        "training_interventions": 108,
+        "training_prediction_work": 6244,
+        "cohorts": {
+          "familiar": {
+            "memory_active": {
+              "learning_curve_loss": 0.00044578095768619966,
+              "final_loss": 5.0144468582266394e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1.0833333333333333,
+              "rejection_steps_capped": 7,
+              "prediction_work": 347.4166666666667,
+              "interventions": 6,
+              "evaluation_prediction_work": 420
+            },
+            "scratch_active": {
+              "learning_curve_loss": 0.0005941092193556272,
+              "final_loss": 4.833037867274817e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1.0833333333333333,
+              "rejection_steps_capped": 7,
+              "prediction_work": 347.4166666666667,
+              "interventions": 6,
+              "evaluation_prediction_work": 420
+            },
+            "memory_random": {
+              "learning_curve_loss": 0.0004703184679668396,
+              "final_loss": 5.0144468582266394e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1.1666666666666667,
+              "rejection_steps_capped": 7,
+              "prediction_work": 347.6666666666667,
+              "interventions": 6,
+              "evaluation_prediction_work": 424
+            },
+            "scratch_random": {
+              "learning_curve_loss": 0.000638276737860779,
+              "final_loss": 4.833037867274817e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1.1666666666666667,
+              "rejection_steps_capped": 7,
+              "prediction_work": 347.6666666666667,
+              "interventions": 6,
+              "evaluation_prediction_work": 424
+            }
+          },
+          "shifted": {
+            "memory_active": {
+              "learning_curve_loss": 0.0007023542034023244,
+              "final_loss": 4.79801585374384e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1,
+              "rejection_steps_capped": 7,
+              "prediction_work": 341.3333333333333,
+              "interventions": 6,
+              "evaluation_prediction_work": 304
+            },
+            "scratch_active": {
+              "learning_curve_loss": 0.0006422623832554119,
+              "final_loss": 4.129826070404625e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1,
+              "rejection_steps_capped": 7,
+              "prediction_work": 341.3333333333333,
+              "interventions": 6,
+              "evaluation_prediction_work": 304
+            },
+            "memory_random": {
+              "learning_curve_loss": 0.0007023542034023244,
+              "final_loss": 4.79801585374384e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1,
+              "rejection_steps_capped": 7,
+              "prediction_work": 341.3333333333333,
+              "interventions": 6,
+              "evaluation_prediction_work": 304
+            },
+            "scratch_random": {
+              "learning_curve_loss": 0.0006422623832554119,
+              "final_loss": 4.129826070404625e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1,
+              "rejection_steps_capped": 7,
+              "prediction_work": 341.3333333333333,
+              "interventions": 6,
+              "evaluation_prediction_work": 304
+            }
+          },
+          "novel": {
+            "memory_active": {
+              "learning_curve_loss": 1.7148918839716676,
+              "final_loss": 2.0,
+              "abstention_fraction": 0.8571428571428571,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 0.0,
+              "rejection_rate": 1.0,
+              "identification_steps_capped": 7,
+              "rejection_steps_capped": 1,
+              "prediction_work": 333,
+              "interventions": 6,
+              "evaluation_prediction_work": 144
+            },
+            "scratch_active": {
+              "learning_curve_loss": 1.7150125054812584,
+              "final_loss": 2.0,
+              "abstention_fraction": 0.8571428571428571,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 0.0,
+              "rejection_rate": 1.0,
+              "identification_steps_capped": 7,
+              "rejection_steps_capped": 1,
+              "prediction_work": 333,
+              "interventions": 6,
+              "evaluation_prediction_work": 144
+            },
+            "memory_random": {
+              "learning_curve_loss": 1.6673379632737744,
+              "final_loss": 2.0,
+              "abstention_fraction": 0.8333333333333333,
+              "confidently_wrong_fraction": 0.023809523809523808,
+              "false_identification": 0.0,
+              "correct_identification": 0.0,
+              "rejection_rate": 1.0,
+              "identification_steps_capped": 7,
+              "rejection_steps_capped": 1.1666666666666667,
+              "prediction_work": 333.5,
+              "interventions": 6,
+              "evaluation_prediction_work": 152
+            },
+            "scratch_random": {
+              "learning_curve_loss": 1.667458584783365,
+              "final_loss": 2.0,
+              "abstention_fraction": 0.8333333333333333,
+              "confidently_wrong_fraction": 0.023809523809523808,
+              "false_identification": 0.0,
+              "correct_identification": 0.0,
+              "rejection_rate": 1.0,
+              "identification_steps_capped": 7,
+              "rejection_steps_capped": 1.1666666666666667,
+              "prediction_work": 333.5,
+              "interventions": 6,
+              "evaluation_prediction_work": 152
+            }
+          }
+        }
+      },
+      {
+        "replicate": 4,
+        "seed": 6925124889490342750,
+        "memory": {
+          "dpi": 1,
+          "temperature": 3,
+          "water_adjusted": 14
+        },
+        "memory_hash": "c072062a7dec1193b901a6129ca82a8252efce74cced418b603da1e114ed3007",
+        "training_interventions": 108,
+        "training_prediction_work": 6254,
+        "cohorts": {
+          "familiar": {
+            "memory_active": {
+              "learning_curve_loss": 0.0003300344184683766,
+              "final_loss": 5.598923950949544e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1,
+              "rejection_steps_capped": 7,
+              "prediction_work": 348,
+              "interventions": 6,
+              "evaluation_prediction_work": 432
+            },
+            "scratch_active": {
+              "learning_curve_loss": 0.0005315996692649142,
+              "final_loss": 4.8238414392612866e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1,
+              "rejection_steps_capped": 7,
+              "prediction_work": 348,
+              "interventions": 6,
+              "evaluation_prediction_work": 432
+            },
+            "memory_random": {
+              "learning_curve_loss": 0.0006203283386638157,
+              "final_loss": 5.598923950949544e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1.4166666666666667,
+              "rejection_steps_capped": 7,
+              "prediction_work": 349.25,
+              "interventions": 6,
+              "evaluation_prediction_work": 452
+            },
+            "scratch_random": {
+              "learning_curve_loss": 0.0007478419989591367,
+              "final_loss": 4.8238414392612866e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1.4166666666666667,
+              "rejection_steps_capped": 7,
+              "prediction_work": 349.25,
+              "interventions": 6,
+              "evaluation_prediction_work": 452
+            }
+          },
+          "shifted": {
+            "memory_active": {
+              "learning_curve_loss": 0.0006777989772581219,
+              "final_loss": 4.761482098621598e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1,
+              "rejection_steps_capped": 7,
+              "prediction_work": 341.3333333333333,
+              "interventions": 6,
+              "evaluation_prediction_work": 304
+            },
+            "scratch_active": {
+              "learning_curve_loss": 0.0006071922046741518,
+              "final_loss": 4.695721339401562e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1,
+              "rejection_steps_capped": 7,
+              "prediction_work": 341.3333333333333,
+              "interventions": 6,
+              "evaluation_prediction_work": 304
+            },
+            "memory_random": {
+              "learning_curve_loss": 0.0006944609796470129,
+              "final_loss": 4.761482098621598e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1.0833333333333333,
+              "rejection_steps_capped": 7,
+              "prediction_work": 341.5833333333333,
+              "interventions": 6,
+              "evaluation_prediction_work": 308
+            },
+            "scratch_random": {
+              "learning_curve_loss": 0.0006467644603477677,
+              "final_loss": 4.695721339401562e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1.0833333333333333,
+              "rejection_steps_capped": 7,
+              "prediction_work": 341.5833333333333,
+              "interventions": 6,
+              "evaluation_prediction_work": 308
+            }
+          },
+          "novel": {
+            "memory_active": {
+              "learning_curve_loss": 1.5959376116150243,
+              "final_loss": 2.0,
+              "abstention_fraction": 0.7976190476190476,
+              "confidently_wrong_fraction": 0.05952380952380953,
+              "false_identification": 0.0,
+              "correct_identification": 0.0,
+              "rejection_rate": 1.0,
+              "identification_steps_capped": 7,
+              "rejection_steps_capped": 1.4166666666666667,
+              "prediction_work": 334.25,
+              "interventions": 6,
+              "evaluation_prediction_work": 164
+            },
+            "scratch_active": {
+              "learning_curve_loss": 1.6912406414094179,
+              "final_loss": 2.0,
+              "abstention_fraction": 0.8452380952380952,
+              "confidently_wrong_fraction": 0.011904761904761904,
+              "false_identification": 0.0,
+              "correct_identification": 0.0,
+              "rejection_rate": 1.0,
+              "identification_steps_capped": 7,
+              "rejection_steps_capped": 1.0833333333333333,
+              "prediction_work": 333.25,
+              "interventions": 6,
+              "evaluation_prediction_work": 148
+            },
+            "memory_random": {
+              "learning_curve_loss": 1.643507203166863,
+              "final_loss": 2.0,
+              "abstention_fraction": 0.8214285714285714,
+              "confidently_wrong_fraction": 0.03571428571428571,
+              "false_identification": 0.0,
+              "correct_identification": 0.0,
+              "rejection_rate": 1.0,
+              "identification_steps_capped": 7,
+              "rejection_steps_capped": 1.25,
+              "prediction_work": 333.75,
+              "interventions": 6,
+              "evaluation_prediction_work": 156
+            },
+            "scratch_random": {
+              "learning_curve_loss": 1.643679358593358,
+              "final_loss": 2.0,
+              "abstention_fraction": 0.8214285714285714,
+              "confidently_wrong_fraction": 0.03571428571428571,
+              "false_identification": 0.0,
+              "correct_identification": 0.0,
+              "rejection_rate": 1.0,
+              "identification_steps_capped": 7,
+              "rejection_steps_capped": 1.25,
+              "prediction_work": 333.75,
+              "interventions": 6,
+              "evaluation_prediction_work": 156
+            }
+          }
+        }
+      },
+      {
+        "replicate": 5,
+        "seed": 6910902006848884798,
+        "memory": {
+          "dpi": 3,
+          "temperature": 5,
+          "water_adjusted": 10
+        },
+        "memory_hash": "8858ce7a1c45da26e15e36ebfdc5f929d8da9d9de7ab530dae50ddb17b0c8d55",
+        "training_interventions": 108,
+        "training_prediction_work": 6234,
+        "cohorts": {
+          "familiar": {
+            "memory_active": {
+              "learning_curve_loss": 0.0004767146459410584,
+              "final_loss": 4.8328488995759084e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1,
+              "rejection_steps_capped": 7,
+              "prediction_work": 348,
+              "interventions": 6,
+              "evaluation_prediction_work": 432
+            },
+            "scratch_active": {
+              "learning_curve_loss": 0.0005669995444083926,
+              "final_loss": 4.8328488995759084e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1,
+              "rejection_steps_capped": 7,
+              "prediction_work": 348,
+              "interventions": 6,
+              "evaluation_prediction_work": 432
+            },
+            "memory_random": {
+              "learning_curve_loss": 0.0005949355036052008,
+              "final_loss": 4.8328488995759084e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1.3333333333333333,
+              "rejection_steps_capped": 7,
+              "prediction_work": 349,
+              "interventions": 6,
+              "evaluation_prediction_work": 448
+            },
+            "scratch_random": {
+              "learning_curve_loss": 0.0007344790927659277,
+              "final_loss": 4.8328488995759084e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1.3333333333333333,
+              "rejection_steps_capped": 7,
+              "prediction_work": 349,
+              "interventions": 6,
+              "evaluation_prediction_work": 448
+            }
+          },
+          "shifted": {
+            "memory_active": {
+              "learning_curve_loss": 0.0007067925878021176,
+              "final_loss": 2.780092786336687e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1,
+              "rejection_steps_capped": 7,
+              "prediction_work": 341.3333333333333,
+              "interventions": 6,
+              "evaluation_prediction_work": 304
+            },
+            "scratch_active": {
+              "learning_curve_loss": 0.0006361246001761828,
+              "final_loss": 2.780092786336687e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1,
+              "rejection_steps_capped": 7,
+              "prediction_work": 341.3333333333333,
+              "interventions": 6,
+              "evaluation_prediction_work": 304
+            },
+            "memory_random": {
+              "learning_curve_loss": 0.000737969659688107,
+              "final_loss": 2.780092786336687e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1.0833333333333333,
+              "rejection_steps_capped": 7,
+              "prediction_work": 341.5833333333333,
+              "interventions": 6,
+              "evaluation_prediction_work": 308
+            },
+            "scratch_random": {
+              "learning_curve_loss": 0.0006802921186813345,
+              "final_loss": 2.780092786336687e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1.0833333333333333,
+              "rejection_steps_capped": 7,
+              "prediction_work": 341.5833333333333,
+              "interventions": 6,
+              "evaluation_prediction_work": 308
+            }
+          },
+          "novel": {
+            "memory_active": {
+              "learning_curve_loss": 1.6912350710611341,
+              "final_loss": 2.0,
+              "abstention_fraction": 0.8452380952380952,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 0.0,
+              "rejection_rate": 1.0,
+              "identification_steps_capped": 7,
+              "rejection_steps_capped": 1.0833333333333333,
+              "prediction_work": 333.5,
+              "interventions": 6,
+              "evaluation_prediction_work": 152
+            },
+            "scratch_active": {
+              "learning_curve_loss": 1.6913254486394023,
+              "final_loss": 2.0,
+              "abstention_fraction": 0.8452380952380952,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 0.0,
+              "rejection_rate": 1.0,
+              "identification_steps_capped": 7,
+              "rejection_steps_capped": 1.0833333333333333,
+              "prediction_work": 333.5,
+              "interventions": 6,
+              "evaluation_prediction_work": 152
+            },
+            "memory_random": {
+              "learning_curve_loss": 1.572380967226251,
+              "final_loss": 2.0,
+              "abstention_fraction": 0.7857142857142857,
+              "confidently_wrong_fraction": 0.047619047619047616,
+              "false_identification": 0.0,
+              "correct_identification": 0.0,
+              "rejection_rate": 1.0,
+              "identification_steps_capped": 7,
+              "rejection_steps_capped": 1.5,
+              "prediction_work": 335,
+              "interventions": 6,
+              "evaluation_prediction_work": 176
+            },
+            "scratch_random": {
+              "learning_curve_loss": 1.5724829837032466,
+              "final_loss": 2.0,
+              "abstention_fraction": 0.7857142857142857,
+              "confidently_wrong_fraction": 0.047619047619047616,
+              "false_identification": 0.0,
+              "correct_identification": 0.0,
+              "rejection_rate": 1.0,
+              "identification_steps_capped": 7,
+              "rejection_steps_capped": 1.5,
+              "prediction_work": 335,
+              "interventions": 6,
+              "evaluation_prediction_work": 176
+            }
+          }
+        }
+      },
+      {
+        "replicate": 6,
+        "seed": 14694612871091985413,
+        "memory": {
+          "dpi": 2,
+          "temperature": 0,
+          "water_adjusted": 16
+        },
+        "memory_hash": "ffc7d8d420971dc337ff90938675a36b7627409054e560cb8f440de6a4278643",
+        "training_interventions": 108,
+        "training_prediction_work": 6247,
+        "cohorts": {
+          "familiar": {
+            "memory_active": {
+              "learning_curve_loss": 0.00039840013541036823,
+              "final_loss": 4.663155905956391e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1,
+              "rejection_steps_capped": 7,
+              "prediction_work": 347.1666666666667,
+              "interventions": 6,
+              "evaluation_prediction_work": 416
+            },
+            "scratch_active": {
+              "learning_curve_loss": 0.0005626226321261605,
+              "final_loss": 4.663155905956391e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1,
+              "rejection_steps_capped": 7,
+              "prediction_work": 347.1666666666667,
+              "interventions": 6,
+              "evaluation_prediction_work": 416
+            },
+            "memory_random": {
+              "learning_curve_loss": 0.0004033076374664961,
+              "final_loss": 4.663155905956391e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1.0833333333333333,
+              "rejection_steps_capped": 7,
+              "prediction_work": 347.4166666666667,
+              "interventions": 6,
+              "evaluation_prediction_work": 420
+            },
+            "scratch_random": {
+              "learning_curve_loss": 0.0006067901506313122,
+              "final_loss": 4.663155905956391e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1.0833333333333333,
+              "rejection_steps_capped": 7,
+              "prediction_work": 347.4166666666667,
+              "interventions": 6,
+              "evaluation_prediction_work": 420
+            }
+          },
+          "shifted": {
+            "memory_active": {
+              "learning_curve_loss": 0.0006762155399190219,
+              "final_loss": 2.837035052941009e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1,
+              "rejection_steps_capped": 7,
+              "prediction_work": 338.8333333333333,
+              "interventions": 6,
+              "evaluation_prediction_work": 256
+            },
+            "scratch_active": {
+              "learning_curve_loss": 0.0006055964715393598,
+              "final_loss": 2.837035052941009e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1,
+              "rejection_steps_capped": 7,
+              "prediction_work": 338.8333333333333,
+              "interventions": 6,
+              "evaluation_prediction_work": 256
+            },
+            "memory_random": {
+              "learning_curve_loss": 0.0006762155399190219,
+              "final_loss": 2.837035052941009e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1,
+              "rejection_steps_capped": 7,
+              "prediction_work": 338.8333333333333,
+              "interventions": 6,
+              "evaluation_prediction_work": 256
+            },
+            "scratch_random": {
+              "learning_curve_loss": 0.0006055964715393598,
+              "final_loss": 2.837035052941009e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1,
+              "rejection_steps_capped": 7,
+              "prediction_work": 338.8333333333333,
+              "interventions": 6,
+              "evaluation_prediction_work": 256
+            }
+          },
+          "novel": {
+            "memory_active": {
+              "learning_curve_loss": 1.6433929473059188,
+              "final_loss": 2.0,
+              "abstention_fraction": 0.8214285714285714,
+              "confidently_wrong_fraction": 0.03571428571428571,
+              "false_identification": 0.0,
+              "correct_identification": 0.0,
+              "rejection_rate": 1.0,
+              "identification_steps_capped": 7,
+              "rejection_steps_capped": 1.25,
+              "prediction_work": 333.75,
+              "interventions": 6,
+              "evaluation_prediction_work": 156
+            },
+            "scratch_active": {
+              "learning_curve_loss": 1.6437072251810865,
+              "final_loss": 2.0,
+              "abstention_fraction": 0.8214285714285714,
+              "confidently_wrong_fraction": 0.03571428571428571,
+              "false_identification": 0.0,
+              "correct_identification": 0.0,
+              "rejection_rate": 1.0,
+              "identification_steps_capped": 7,
+              "rejection_steps_capped": 1.25,
+              "prediction_work": 333.75,
+              "interventions": 6,
+              "evaluation_prediction_work": 156
+            },
+            "memory_random": {
+              "learning_curve_loss": 1.453183130741337,
+              "final_loss": 2.0,
+              "abstention_fraction": 0.7261904761904762,
+              "confidently_wrong_fraction": 0.10714285714285714,
+              "false_identification": 0.0,
+              "correct_identification": 0.0,
+              "rejection_rate": 1.0,
+              "identification_steps_capped": 7,
+              "rejection_steps_capped": 1.9166666666666667,
+              "prediction_work": 336.25,
+              "interventions": 6,
+              "evaluation_prediction_work": 196
+            },
+            "scratch_random": {
+              "learning_curve_loss": 1.4535759286494028,
+              "final_loss": 2.0,
+              "abstention_fraction": 0.7261904761904762,
+              "confidently_wrong_fraction": 0.10714285714285714,
+              "false_identification": 0.0,
+              "correct_identification": 0.0,
+              "rejection_rate": 1.0,
+              "identification_steps_capped": 7,
+              "rejection_steps_capped": 1.9166666666666667,
+              "prediction_work": 336.25,
+              "interventions": 6,
+              "evaluation_prediction_work": 196
+            }
+          }
+        }
+      },
+      {
+        "replicate": 7,
+        "seed": 10713022741952140264,
+        "memory": {
+          "dpi": 1,
+          "temperature": 3,
+          "water_adjusted": 14
+        },
+        "memory_hash": "c072062a7dec1193b901a6129ca82a8252efce74cced418b603da1e114ed3007",
+        "training_interventions": 108,
+        "training_prediction_work": 6263,
+        "cohorts": {
+          "familiar": {
+            "memory_active": {
+              "learning_curve_loss": 0.0005243607711453612,
+              "final_loss": 3.972415977214137e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1,
+              "rejection_steps_capped": 7,
+              "prediction_work": 345.5,
+              "interventions": 6,
+              "evaluation_prediction_work": 384
+            },
+            "scratch_active": {
+              "learning_curve_loss": 0.0005875866303462875,
+              "final_loss": 3.830690203033026e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1,
+              "rejection_steps_capped": 7,
+              "prediction_work": 345.5,
+              "interventions": 6,
+              "evaluation_prediction_work": 384
+            },
+            "memory_random": {
+              "learning_curve_loss": 0.0005743467783120336,
+              "final_loss": 3.972415977214137e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1.25,
+              "rejection_steps_capped": 7,
+              "prediction_work": 346.25,
+              "interventions": 6,
+              "evaluation_prediction_work": 396
+            },
+            "scratch_random": {
+              "learning_curve_loss": 0.0007063033973671351,
+              "final_loss": 3.830690203033026e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1.25,
+              "rejection_steps_capped": 7,
+              "prediction_work": 346.25,
+              "interventions": 6,
+              "evaluation_prediction_work": 396
+            }
+          },
+          "shifted": {
+            "memory_active": {
+              "learning_curve_loss": 0.0007303988165196269,
+              "final_loss": 3.5525927394732e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1,
+              "rejection_steps_capped": 7,
+              "prediction_work": 341.3333333333333,
+              "interventions": 6,
+              "evaluation_prediction_work": 304
+            },
+            "scratch_active": {
+              "learning_curve_loss": 0.0006207864797908434,
+              "final_loss": 3.509760061054019e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1,
+              "rejection_steps_capped": 7,
+              "prediction_work": 341.3333333333333,
+              "interventions": 6,
+              "evaluation_prediction_work": 304
+            },
+            "memory_random": {
+              "learning_curve_loss": 0.0008698751907464218,
+              "final_loss": 3.5525927394732e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1.1666666666666667,
+              "rejection_steps_capped": 7,
+              "prediction_work": 341.8333333333333,
+              "interventions": 6,
+              "evaluation_prediction_work": 312
+            },
+            "scratch_random": {
+              "learning_curve_loss": 0.0007091215168011467,
+              "final_loss": 3.509760061054019e-18,
+              "abstention_fraction": 0,
+              "confidently_wrong_fraction": 0,
+              "false_identification": 0.0,
+              "correct_identification": 1.0,
+              "rejection_rate": 0.0,
+              "identification_steps_capped": 1.1666666666666667,
+              "rejection_steps_capped": 7,
+              "prediction_work": 341.8333333333333,
+              "interventions": 6,
+              "evaluation_prediction_work": 312
+            }
+          },
+          "novel": {
+            "memory_active": {
+              "learning_curve_loss": 1.691083746842871,
+              "final_loss": 2.0,
+              "abstention_fraction": 0.8452380952380952,
+              "confidently_wrong_fraction": 0.011904761904761904,
+              "false_identification": 0.0,
+              "correct_identification": 0.0,
+              "rejection_rate": 1.0,
+              "identification_steps_capped": 7,
+              "rejection_steps_capped": 1.0833333333333333,
+              "prediction_work": 333.25,
+              "interventions": 6,
+              "evaluation_prediction_work": 148
+            },
+            "scratch_active": {
+              "learning_curve_loss": 1.6912572835689184,
+              "final_loss": 2.0,
+              "abstention_fraction": 0.8452380952380952,
+              "confidently_wrong_fraction": 0.011904761904761904,
+              "false_identification": 0.0,
+              "correct_identification": 0.0,
+              "rejection_rate": 1.0,
+              "identification_steps_capped": 7,
+              "rejection_steps_capped": 1.0833333333333333,
+              "prediction_work": 333.25,
+              "interventions": 6,
+              "evaluation_prediction_work": 148
+            },
+            "memory_random": {
+              "learning_curve_loss": 1.548455607359423,
+              "final_loss": 2.0,
+              "abstention_fraction": 0.7738095238095237,
+              "confidently_wrong_fraction": 0.05952380952380952,
+              "false_identification": 0.0,
+              "correct_identification": 0.0,
+              "rejection_rate": 1.0,
+              "identification_steps_capped": 7,
+              "rejection_steps_capped": 1.5833333333333333,
+              "prediction_work": 335.25,
+              "interventions": 6,
+              "evaluation_prediction_work": 180
+            },
+            "scratch_random": {
+              "learning_curve_loss": 1.5486776250073633,
+              "final_loss": 2.0,
+              "abstention_fraction": 0.7738095238095237,
+              "confidently_wrong_fraction": 0.05952380952380952,
+              "false_identification": 0.0,
+              "correct_identification": 0.0,
+              "rejection_rate": 1.0,
+              "identification_steps_capped": 7,
+              "rejection_steps_capped": 1.5833333333333333,
+              "prediction_work": 335.25,
+              "interventions": 6,
+              "evaluation_prediction_work": 180
+            }
+          }
+        }
+      }
+    ],
+    "automatic_operational_promotion": false,
+    "limitations": [
+      "Existing farm code is a conditional scenario generator, not a calibrated pond simulator",
+      "Constant 0.15 g/day growth and prescribed survival; no causal feed-to-growth or water-to-mortality feedback",
+      "Known candidate equations and table; transfer is a learned frequency prior, not equation invention",
+      "Normalized feed-recommendation error is not feeding efficacy or optimality",
+      "Public exploratory benchmark, matched query budgets, unequal lifetime compute"
+    ],
+    "model_audit": {
+      "status": "admitted_with_restrictions",
+      "biological_validation": "not_established",
+      "checks": [
+        {
+          "check": "growth_path",
+          "passed": true,
+          "detail": "Real Growth.wt constructor path gives 0.15 g/day, not a fitted environmental response"
+        },
+        {
+          "check": "no_environmental_growth_feedback",
+          "passed": true,
+          "detail": "Changing temperature/DO/NH3 leaves this growth path unchanged; causal biological claims excluded"
+        },
+        {
+          "check": "prescribed_population",
+          "passed": true,
+          "detail": "Population follows the provided survival curve, independently of water inputs"
+        },
+        {
+          "check": "biomass_units",
+          "passed": true,
+          "detail": "Existing Biomass output is grams; adapter explicitly converts to kg"
+        },
+        {
+          "check": "partial_harvest_conservation",
+          "passed": true,
+          "detail": "Day-offset 7 maps to legacy DOC 9 and removes 25% of initial living population"
+        },
+        {
+          "check": "bounded_survival_schedule",
+          "passed": true,
+          "detail": "Complete linear survival inputs avoid interpolation gaps and extrapolation"
+        },
+        {
+          "check": "independent_equation_agreement",
+          "passed": true,
+          "detail": "1404 checks over boundary/interior weights and both grids; max absolute error 2.84e-14 kg/day"
+        }
+      ],
+      "legacy_counterexample": {
+        "excessive_partial_harvest_count": 200000,
+        "minimum_population_count": -115000.0,
+        "included_in_experiment": false
+      },
+      "restrictions": [
+        "Complete daily data, 15 outputs, horizon offsets 0\u201314 mapped explicitly to legacy DOC 2\u201316",
+        "Initial weight 2\u201317.9 g keeps forecast weights within the 2\u201320 g temperature table",
+        "No negative/nonfinite inputs, sparse data, survival extrapolation or unrestricted harvests",
+        "Water modifies the ration calculation, not growth or mortality",
+        "No cost/profit optimization, fitted Kalman state evolution, or inferred feeding efficacy"
+      ]
+    },
+    "loss_unit": "kg feed/day per kg initial biomass; abstention penalty 2"
+  }
+}

@@ -358,10 +358,12 @@ _INSIGHT_TOOL_REGISTRY = {
 }
 
 
-def _run_insight_tool(tool_name: str, tool_input: dict) -> str:
+def _run_insight_tool(tool_name: str, tool_input: dict, *, authorized_cycle_id: str) -> str:
     fn = _INSIGHT_TOOL_REGISTRY.get(tool_name)
     if not fn:
         return json.dumps({"error": f"Unknown tool: {tool_name}"})
+    if not isinstance(tool_input, dict) or not authorized_cycle_id or tool_input.get("cycle_id") != authorized_cycle_id:
+        return json.dumps({"error": "Tool cycle is outside the authorized scope"})
     try:
         return json.dumps(fn(**tool_input), default=str)
     except Exception as exc:
@@ -600,7 +602,7 @@ class InsightService:
                     for block in response.content:
                         if block.type == "tool_use":
                             yield f'data: {json.dumps({"type": "tool_call", "tool": block.name})}\n\n'
-                            result_content = _run_insight_tool(block.name, block.input)
+                            result_content = _run_insight_tool(block.name, block.input, authorized_cycle_id=cycle_id)
                             tool_results.append({
                                 "type": "tool_result",
                                 "tool_use_id": block.id,

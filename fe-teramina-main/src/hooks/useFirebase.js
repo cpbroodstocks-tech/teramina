@@ -25,6 +25,7 @@ const useFirebase = () => {
         unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
           if (!currentUser) {
             setUser({})
+            removeItem("refresh_token")
             return removeItem("authentication")
           }
 

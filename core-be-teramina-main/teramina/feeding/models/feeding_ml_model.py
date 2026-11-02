@@ -3,6 +3,8 @@
 from datetime import datetime
 from mongoengine import Document, fields, QuerySetManager
 
+FEATURE_CONTRACT = "pre-decision-v3-observations"
+
 
 class FeedingModelArtifact(Document):
     """Stores trained XGBoost model binary in MongoDB."""

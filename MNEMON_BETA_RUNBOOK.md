@@ -1,5 +1,7 @@
 # Teramina Mnemon Beta Runbook
 
+**Scope update 2026-10-12.** This runbook retains existing smoke-test and rollout procedures. The active mission and research gates are in [the research strategy](TERAMINA_RESEARCH_STRATEGY.md); farmer adoption and the earlier beta migration gate are superseded. Reuse applicable compatibility checks without treating a farmer pilot as a prerequisite for personal research experiments.
+
 ## Goal
 
 Use this runbook to move the MongoEngine Mnemon MVP into beta without mixing in the future Postgres/pgvector, voice notes, or daily log tracks.

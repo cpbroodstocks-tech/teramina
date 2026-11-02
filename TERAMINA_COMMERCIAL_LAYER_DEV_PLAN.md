@@ -1,5 +1,7 @@
 # Teramina Commercial Layer Development Plan
 
+**Parked 2026-10-12.** The project now prioritizes personal aquaculture research for the owner, with Excel/Google Sheets inputs and measured agent self-improvement. [The research strategy](TERAMINA_RESEARCH_STRATEGY.md) supersedes commercial acquisition, farmer validation and hardware goals. The plan below remains a reference for existing commercial capabilities.
+
 ## Purpose
 
 Add paid content and consulting workflows to the existing Teramina platform without creating a separate product or changing the current stack.
@@ -24,15 +26,17 @@ Do **not** start a Next.js/Supabase/FastAPI rebuild for this work.
 
 ## Product Positioning
 
-Teramina should be positioned as:
+**Product focus update, 2026-10-02:** The first complete product experience targets a commercial grow-out farm where the owner buys and AI runs the daily operating loop, including connected-equipment execution, without routine human approval. The [product framework](CYBERNETIC_PRODUCT_FRAMEWORK.md) defines this workflow and its validation criteria. The broader audience and package catalog below describe available commercial capabilities, not simultaneous first-customer priorities. Test the autonomous farm operations offer before using hatchery, investor, or supplier needs to expand the core workflow.
 
-> Shrimp aquaculture operating intelligence for farms, hatcheries, investors, and aquaculture businesses.
+First-customer positioning:
+
+> Teramina runs a shrimp farm's daily operating loop through AI decisions, automatic work dispatch, verified execution, and continuous follow-up.
 
 Paid content and consulting are not separate side products. They are the commercial layer around the existing operating intelligence platform.
 
 ### V1 Audience
 
-Prioritize users who can pay for technical clarity:
+The existing commercial catalog supports the audiences below. Prioritize grow-out farm owners and managers for validation of the core product; other engagements retain their own scope:
 
 - farm owners and technical managers;
 - hatchery owners and managers;

@@ -33,5 +33,7 @@ xgboost>=2.0.0
 shap>=0.44.0
 anthropic>=0.30.0
 sentry-sdk[django]>=2.0.0
+micropython-wasm==0.1a2
+wasmtime==49.0.0
 google-api-python-client>=2.100.0
 google-auth>=2.22.0

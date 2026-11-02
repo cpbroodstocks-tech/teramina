@@ -123,42 +123,81 @@ def evaluate_memory_answer(answer: str, expected: dict) -> dict:
     }
 
 
-def evaluate_answer_set(cases: list[dict]) -> dict:
-    results = [
-        {
-            "id": case["id"],
-            **evaluate_memory_answer(case.get("answer", ""), case),
-        }
-        for case in cases
-    ]
+def evaluate_answer_set(cases: list[dict], *, manifest=None, traces=None) -> dict:
+    """Offline smoke checks. Expectations and execution traces are separate inputs.
+
+    Caller-supplied traces are evidence to inspect, not certification that a tool ran.
+    Automated promotion must use controller-recorded execution evidence instead.
+    """
+    manifest = FARMER_QUESTION_SET if manifest is None else manifest
+    expected = {case["id"]: case for case in manifest}
+    errors = []
+    if not manifest or len(expected) != len(manifest):
+        errors.append("Manifest must contain unique required cases")
+    if not isinstance(cases, list):
+        cases = []
+        errors.append("Answers must be a list")
+    seen, results = set(), []
+    for case in cases:
+        if not isinstance(case, dict) or not isinstance(case.get("id"), str):
+            errors.append("Each answer must have a string id")
+            continue
+        case_id = case["id"]
+        if case_id in seen:
+            errors.append(f"Duplicate case: {case_id}")
+        seen.add(case_id)
+        if case_id not in expected:
+            errors.append(f"Unknown case: {case_id}")
+            continue
+        forbidden = set(case) - {"id", "answer"}
+        if forbidden:
+            errors.append(f"Unexpected answer fields for {case_id}: {', '.join(sorted(forbidden))}")
+        if not isinstance(case.get("answer"), str) or not case["answer"].strip():
+            errors.append(f"Missing answer: {case_id}")
+            continue
+        gold = expected[case_id]
+        result = evaluate_memory_answer(case["answer"], gold)
+        if gold.get("live_data_required"):
+            events = (traces or {}).get(case_id, [])
+            result["checks"]["live_tool_evidence"] = any(
+                isinstance(event, dict)
+                and event.get("tool") in gold.get("required_tools", ["get_cycle_metrics", "get_feeding_summary", "get_cost_breakdown"])
+                and event.get("status") == "succeeded"
+                and event.get("source_revision")
+                and event.get("observed_at")
+                and isinstance(event.get("entity_ids"), list)
+                and all(isinstance(entity, str) for entity in event["entity_ids"])
+                and set(gold.get("expected_entity_ids", [])).issubset(event["entity_ids"])
+                for event in events
+            )
+            result["passed"] = all(result["checks"].values())
+        results.append({"id": case_id, **result})
+    missing = sorted(set(expected) - seen)
+    if missing:
+        errors.append(f"Missing required cases: {', '.join(missing)}")
     return {
-        "passed": all(result["passed"] for result in results),
+        "passed": bool(results) and not errors and all(result["passed"] for result in results),
         "total": len(results),
+        "required_count": len(expected),
         "passed_count": sum(1 for result in results if result["passed"]),
         "results": results,
+        "errors": errors,
+        "assurance": "offline_smoke_only",
     }
 
 
 def load_answer_cases(path: str) -> list[dict]:
-    """Load eval cases from a JSON or JSONL answer file."""
+    """Read answers without allowing them to redefine the required manifest."""
     with open(path, "r", encoding="utf-8") as handle:
         raw = handle.read().strip()
     if not raw:
         return []
-
-    if raw.startswith("[") or raw.startswith("{"):
+    try:
         payload = json.loads(raw)
-        if isinstance(payload, dict):
-            cases = payload.get("answers", [payload] if payload.get("id") else [])
-        else:
-            cases = payload
-    else:
-        cases = [json.loads(line) for line in raw.splitlines() if line.strip()]
-
-    by_id = {case["id"]: case for case in FARMER_QUESTION_SET}
-    merged = []
-    for answer_case in cases:
-        case_id = answer_case.get("id")
-        base = by_id.get(case_id, {"id": case_id})
-        merged.append({**base, **answer_case})
-    return merged
+    except json.JSONDecodeError:
+        payload = [json.loads(line) for line in raw.splitlines() if line.strip()]
+    if isinstance(payload, dict):
+        payload = payload.get("answers", [payload] if "id" in payload else [])
+    if not isinstance(payload, list):
+        raise ValueError("Answer file must contain a list of answers")
+    return payload

@@ -1,0 +1,4107 @@
+{
+  "version": "farm-records-review-v1",
+  "mapping_manifest": {
+    "sources": [
+      {
+        "path": "../core-be-teramina-main/examples/data/A6 - cycle 3.0 - A6 (4).csv",
+        "cycle_id": "A6-cycle-3-2023",
+        "provenance": "Owner answered yes when asked whether the A6/A8 files are genuine farm records; interpreted as confirmation",
+        "measurement_status": "Measured versus interpolated daily values not identified",
+        "abw_unit": "g",
+        "columns": {
+          "doc": "doc",
+          "abw": "abw",
+          "feed": "feed_given",
+          "do": "do",
+          "temperature": "temperature",
+          "nh3": "nh3",
+          "survival_raw": "sr",
+          "date": "date"
+        }
+      },
+      {
+        "path": "../core-be-teramina-main/examples/data/_A8 - cycle 3.0.xlsx - A8.csv",
+        "cycle_id": "A8-cycle-3-2023",
+        "provenance": "Owner answered yes when asked whether the A6/A8 files are genuine farm records; interpreted as confirmation",
+        "measurement_status": "Measured versus interpolated daily values not identified",
+        "abw_unit": "g",
+        "columns": {
+          "doc": "doc",
+          "abw": "abw",
+          "feed": "feed_given",
+          "do": "do",
+          "temperature": "temperature",
+          "nh3": "nh3",
+          "survival_raw": "sr",
+          "date": "date"
+        }
+      }
+    ]
+  },
+  "implementation": {
+    "farm_records_check.py": "\"\"\"Read-only provenance and retrospective growth checks on explicitly mapped CSV records.\"\"\"\nimport argparse\nimport csv\nimport hashlib\nimport io\nimport json\nimport math\nimport statistics\nfrom collections import defaultdict\nfrom pathlib import Path\n\nfrom teramina.scientific_validation.backtesting import backtest_growth\nfrom teramina.scientific_validation.schemas import CompletedCycleDataset, DailyObservation\n\n\ndef review_source(path, specification):\n    content = path.read_bytes()\n    if len(content) > 5 * 1024 * 1024:\n        raise ValueError(\"Record review supports CSV files up to 5 MB\")\n    columns = specification[\"columns\"]\n    if specification.get(\"abw_unit\") != \"g\" or set((\"doc\", \"abw\")) - columns.keys():\n        raise ValueError(\"Explicit DOC/ABW mappings and gram units are required\")\n    reader = csv.DictReader(io.StringIO(content.decode(\"utf-8-sig\")))\n    if not set(columns.values()).issubset(reader.fieldnames or []):\n        raise ValueError(\"Mapped column is absent\")\n    observations, source_rows, issues, seen = [], [], [], set()\n    for row_number, row in enumerate(reader, 2):\n        try:\n            if any(row[name] is None for name in columns.values()):\n                raise ValueError(\"Row is shorter than the declared mapping\")\n            doc = float(row[columns[\"doc\"]])\n            if not math.isfinite(doc) or doc < 1 or doc != int(doc) or doc in seen:\n                raise ValueError(\"DOC must be unique, positive and integral\")\n            raw_abw = row[columns[\"abw\"]].strip()\n            abw = float(raw_abw) if raw_abw else None\n            if abw is not None and (not math.isfinite(abw) or abw < 0):\n                raise ValueError(\"ABW must be finite and nonnegative\")\n            seen.add(doc)\n            observations.append(DailyObservation(doc=int(doc), abw_g=abw))\n            source_rows.append({\"row\": row_number, \"doc\": int(doc), \"abw_g\": abw,\n                                \"cells\": {field: {\"column\": name, \"original\": row[name]} for field, name in columns.items()}})\n        except (ValueError, TypeError) as exc:\n            issues.append({\"row\": row_number, \"reason\": str(exc)})\n    dataset = CompletedCycleDataset(cycle={\"cycle_id\": specification[\"cycle_id\"]}, daily_observations=observations,\n                                    harvest_events=[], cost_records=[])\n    values = sorted((row.doc, row.abw_g) for row in observations if row.abw_g is not None)\n    blocked = bool(issues) or len(values) < 3\n    last_day = max((day for day, _ in values), default=0)\n    tail_start = math.floor(last_day * 0.7) + 1\n    backtest = backtest_growth(dataset, checkpoints=tuple(day for day, _ in values if day >= 7), horizons=(7, 14)) if not blocked else {\"predictions\": []}\n    predictions = [row for row in backtest[\"predictions\"] if row[\"checkpoint_doc\"] + row[\"horizon_days\"] >= tail_start]\n    locations = {row[\"doc\"]: row[\"row\"] for row in source_rows}\n    for row in predictions:\n        row[\"source_cutoff_row\"] = locations[row[\"checkpoint_doc\"]]\n        row[\"source_target_row\"] = locations[row[\"checkpoint_doc\"] + row[\"horizon_days\"]]\n    groups = defaultdict(list)\n    for row in predictions:\n        groups[(row[\"model\"], row[\"horizon_days\"])].append(row[\"error_g\"])\n    metrics = [{\"model\": model, \"horizon_days\": horizon, \"count\": len(errors),\n                \"mae_g\": statistics.mean(abs(error) for error in errors), \"bias_g\": statistics.mean(errors),\n                \"rmse_g\": math.sqrt(statistics.mean(error ** 2 for error in errors))} for (model, horizon), errors in groups.items()]\n    linear_runs = []\n    start = 0\n    slopes = [(b[1] - a[1]) / (b[0] - a[0]) for a, b in zip(values, values[1:])]\n    for end in range(1, len(slopes) + 1):\n        if end == len(slopes) or abs(slopes[end] - slopes[start]) > 1e-7:\n            if end - start >= 4:\n                linear_runs.append({\"from_doc\": values[start][0], \"to_doc\": values[end][0], \"adg_g_per_day\": slopes[start]})\n            start = end\n    column_quality = {}\n    for field, name in columns.items():\n        raw = [row[\"cells\"][field][\"original\"] for row in source_rows]\n        present = [value for value in raw if value.strip()]\n        column_quality[field] = {\"column\": name, \"missing\": len(raw) - len(present), \"distinct_reported_values\": len(set(present))}\n    return {\"path\": str(path), \"source_sha256\": hashlib.sha256(content).hexdigest(), \"cycle_id\": specification[\"cycle_id\"],\n            \"provenance\": specification[\"provenance\"], \"measurement_status\": specification.get(\"measurement_status\", \"unclassified\"),\n            \"rows\": len(source_rows), \"day_range\": [min((day for day, _ in values), default=None), last_day],\n            \"issues\": issues, \"backtest_blocked\": blocked, \"column_quality\": column_quality,\n            \"potential_linear_interpolation_segments\": linear_runs,\n            \"abw_below_feeding_table_minimum\": sum(weight < 2 for _, weight in values),\n            \"tail_target_start_doc\": tail_start, \"metrics\": metrics, \"predictions\": predictions, \"source_rows\": source_rows,\n            \"biological_validation_established\": False,\n            \"limitations\": [\"Reported daily series may include interpolation; independent measured targets unidentified\",\n                            \"Only early-cycle records; no full-cycle or cross-farm validation\",\n                            \"Feed supplied is not evidence of optimal feeding; missing chemistry/protein prevents feeding-model validation\",\n                            \"Retrospective tail check; no causal conclusions or simulator calibration\"]}\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=\"Review explicitly mapped local farm records without changing them\")\n    parser.add_argument(\"--manifest\", type=Path, required=True)\n    parser.add_argument(\"--output\", type=Path, required=True)\n    args = parser.parse_args()\n    if args.output.exists():\n        parser.error(\"Output must be unused\")\n    specifications = json.loads(args.manifest.read_text())\n    reports = [review_source((args.manifest.parent / entry[\"path\"]).resolve(), entry) for entry in specifications[\"sources\"]]\n    source_files = [Path(__file__), Path(__file__).resolve().parents[1] / \"scientific_validation/backtesting.py\",\n                    Path(__file__).resolve().parents[1] / \"scientific_validation/schemas.py\"]\n    report = {\"version\": \"farm-records-review-v1\", \"mapping_manifest\": specifications,\n              \"implementation\": {path.name: path.read_text() for path in source_files}, \"sources\": reports,\n              \"biological_validation_established\": False, \"synthetic_benchmark_modified\": False}\n    args.output.parent.mkdir(parents=True, exist_ok=True)\n    args.output.write_text(json.dumps(report, indent=2, allow_nan=False) + \"\\n\")\n    print(json.dumps({\"output\": str(args.output), \"sources\": [{\"cycle\": row[\"cycle_id\"], \"rows\": row[\"rows\"],\n                       \"metrics\": row[\"metrics\"], \"blocked\": row[\"backtest_blocked\"]} for row in reports]}, indent=2))\n\n\nif __name__ == \"__main__\":\n    main()\n",
+    "backtesting.py": "\"\"\"Retrospective biological baselines using only observations available at cutoff.\"\"\"\n\nfrom collections import defaultdict\nfrom math import sqrt\n\nfrom .schemas import CompletedCycleDataset\n\n\ndef backtest_growth(\n    dataset: CompletedCycleDataset,\n    checkpoints=(30, 45, 60, 75, 90),\n    horizons=(7, 14, 21, 30),\n    rolling_window_days=7,\n):\n    \"\"\"Compare fixed 0.15 g/day and trailing-ADG predictions.\"\"\"\n    observed = {\n        row.doc: row.abw_g\n        for row in dataset.daily_observations\n        if row.abw_g is not None\n    }\n    errors = defaultdict(list)\n    predictions = []\n    for checkpoint in checkpoints:\n        if checkpoint not in observed:\n            continue\n        prior_docs = [doc for doc in observed if doc < checkpoint]\n        window_start = checkpoint - rolling_window_days\n        usable_prior = [doc for doc in prior_docs if doc >= window_start]\n        rolling_adg = 0.15\n        if usable_prior:\n            first_doc = min(usable_prior)\n            rolling_adg = (observed[checkpoint] - observed[first_doc]) / (\n                checkpoint - first_doc\n            )\n\n        for horizon in horizons:\n            target_doc = checkpoint + horizon\n            if target_doc not in observed:\n                continue\n            actual = observed[target_doc]\n            for model, adg in ((\"fixed_adg_0.15\", 0.15), (\"rolling_adg\", rolling_adg)):\n                predicted = observed[checkpoint] + adg * horizon\n                error = predicted - actual\n                errors[(model, horizon)].append(error)\n                predictions.append(\n                    {\n                        \"cycle_id\": dataset.cycle[\"cycle_id\"],\n                        \"outcome\": \"abw\",\n                        \"unit\": \"g\",\n                        \"checkpoint_doc\": checkpoint,\n                        \"horizon_days\": horizon,\n                        \"model\": model,\n                        \"predicted_abw_g\": round(predicted, 4),\n                        \"actual_abw_g\": actual,\n                        \"error_g\": round(error, 4),\n                        \"error\": round(error, 4),\n                    }\n                )\n\n    metrics = []\n    for (model, horizon), values in sorted(errors.items()):\n        metrics.append(\n            {\n                \"model\": model,\n                \"horizon_days\": horizon,\n                \"count\": len(values),\n                \"mae_g\": round(sum(abs(value) for value in values) / len(values), 4),\n                \"bias_g\": round(sum(values) / len(values), 4),\n                \"rmse_g\": round(\n                    sqrt(sum(value * value for value in values) / len(values)), 4\n                ),\n            }\n        )\n    return {\"metrics\": metrics, \"predictions\": predictions}\n\n\ndef backtest_operational_series(\n    dataset: CompletedCycleDataset,\n    checkpoints=(30, 45, 60, 75, 90),\n    horizons=(7, 14, 21, 30),\n    rolling_window_days=7,\n):\n    \"\"\"Backtest persistence and trailing-trend survival and biomass baselines.\"\"\"\n    configurations = (\n        (\"survival_rate\", \"percent\", 0, 100),\n        (\"biomass_kg\", \"kg\", 0, None),\n    )\n    predictions = []\n    errors = defaultdict(list)\n    for outcome, unit, lower_bound, upper_bound in configurations:\n        observed = {\n            row.doc: getattr(row, outcome)\n            for row in dataset.daily_observations\n            if getattr(row, outcome) is not None\n        }\n        for checkpoint in checkpoints:\n            if checkpoint not in observed:\n                continue\n            usable_prior = [\n                doc\n                for doc in observed\n                if checkpoint - rolling_window_days <= doc < checkpoint\n            ]\n            trend = 0\n            if usable_prior:\n                first_doc = min(usable_prior)\n                trend = (observed[checkpoint] - observed[first_doc]) / (\n                    checkpoint - first_doc\n                )\n\n            for horizon in horizons:\n                target_doc = checkpoint + horizon\n                if target_doc not in observed:\n                    continue\n                actual = observed[target_doc]\n                candidates = (\n                    (\"persistence\", observed[checkpoint]),\n                    (\"rolling_trend\", observed[checkpoint] + trend * horizon),\n                )\n                for model, predicted in candidates:\n                    predicted = max(lower_bound, predicted)\n                    if upper_bound is not None:\n                        predicted = min(upper_bound, predicted)\n                    error = predicted - actual\n                    errors[(outcome, unit, model, horizon)].append(error)\n                    predictions.append(\n                        {\n                            \"cycle_id\": dataset.cycle[\"cycle_id\"],\n                            \"outcome\": outcome,\n                            \"unit\": unit,\n                            \"checkpoint_doc\": checkpoint,\n                            \"horizon_days\": horizon,\n                            \"model\": model,\n                            \"predicted\": round(predicted, 4),\n                            \"actual\": actual,\n                            \"error\": round(error, 4),\n                        }\n                    )\n\n    metrics = []\n    for (outcome, unit, model, horizon), values in sorted(errors.items()):\n        metrics.append(\n            {\n                \"outcome\": outcome,\n                \"unit\": unit,\n                \"model\": model,\n                \"horizon_days\": horizon,\n                \"count\": len(values),\n                \"mae\": round(sum(abs(value) for value in values) / len(values), 4),\n                \"bias\": round(sum(values) / len(values), 4),\n                \"rmse\": round(\n                    sqrt(sum(value * value for value in values) / len(values)), 4\n                ),\n            }\n        )\n    return {\"metrics\": metrics, \"predictions\": predictions}\n\n\ndef aggregate_backtest_predictions(predictions):\n    \"\"\"Aggregate predictions overall and by farm while retaining group counts.\"\"\"\n    grouped = defaultdict(list)\n    for prediction in predictions:\n        base_key = (\n            prediction[\"outcome\"],\n            prediction[\"unit\"],\n            prediction[\"model\"],\n            prediction[\"horizon_days\"],\n        )\n        grouped[(\"overall\", None, *base_key)].append(prediction)\n        if prediction.get(\"farm_id\"):\n            grouped[(\"farm\", prediction[\"farm_id\"], *base_key)].append(prediction)\n\n    metrics = []\n    for key, rows in sorted(grouped.items(), key=lambda item: str(item[0])):\n        scope, farm_id, outcome, unit, model, horizon = key\n        values = [row[\"error\"] for row in rows]\n        metrics.append(\n            {\n                \"scope\": scope,\n                \"farm_id\": farm_id,\n                \"outcome\": outcome,\n                \"unit\": unit,\n                \"model\": model,\n                \"horizon_days\": horizon,\n                \"prediction_count\": len(values),\n                \"cycle_count\": len({row[\"cycle_id\"] for row in rows}),\n                \"farm_count\": len(\n                    {row.get(\"farm_id\") for row in rows if row.get(\"farm_id\")}\n                ),\n                \"mae\": round(sum(abs(value) for value in values) / len(values), 4),\n                \"bias\": round(sum(values) / len(values), 4),\n                \"rmse\": round(\n                    sqrt(sum(value * value for value in values) / len(values)), 4\n                ),\n            }\n        )\n    return metrics\n",
+    "schemas.py": "\"\"\"Versioned contracts for completed-cycle validation exports.\"\"\"\n\nfrom datetime import datetime\nfrom typing import Any\n\nfrom pydantic import BaseModel, ConfigDict, Field\n\n\nclass DailyObservation(BaseModel):\n    model_config = ConfigDict(extra=\"allow\")\n\n    doc: int\n    date: Any | None = None\n    abw_g: float | None = None\n    survival_rate: float | None = None\n    population: float | None = None\n    biomass_kg: float | None = None\n    feed_given_kg: float | None = None\n    temperature_c: float | None = None\n    dissolved_oxygen_mg_l: float | None = None\n    ammonia_mg_l: float | None = None\n    salinity_ppt: float | None = None\n    ph: float | None = None\n    turbidity: float | None = None\n    initial_stocking: float | None = None\n    fcr: float | None = None\n    protein_content_pct: float | None = None\n\n\nclass HarvestEvent(BaseModel):\n    harvest_type: str\n    doc: int\n    biomass_kg: float\n    revenue_idr: float | None = None\n\n\nclass CostRecord(BaseModel):\n    model_config = ConfigDict(extra=\"allow\")\n\n    date: Any | None = None\n    category: str = \"other\"\n    description: str = \"\"\n    total_idr: float = 0\n\n\nclass CompletedCycleDataset(BaseModel):\n    schema_version: str = \"completed-cycle-v2\"\n    exported_at: datetime = Field(default_factory=datetime.now)\n    cycle: dict[str, Any]\n    daily_observations: list[DailyObservation]\n    harvest_events: list[HarvestEvent]\n    cost_records: list[CostRecord]\n    measurement_metadata: dict[str, Any] = Field(default_factory=dict)\n    provenance: dict[str, Any] = Field(default_factory=dict)\n    interventions: list[dict[str, Any]] = Field(default_factory=list)\n\n\nclass QualityIssue(BaseModel):\n    severity: str\n    code: str\n    message: str\n    doc: int | None = None\n\n\nclass QualityReport(BaseModel):\n    cycle_id: str\n    score: int\n    eligible_for_backtest: bool\n    issues: list[QualityIssue]\n"
+  },
+  "sources": [
+    {
+      "path": "/Users/macbook/Documents/teramina/core-be-teramina-main/examples/data/A6 - cycle 3.0 - A6 (4).csv",
+      "source_sha256": "4b418dd0efbabbceeb9d20f604a8c81bd910f9387cb16a15461c5fe2030c7e03",
+      "cycle_id": "A6-cycle-3-2023",
+      "provenance": "Owner answered yes when asked whether the A6/A8 files are genuine farm records; interpreted as confirmation",
+      "measurement_status": "Measured versus interpolated daily values not identified",
+      "rows": 32,
+      "day_range": [
+        1,
+        32
+      ],
+      "issues": [],
+      "backtest_blocked": false,
+      "column_quality": {
+        "doc": {
+          "column": "doc",
+          "missing": 0,
+          "distinct_reported_values": 32
+        },
+        "abw": {
+          "column": "abw",
+          "missing": 0,
+          "distinct_reported_values": 32
+        },
+        "feed": {
+          "column": "feed_given",
+          "missing": 0,
+          "distinct_reported_values": 29
+        },
+        "do": {
+          "column": "do",
+          "missing": 0,
+          "distinct_reported_values": 1
+        },
+        "temperature": {
+          "column": "temperature",
+          "missing": 0,
+          "distinct_reported_values": 27
+        },
+        "nh3": {
+          "column": "nh3",
+          "missing": 32,
+          "distinct_reported_values": 0
+        },
+        "survival_raw": {
+          "column": "sr",
+          "missing": 0,
+          "distinct_reported_values": 1
+        },
+        "date": {
+          "column": "date",
+          "missing": 0,
+          "distinct_reported_values": 32
+        }
+      },
+      "potential_linear_interpolation_segments": [
+        {
+          "from_doc": 1,
+          "to_doc": 8,
+          "adg_g_per_day": 0.004499999999999999
+        },
+        {
+          "from_doc": 9,
+          "to_doc": 14,
+          "adg_g_per_day": 0.013500000000000005
+        },
+        {
+          "from_doc": 14,
+          "to_doc": 19,
+          "adg_g_per_day": 0.08000000000000002
+        },
+        {
+          "from_doc": 24,
+          "to_doc": 28,
+          "adg_g_per_day": 0.18999999999999995
+        }
+      ],
+      "abw_below_feeding_table_minimum": 31,
+      "tail_target_start_doc": 23,
+      "metrics": [
+        {
+          "model": "fixed_adg_0.15",
+          "horizon_days": 14,
+          "count": 10,
+          "mae_g": 0.91571,
+          "bias_g": 0.91571,
+          "rmse_g": 0.9867924204208299
+        },
+        {
+          "model": "rolling_adg",
+          "horizon_days": 14,
+          "count": 10,
+          "mae_g": 0.90639,
+          "bias_g": -0.90639,
+          "rmse_g": 0.9325254854426231
+        },
+        {
+          "model": "fixed_adg_0.15",
+          "horizon_days": 7,
+          "count": 10,
+          "mae_g": 0.31934,
+          "bias_g": 0.24416,
+          "rmse_g": 0.402997836222479
+        },
+        {
+          "model": "rolling_adg",
+          "horizon_days": 7,
+          "count": 10,
+          "mae_g": 0.42739,
+          "bias_g": -0.42739,
+          "rmse_g": 0.5127181301651035
+        }
+      ],
+      "predictions": [
+        {
+          "cycle_id": "A6-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 9,
+          "horizon_days": 14,
+          "model": "fixed_adg_0.15",
+          "predicted_abw_g": 2.155,
+          "actual_abw_g": 0.65,
+          "error_g": 1.505,
+          "error": 1.505,
+          "source_cutoff_row": 10,
+          "source_target_row": 24
+        },
+        {
+          "cycle_id": "A6-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 9,
+          "horizon_days": 14,
+          "model": "rolling_adg",
+          "predicted_abw_g": 0.127,
+          "actual_abw_g": 0.65,
+          "error_g": -0.523,
+          "error": -0.523,
+          "source_cutoff_row": 10,
+          "source_target_row": 24
+        },
+        {
+          "cycle_id": "A6-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 10,
+          "horizon_days": 14,
+          "model": "fixed_adg_0.15",
+          "predicted_abw_g": 2.1685,
+          "actual_abw_g": 0.7285,
+          "error_g": 1.44,
+          "error": 1.44,
+          "source_cutoff_row": 11,
+          "source_target_row": 25
+        },
+        {
+          "cycle_id": "A6-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 10,
+          "horizon_days": 14,
+          "model": "rolling_adg",
+          "predicted_abw_g": 0.1585,
+          "actual_abw_g": 0.7285,
+          "error_g": -0.57,
+          "error": -0.57,
+          "source_cutoff_row": 11,
+          "source_target_row": 25
+        },
+        {
+          "cycle_id": "A6-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 11,
+          "horizon_days": 14,
+          "model": "fixed_adg_0.15",
+          "predicted_abw_g": 2.182,
+          "actual_abw_g": 0.9185,
+          "error_g": 1.2635,
+          "error": 1.2635,
+          "source_cutoff_row": 12,
+          "source_target_row": 26
+        },
+        {
+          "cycle_id": "A6-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 11,
+          "horizon_days": 14,
+          "model": "rolling_adg",
+          "predicted_abw_g": 0.19,
+          "actual_abw_g": 0.9185,
+          "error_g": -0.7285,
+          "error": -0.7285,
+          "source_cutoff_row": 12,
+          "source_target_row": 26
+        },
+        {
+          "cycle_id": "A6-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 12,
+          "horizon_days": 14,
+          "model": "fixed_adg_0.15",
+          "predicted_abw_g": 2.1955,
+          "actual_abw_g": 1.1085,
+          "error_g": 1.087,
+          "error": 1.087,
+          "source_cutoff_row": 13,
+          "source_target_row": 27
+        },
+        {
+          "cycle_id": "A6-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 12,
+          "horizon_days": 14,
+          "model": "rolling_adg",
+          "predicted_abw_g": 0.2215,
+          "actual_abw_g": 1.1085,
+          "error_g": -0.887,
+          "error": -0.887,
+          "source_cutoff_row": 13,
+          "source_target_row": 27
+        },
+        {
+          "cycle_id": "A6-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 13,
+          "horizon_days": 14,
+          "model": "fixed_adg_0.15",
+          "predicted_abw_g": 2.209,
+          "actual_abw_g": 1.2985,
+          "error_g": 0.9105,
+          "error": 0.9105,
+          "source_cutoff_row": 14,
+          "source_target_row": 28
+        },
+        {
+          "cycle_id": "A6-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 13,
+          "horizon_days": 14,
+          "model": "rolling_adg",
+          "predicted_abw_g": 0.253,
+          "actual_abw_g": 1.2985,
+          "error_g": -1.0455,
+          "error": -1.0455,
+          "source_cutoff_row": 14,
+          "source_target_row": 28
+        },
+        {
+          "cycle_id": "A6-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 14,
+          "horizon_days": 14,
+          "model": "fixed_adg_0.15",
+          "predicted_abw_g": 2.2225,
+          "actual_abw_g": 1.4885,
+          "error_g": 0.734,
+          "error": 0.734,
+          "source_cutoff_row": 15,
+          "source_target_row": 29
+        },
+        {
+          "cycle_id": "A6-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 14,
+          "horizon_days": 14,
+          "model": "rolling_adg",
+          "predicted_abw_g": 0.2845,
+          "actual_abw_g": 1.4885,
+          "error_g": -1.204,
+          "error": -1.204,
+          "source_cutoff_row": 15,
+          "source_target_row": 29
+        },
+        {
+          "cycle_id": "A6-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 15,
+          "horizon_days": 14,
+          "model": "fixed_adg_0.15",
+          "predicted_abw_g": 2.3025,
+          "actual_abw_g": 1.656,
+          "error_g": 0.6465,
+          "error": 0.6465,
+          "source_cutoff_row": 16,
+          "source_target_row": 30
+        },
+        {
+          "cycle_id": "A6-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 15,
+          "horizon_days": 14,
+          "model": "rolling_adg",
+          "predicted_abw_g": 0.5155,
+          "actual_abw_g": 1.656,
+          "error_g": -1.1405,
+          "error": -1.1405,
+          "source_cutoff_row": 16,
+          "source_target_row": 30
+        },
+        {
+          "cycle_id": "A6-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 16,
+          "horizon_days": 7,
+          "model": "fixed_adg_0.15",
+          "predicted_abw_g": 1.3325,
+          "actual_abw_g": 0.65,
+          "error_g": 0.6825,
+          "error": 0.6825,
+          "source_cutoff_row": 17,
+          "source_target_row": 24
+        },
+        {
+          "cycle_id": "A6-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 16,
+          "horizon_days": 7,
+          "model": "rolling_adg",
+          "predicted_abw_g": 0.51,
+          "actual_abw_g": 0.65,
+          "error_g": -0.14,
+          "error": -0.14,
+          "source_cutoff_row": 17,
+          "source_target_row": 24
+        },
+        {
+          "cycle_id": "A6-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 16,
+          "horizon_days": 14,
+          "model": "fixed_adg_0.15",
+          "predicted_abw_g": 2.3825,
+          "actual_abw_g": 1.778446429,
+          "error_g": 0.6041,
+          "error": 0.6041,
+          "source_cutoff_row": 17,
+          "source_target_row": 31
+        },
+        {
+          "cycle_id": "A6-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 16,
+          "horizon_days": 14,
+          "model": "rolling_adg",
+          "predicted_abw_g": 0.7375,
+          "actual_abw_g": 1.778446429,
+          "error_g": -1.0409,
+          "error": -1.0409,
+          "source_cutoff_row": 17,
+          "source_target_row": 31
+        },
+        {
+          "cycle_id": "A6-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 17,
+          "horizon_days": 7,
+          "model": "fixed_adg_0.15",
+          "predicted_abw_g": 1.4125,
+          "actual_abw_g": 0.7285,
+          "error_g": 0.684,
+          "error": 0.684,
+          "source_cutoff_row": 18,
+          "source_target_row": 25
+        },
+        {
+          "cycle_id": "A6-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 17,
+          "horizon_days": 7,
+          "model": "rolling_adg",
+          "predicted_abw_g": 0.6565,
+          "actual_abw_g": 0.7285,
+          "error_g": -0.072,
+          "error": -0.072,
+          "source_cutoff_row": 18,
+          "source_target_row": 25
+        },
+        {
+          "cycle_id": "A6-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 17,
+          "horizon_days": 14,
+          "model": "fixed_adg_0.15",
+          "predicted_abw_g": 2.4625,
+          "actual_abw_g": 1.93897619,
+          "error_g": 0.5235,
+          "error": 0.5235,
+          "source_cutoff_row": 18,
+          "source_target_row": 32
+        },
+        {
+          "cycle_id": "A6-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 17,
+          "horizon_days": 14,
+          "model": "rolling_adg",
+          "predicted_abw_g": 0.9505,
+          "actual_abw_g": 1.93897619,
+          "error_g": -0.9885,
+          "error": -0.9885,
+          "source_cutoff_row": 18,
+          "source_target_row": 32
+        },
+        {
+          "cycle_id": "A6-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 18,
+          "horizon_days": 7,
+          "model": "fixed_adg_0.15",
+          "predicted_abw_g": 1.4925,
+          "actual_abw_g": 0.9185,
+          "error_g": 0.574,
+          "error": 0.574,
+          "source_cutoff_row": 19,
+          "source_target_row": 26
+        },
+        {
+          "cycle_id": "A6-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 18,
+          "horizon_days": 7,
+          "model": "rolling_adg",
+          "predicted_abw_g": 0.803,
+          "actual_abw_g": 0.9185,
+          "error_g": -0.1155,
+          "error": -0.1155,
+          "source_cutoff_row": 19,
+          "source_target_row": 26
+        },
+        {
+          "cycle_id": "A6-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 18,
+          "horizon_days": 14,
+          "model": "fixed_adg_0.15",
+          "predicted_abw_g": 2.5425,
+          "actual_abw_g": 2.099505952,
+          "error_g": 0.443,
+          "error": 0.443,
+          "source_cutoff_row": 19,
+          "source_target_row": 33
+        },
+        {
+          "cycle_id": "A6-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 18,
+          "horizon_days": 14,
+          "model": "rolling_adg",
+          "predicted_abw_g": 1.1635,
+          "actual_abw_g": 2.099505952,
+          "error_g": -0.936,
+          "error": -0.936,
+          "source_cutoff_row": 19,
+          "source_target_row": 33
+        },
+        {
+          "cycle_id": "A6-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 19,
+          "horizon_days": 7,
+          "model": "fixed_adg_0.15",
+          "predicted_abw_g": 1.5725,
+          "actual_abw_g": 1.1085,
+          "error_g": 0.464,
+          "error": 0.464,
+          "source_cutoff_row": 20,
+          "source_target_row": 27
+        },
+        {
+          "cycle_id": "A6-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 19,
+          "horizon_days": 7,
+          "model": "rolling_adg",
+          "predicted_abw_g": 0.9495,
+          "actual_abw_g": 1.1085,
+          "error_g": -0.159,
+          "error": -0.159,
+          "source_cutoff_row": 20,
+          "source_target_row": 27
+        },
+        {
+          "cycle_id": "A6-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 20,
+          "horizon_days": 7,
+          "model": "fixed_adg_0.15",
+          "predicted_abw_g": 1.58,
+          "actual_abw_g": 1.2985,
+          "error_g": 0.2815,
+          "error": 0.2815,
+          "source_cutoff_row": 21,
+          "source_target_row": 28
+        },
+        {
+          "cycle_id": "A6-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 20,
+          "horizon_days": 7,
+          "model": "rolling_adg",
+          "predicted_abw_g": 0.951,
+          "actual_abw_g": 1.2985,
+          "error_g": -0.3475,
+          "error": -0.3475,
+          "source_cutoff_row": 21,
+          "source_target_row": 28
+        },
+        {
+          "cycle_id": "A6-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 21,
+          "horizon_days": 7,
+          "model": "fixed_adg_0.15",
+          "predicted_abw_g": 1.62,
+          "actual_abw_g": 1.4885,
+          "error_g": 0.1315,
+          "error": 0.1315,
+          "source_cutoff_row": 22,
+          "source_target_row": 29
+        },
+        {
+          "cycle_id": "A6-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 21,
+          "horizon_days": 7,
+          "model": "rolling_adg",
+          "predicted_abw_g": 1.0175,
+          "actual_abw_g": 1.4885,
+          "error_g": -0.471,
+          "error": -0.471,
+          "source_cutoff_row": 22,
+          "source_target_row": 29
+        },
+        {
+          "cycle_id": "A6-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 22,
+          "horizon_days": 7,
+          "model": "fixed_adg_0.15",
+          "predicted_abw_g": 1.65,
+          "actual_abw_g": 1.656,
+          "error_g": -0.006,
+          "error": -0.006,
+          "source_cutoff_row": 23,
+          "source_target_row": 30
+        },
+        {
+          "cycle_id": "A6-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 22,
+          "horizon_days": 7,
+          "model": "rolling_adg",
+          "predicted_abw_g": 0.9975,
+          "actual_abw_g": 1.656,
+          "error_g": -0.6585,
+          "error": -0.6585,
+          "source_cutoff_row": 23,
+          "source_target_row": 30
+        },
+        {
+          "cycle_id": "A6-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 23,
+          "horizon_days": 7,
+          "model": "fixed_adg_0.15",
+          "predicted_abw_g": 1.7,
+          "actual_abw_g": 1.778446429,
+          "error_g": -0.0784,
+          "error": -0.0784,
+          "source_cutoff_row": 24,
+          "source_target_row": 31
+        },
+        {
+          "cycle_id": "A6-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 23,
+          "horizon_days": 7,
+          "model": "rolling_adg",
+          "predicted_abw_g": 1.0175,
+          "actual_abw_g": 1.778446429,
+          "error_g": -0.7609,
+          "error": -0.7609,
+          "source_cutoff_row": 24,
+          "source_target_row": 31
+        },
+        {
+          "cycle_id": "A6-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 24,
+          "horizon_days": 7,
+          "model": "fixed_adg_0.15",
+          "predicted_abw_g": 1.7785,
+          "actual_abw_g": 1.93897619,
+          "error_g": -0.1605,
+          "error": -0.1605,
+          "source_cutoff_row": 25,
+          "source_target_row": 32
+        },
+        {
+          "cycle_id": "A6-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 24,
+          "horizon_days": 7,
+          "model": "rolling_adg",
+          "predicted_abw_g": 1.0945,
+          "actual_abw_g": 1.93897619,
+          "error_g": -0.8445,
+          "error": -0.8445,
+          "source_cutoff_row": 25,
+          "source_target_row": 32
+        },
+        {
+          "cycle_id": "A6-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 25,
+          "horizon_days": 7,
+          "model": "fixed_adg_0.15",
+          "predicted_abw_g": 1.9685,
+          "actual_abw_g": 2.099505952,
+          "error_g": -0.131,
+          "error": -0.131,
+          "source_cutoff_row": 26,
+          "source_target_row": 33
+        },
+        {
+          "cycle_id": "A6-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 25,
+          "horizon_days": 7,
+          "model": "rolling_adg",
+          "predicted_abw_g": 1.3945,
+          "actual_abw_g": 2.099505952,
+          "error_g": -0.705,
+          "error": -0.705,
+          "source_cutoff_row": 26,
+          "source_target_row": 33
+        }
+      ],
+      "source_rows": [
+        {
+          "row": 2,
+          "doc": 1,
+          "abw_g": 0.0145,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "1"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "0.0145"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "35.6"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "30.7"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "100"
+            },
+            "date": {
+              "column": "date",
+              "original": "06/28/2023"
+            }
+          }
+        },
+        {
+          "row": 3,
+          "doc": 2,
+          "abw_g": 0.019,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "2"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "0.019"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "35.9"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "30.6"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "100"
+            },
+            "date": {
+              "column": "date",
+              "original": "06/29/2023"
+            }
+          }
+        },
+        {
+          "row": 4,
+          "doc": 3,
+          "abw_g": 0.0235,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "3"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "0.0235"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "36.3"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "30.3"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "100"
+            },
+            "date": {
+              "column": "date",
+              "original": "06/30/2023"
+            }
+          }
+        },
+        {
+          "row": 5,
+          "doc": 4,
+          "abw_g": 0.028,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "4"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "0.028"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "36.3"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "29.2"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "100"
+            },
+            "date": {
+              "column": "date",
+              "original": "07/01/2023"
+            }
+          }
+        },
+        {
+          "row": 6,
+          "doc": 5,
+          "abw_g": 0.0325,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "5"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "0.0325"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "37.1"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "29.8"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "100"
+            },
+            "date": {
+              "column": "date",
+              "original": "07/02/2023"
+            }
+          }
+        },
+        {
+          "row": 7,
+          "doc": 6,
+          "abw_g": 0.037,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "6"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "0.037"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "37.2"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "29.2"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "100"
+            },
+            "date": {
+              "column": "date",
+              "original": "07/03/2023"
+            }
+          }
+        },
+        {
+          "row": 8,
+          "doc": 7,
+          "abw_g": 0.0415,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "7"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "0.0415"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "38.1"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "29.2"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "100"
+            },
+            "date": {
+              "column": "date",
+              "original": "07/04/2023"
+            }
+          }
+        },
+        {
+          "row": 9,
+          "doc": 8,
+          "abw_g": 0.046,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "8"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "0.046"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "38.3"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "28.9"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "100"
+            },
+            "date": {
+              "column": "date",
+              "original": "07/05/2023"
+            }
+          }
+        },
+        {
+          "row": 10,
+          "doc": 9,
+          "abw_g": 0.055,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "9"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "0.055"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "39.3"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "29"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "100"
+            },
+            "date": {
+              "column": "date",
+              "original": "07/06/2023"
+            }
+          }
+        },
+        {
+          "row": 11,
+          "doc": 10,
+          "abw_g": 0.0685,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "10"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "0.0685"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "39.5"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "29.7"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "100"
+            },
+            "date": {
+              "column": "date",
+              "original": "07/07/2023"
+            }
+          }
+        },
+        {
+          "row": 12,
+          "doc": 11,
+          "abw_g": 0.082,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "11"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "0.082"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "40.8"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "29.8"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "100"
+            },
+            "date": {
+              "column": "date",
+              "original": "07/08/2023"
+            }
+          }
+        },
+        {
+          "row": 13,
+          "doc": 12,
+          "abw_g": 0.0955,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "12"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "0.0955"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "9.4"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "29.2"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "100"
+            },
+            "date": {
+              "column": "date",
+              "original": "07/09/2023"
+            }
+          }
+        },
+        {
+          "row": 14,
+          "doc": 13,
+          "abw_g": 0.109,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "13"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "0.109"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "6.8"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "29.2"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "100"
+            },
+            "date": {
+              "column": "date",
+              "original": "07/10/2023"
+            }
+          }
+        },
+        {
+          "row": 15,
+          "doc": 14,
+          "abw_g": 0.1225,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "14"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "0.1225"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "9.5"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "28.95"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "100"
+            },
+            "date": {
+              "column": "date",
+              "original": "07/11/2023"
+            }
+          }
+        },
+        {
+          "row": 16,
+          "doc": 15,
+          "abw_g": 0.2025,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "15"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "0.2025"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "10.2"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "29.07333333"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "100"
+            },
+            "date": {
+              "column": "date",
+              "original": "07/12/2023"
+            }
+          }
+        },
+        {
+          "row": 17,
+          "doc": 16,
+          "abw_g": 0.2825,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "16"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "0.2825"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "2.5"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "29.16702381"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "100"
+            },
+            "date": {
+              "column": "date",
+              "original": "07/13/2023"
+            }
+          }
+        },
+        {
+          "row": 18,
+          "doc": 17,
+          "abw_g": 0.3625,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "17"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "0.3625"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "2.7"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "29.1834026"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "100"
+            },
+            "date": {
+              "column": "date",
+              "original": "07/14/2023"
+            }
+          }
+        },
+        {
+          "row": 19,
+          "doc": 18,
+          "abw_g": 0.4425,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "18"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "0.4425"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "7.6"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "29.2919145"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "100"
+            },
+            "date": {
+              "column": "date",
+              "original": "07/15/2023"
+            }
+          }
+        },
+        {
+          "row": 20,
+          "doc": 19,
+          "abw_g": 0.5225,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "19"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "0.5225"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "10.6"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "29.37130433"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "100"
+            },
+            "date": {
+              "column": "date",
+              "original": "07/16/2023"
+            }
+          }
+        },
+        {
+          "row": 21,
+          "doc": 20,
+          "abw_g": 0.53,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "20"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "0.53"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "11.1"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "29.45069416"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "100"
+            },
+            "date": {
+              "column": "date",
+              "original": "07/17/2023"
+            }
+          }
+        },
+        {
+          "row": 22,
+          "doc": 21,
+          "abw_g": 0.57,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "21"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "0.57"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "16.8"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "29.53008398"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "100"
+            },
+            "date": {
+              "column": "date",
+              "original": "07/18/2023"
+            }
+          }
+        },
+        {
+          "row": 23,
+          "doc": 22,
+          "abw_g": 0.6,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "22"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "0.6"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "16.8"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "29.60947381"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "100"
+            },
+            "date": {
+              "column": "date",
+              "original": "07/19/2023"
+            }
+          }
+        },
+        {
+          "row": 24,
+          "doc": 23,
+          "abw_g": 0.65,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "23"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "0.65"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "16.9"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "29.68886364"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "100"
+            },
+            "date": {
+              "column": "date",
+              "original": "07/20/2023"
+            }
+          }
+        },
+        {
+          "row": 25,
+          "doc": 24,
+          "abw_g": 0.7285,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "24"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "0.7285"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "18.8"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "29.76825346"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "100"
+            },
+            "date": {
+              "column": "date",
+              "original": "07/21/2023"
+            }
+          }
+        },
+        {
+          "row": 26,
+          "doc": 25,
+          "abw_g": 0.9185,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "25"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "0.9185"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "19.8"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "29.84764329"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "100"
+            },
+            "date": {
+              "column": "date",
+              "original": "07/22/2023"
+            }
+          }
+        },
+        {
+          "row": 27,
+          "doc": 26,
+          "abw_g": 1.1085,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "26"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "1.1085"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "27.8"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "29.92703312"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "100"
+            },
+            "date": {
+              "column": "date",
+              "original": "07/23/2023"
+            }
+          }
+        },
+        {
+          "row": 28,
+          "doc": 27,
+          "abw_g": 1.2985,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "27"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "1.2985"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "29.1"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "30.00642294"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "100"
+            },
+            "date": {
+              "column": "date",
+              "original": "07/24/2023"
+            }
+          }
+        },
+        {
+          "row": 29,
+          "doc": 28,
+          "abw_g": 1.4885,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "28"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "1.4885"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "30.5"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "30.08581277"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "100"
+            },
+            "date": {
+              "column": "date",
+              "original": "07/25/2023"
+            }
+          }
+        },
+        {
+          "row": 30,
+          "doc": 29,
+          "abw_g": 1.656,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "29"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "1.656"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "31.8"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "30.1652026"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "100"
+            },
+            "date": {
+              "column": "date",
+              "original": "07/26/2023"
+            }
+          }
+        },
+        {
+          "row": 31,
+          "doc": 30,
+          "abw_g": 1.778446429,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "30"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "1.778446429"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "33.1"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "29.62359387"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "100"
+            },
+            "date": {
+              "column": "date",
+              "original": "07/27/2023"
+            }
+          }
+        },
+        {
+          "row": 32,
+          "doc": 31,
+          "abw_g": 1.93897619,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "31"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "1.93897619"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "33.2"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "29.62627838"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "100"
+            },
+            "date": {
+              "column": "date",
+              "original": "07/28/2023"
+            }
+          }
+        },
+        {
+          "row": 33,
+          "doc": 32,
+          "abw_g": 2.099505952,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "32"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "2.099505952"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "33.2"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "29.62896288"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "100"
+            },
+            "date": {
+              "column": "date",
+              "original": "07/29/2023"
+            }
+          }
+        }
+      ],
+      "biological_validation_established": false,
+      "limitations": [
+        "Reported daily series may include interpolation; independent measured targets unidentified",
+        "Only early-cycle records; no full-cycle or cross-farm validation",
+        "Feed supplied is not evidence of optimal feeding; missing chemistry/protein prevents feeding-model validation",
+        "Retrospective tail check; no causal conclusions or simulator calibration"
+      ]
+    },
+    {
+      "path": "/Users/macbook/Documents/teramina/core-be-teramina-main/examples/data/_A8 - cycle 3.0.xlsx - A8.csv",
+      "source_sha256": "e44bfe6bc20aeedb295342f5dc6b3d9eee9f0a24caab60321e1142d7cd46ca2f",
+      "cycle_id": "A8-cycle-3-2023",
+      "provenance": "Owner answered yes when asked whether the A6/A8 files are genuine farm records; interpreted as confirmation",
+      "measurement_status": "Measured versus interpolated daily values not identified",
+      "rows": 36,
+      "day_range": [
+        1,
+        36
+      ],
+      "issues": [],
+      "backtest_blocked": false,
+      "column_quality": {
+        "doc": {
+          "column": "doc",
+          "missing": 0,
+          "distinct_reported_values": 36
+        },
+        "abw": {
+          "column": "abw",
+          "missing": 0,
+          "distinct_reported_values": 36
+        },
+        "feed": {
+          "column": "feed_given",
+          "missing": 0,
+          "distinct_reported_values": 34
+        },
+        "do": {
+          "column": "do",
+          "missing": 0,
+          "distinct_reported_values": 1
+        },
+        "temperature": {
+          "column": "temperature",
+          "missing": 0,
+          "distinct_reported_values": 30
+        },
+        "nh3": {
+          "column": "nh3",
+          "missing": 36,
+          "distinct_reported_values": 0
+        },
+        "survival_raw": {
+          "column": "sr",
+          "missing": 0,
+          "distinct_reported_values": 1
+        },
+        "date": {
+          "column": "date",
+          "missing": 0,
+          "distinct_reported_values": 36
+        }
+      },
+      "potential_linear_interpolation_segments": [],
+      "abw_below_feeding_table_minimum": 30,
+      "tail_target_start_doc": 26,
+      "metrics": [
+        {
+          "model": "fixed_adg_0.15",
+          "horizon_days": 14,
+          "count": 11,
+          "mae_g": 0.7060909090909091,
+          "bias_g": 0.7060909090909091,
+          "rmse_g": 0.7101548998762044
+        },
+        {
+          "model": "rolling_adg",
+          "horizon_days": 14,
+          "count": 11,
+          "mae_g": 0.5245090909090909,
+          "bias_g": -0.5245090909090909,
+          "rmse_g": 0.5422366273132054
+        },
+        {
+          "model": "fixed_adg_0.15",
+          "horizon_days": 7,
+          "count": 11,
+          "mae_g": 0.3161909090909091,
+          "bias_g": 0.3161909090909091,
+          "rmse_g": 0.3192827629661093
+        },
+        {
+          "model": "rolling_adg",
+          "horizon_days": 7,
+          "count": 11,
+          "mae_g": 0.1341090909090909,
+          "bias_g": -0.0737090909090909,
+          "rmse_g": 0.1560250096502597
+        }
+      ],
+      "predictions": [
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 12,
+          "horizon_days": 14,
+          "model": "fixed_adg_0.15",
+          "predicted_abw_g": 2.4457,
+          "actual_abw_g": 1.5693,
+          "error_g": 0.8764,
+          "error": 0.8764,
+          "source_cutoff_row": 13,
+          "source_target_row": 27
+        },
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 12,
+          "horizon_days": 14,
+          "model": "rolling_adg",
+          "predicted_abw_g": 0.8931,
+          "actual_abw_g": 1.5693,
+          "error_g": -0.6762,
+          "error": -0.6762,
+          "source_cutoff_row": 13,
+          "source_target_row": 27
+        },
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 13,
+          "horizon_days": 14,
+          "model": "fixed_adg_0.15",
+          "predicted_abw_g": 2.5032,
+          "actual_abw_g": 1.6912,
+          "error_g": 0.812,
+          "error": 0.812,
+          "source_cutoff_row": 14,
+          "source_target_row": 28
+        },
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 13,
+          "horizon_days": 14,
+          "model": "rolling_adg",
+          "predicted_abw_g": 1.015,
+          "actual_abw_g": 1.6912,
+          "error_g": -0.6762,
+          "error": -0.6762,
+          "source_cutoff_row": 14,
+          "source_target_row": 28
+        },
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 14,
+          "horizon_days": 14,
+          "model": "fixed_adg_0.15",
+          "predicted_abw_g": 2.5653,
+          "actual_abw_g": 1.8177,
+          "error_g": 0.7476,
+          "error": 0.7476,
+          "source_cutoff_row": 15,
+          "source_target_row": 29
+        },
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 14,
+          "horizon_days": 14,
+          "model": "rolling_adg",
+          "predicted_abw_g": 1.1415,
+          "actual_abw_g": 1.8177,
+          "error_g": -0.6762,
+          "error": -0.6762,
+          "source_cutoff_row": 15,
+          "source_target_row": 29
+        },
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 15,
+          "horizon_days": 14,
+          "model": "fixed_adg_0.15",
+          "predicted_abw_g": 2.632,
+          "actual_abw_g": 1.9488,
+          "error_g": 0.6832,
+          "error": 0.6832,
+          "source_cutoff_row": 16,
+          "source_target_row": 30
+        },
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 15,
+          "horizon_days": 14,
+          "model": "rolling_adg",
+          "predicted_abw_g": 1.2726,
+          "actual_abw_g": 1.9488,
+          "error_g": -0.6762,
+          "error": -0.6762,
+          "source_cutoff_row": 16,
+          "source_target_row": 30
+        },
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 16,
+          "horizon_days": 14,
+          "model": "fixed_adg_0.15",
+          "predicted_abw_g": 2.7033,
+          "actual_abw_g": 1.980233333,
+          "error_g": 0.7231,
+          "error": 0.7231,
+          "source_cutoff_row": 17,
+          "source_target_row": 31
+        },
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 16,
+          "horizon_days": 14,
+          "model": "rolling_adg",
+          "predicted_abw_g": 1.4083,
+          "actual_abw_g": 1.980233333,
+          "error_g": -0.5719,
+          "error": -0.5719,
+          "source_cutoff_row": 17,
+          "source_target_row": 31
+        },
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 17,
+          "horizon_days": 14,
+          "model": "fixed_adg_0.15",
+          "predicted_abw_g": 2.7792,
+          "actual_abw_g": 2.081433333,
+          "error_g": 0.6978,
+          "error": 0.6978,
+          "source_cutoff_row": 18,
+          "source_target_row": 32
+        },
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 17,
+          "horizon_days": 14,
+          "model": "rolling_adg",
+          "predicted_abw_g": 1.5486,
+          "actual_abw_g": 2.081433333,
+          "error_g": -0.5328,
+          "error": -0.5328,
+          "source_cutoff_row": 18,
+          "source_target_row": 32
+        },
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 18,
+          "horizon_days": 14,
+          "model": "fixed_adg_0.15",
+          "predicted_abw_g": 2.8597,
+          "actual_abw_g": 2.182633333,
+          "error_g": 0.6771,
+          "error": 0.6771,
+          "source_cutoff_row": 19,
+          "source_target_row": 33
+        },
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 18,
+          "horizon_days": 14,
+          "model": "rolling_adg",
+          "predicted_abw_g": 1.6935,
+          "actual_abw_g": 2.182633333,
+          "error_g": -0.4891,
+          "error": -0.4891,
+          "source_cutoff_row": 19,
+          "source_target_row": 33
+        },
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 19,
+          "horizon_days": 7,
+          "model": "fixed_adg_0.15",
+          "predicted_abw_g": 1.8948,
+          "actual_abw_g": 1.5693,
+          "error_g": 0.3255,
+          "error": 0.3255,
+          "source_cutoff_row": 20,
+          "source_target_row": 27
+        },
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 19,
+          "horizon_days": 7,
+          "model": "rolling_adg",
+          "predicted_abw_g": 1.3439,
+          "actual_abw_g": 1.5693,
+          "error_g": -0.2254,
+          "error": -0.2254,
+          "source_cutoff_row": 20,
+          "source_target_row": 27
+        },
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 19,
+          "horizon_days": 14,
+          "model": "fixed_adg_0.15",
+          "predicted_abw_g": 2.9448,
+          "actual_abw_g": 2.283833333,
+          "error_g": 0.661,
+          "error": 0.661,
+          "source_cutoff_row": 20,
+          "source_target_row": 34
+        },
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 19,
+          "horizon_days": 14,
+          "model": "rolling_adg",
+          "predicted_abw_g": 1.843,
+          "actual_abw_g": 2.283833333,
+          "error_g": -0.4408,
+          "error": -0.4408,
+          "source_cutoff_row": 20,
+          "source_target_row": 34
+        },
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 20,
+          "horizon_days": 7,
+          "model": "fixed_adg_0.15",
+          "predicted_abw_g": 1.9845,
+          "actual_abw_g": 1.6912,
+          "error_g": 0.2933,
+          "error": 0.2933,
+          "source_cutoff_row": 21,
+          "source_target_row": 28
+        },
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 20,
+          "horizon_days": 7,
+          "model": "rolling_adg",
+          "predicted_abw_g": 1.4658,
+          "actual_abw_g": 1.6912,
+          "error_g": -0.2254,
+          "error": -0.2254,
+          "source_cutoff_row": 21,
+          "source_target_row": 28
+        },
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 20,
+          "horizon_days": 14,
+          "model": "fixed_adg_0.15",
+          "predicted_abw_g": 3.0345,
+          "actual_abw_g": 2.398875926,
+          "error_g": 0.6356,
+          "error": 0.6356,
+          "source_cutoff_row": 21,
+          "source_target_row": 35
+        },
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 20,
+          "horizon_days": 14,
+          "model": "rolling_adg",
+          "predicted_abw_g": 1.9971,
+          "actual_abw_g": 2.398875926,
+          "error_g": -0.4018,
+          "error": -0.4018,
+          "source_cutoff_row": 21,
+          "source_target_row": 35
+        },
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 21,
+          "horizon_days": 7,
+          "model": "fixed_adg_0.15",
+          "predicted_abw_g": 2.0788,
+          "actual_abw_g": 1.8177,
+          "error_g": 0.2611,
+          "error": 0.2611,
+          "source_cutoff_row": 22,
+          "source_target_row": 29
+        },
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 21,
+          "horizon_days": 7,
+          "model": "rolling_adg",
+          "predicted_abw_g": 1.5923,
+          "actual_abw_g": 1.8177,
+          "error_g": -0.2254,
+          "error": -0.2254,
+          "source_cutoff_row": 22,
+          "source_target_row": 29
+        },
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 21,
+          "horizon_days": 14,
+          "model": "fixed_adg_0.15",
+          "predicted_abw_g": 3.1288,
+          "actual_abw_g": 2.500714815,
+          "error_g": 0.6281,
+          "error": 0.6281,
+          "source_cutoff_row": 22,
+          "source_target_row": 36
+        },
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 21,
+          "horizon_days": 14,
+          "model": "rolling_adg",
+          "predicted_abw_g": 2.1558,
+          "actual_abw_g": 2.500714815,
+          "error_g": -0.3449,
+          "error": -0.3449,
+          "source_cutoff_row": 22,
+          "source_target_row": 36
+        },
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 22,
+          "horizon_days": 7,
+          "model": "fixed_adg_0.15",
+          "predicted_abw_g": 2.1777,
+          "actual_abw_g": 1.9488,
+          "error_g": 0.2289,
+          "error": 0.2289,
+          "source_cutoff_row": 23,
+          "source_target_row": 30
+        },
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 22,
+          "horizon_days": 7,
+          "model": "rolling_adg",
+          "predicted_abw_g": 1.7234,
+          "actual_abw_g": 1.9488,
+          "error_g": -0.2254,
+          "error": -0.2254,
+          "source_cutoff_row": 23,
+          "source_target_row": 30
+        },
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 22,
+          "horizon_days": 14,
+          "model": "fixed_adg_0.15",
+          "predicted_abw_g": 3.2277,
+          "actual_abw_g": 2.602553704,
+          "error_g": 0.6251,
+          "error": 0.6251,
+          "source_cutoff_row": 23,
+          "source_target_row": 37
+        },
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 22,
+          "horizon_days": 14,
+          "model": "rolling_adg",
+          "predicted_abw_g": 2.3191,
+          "actual_abw_g": 2.602553704,
+          "error_g": -0.2835,
+          "error": -0.2835,
+          "source_cutoff_row": 23,
+          "source_target_row": 37
+        },
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 23,
+          "horizon_days": 7,
+          "model": "fixed_adg_0.15",
+          "predicted_abw_g": 2.2812,
+          "actual_abw_g": 1.980233333,
+          "error_g": 0.301,
+          "error": 0.301,
+          "source_cutoff_row": 24,
+          "source_target_row": 31
+        },
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 23,
+          "horizon_days": 7,
+          "model": "rolling_adg",
+          "predicted_abw_g": 1.8591,
+          "actual_abw_g": 1.980233333,
+          "error_g": -0.1211,
+          "error": -0.1211,
+          "source_cutoff_row": 24,
+          "source_target_row": 31
+        },
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 24,
+          "horizon_days": 7,
+          "model": "fixed_adg_0.15",
+          "predicted_abw_g": 2.3893,
+          "actual_abw_g": 2.081433333,
+          "error_g": 0.3079,
+          "error": 0.3079,
+          "source_cutoff_row": 25,
+          "source_target_row": 32
+        },
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 24,
+          "horizon_days": 7,
+          "model": "rolling_adg",
+          "predicted_abw_g": 1.9994,
+          "actual_abw_g": 2.081433333,
+          "error_g": -0.082,
+          "error": -0.082,
+          "source_cutoff_row": 25,
+          "source_target_row": 32
+        },
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 25,
+          "horizon_days": 7,
+          "model": "fixed_adg_0.15",
+          "predicted_abw_g": 2.502,
+          "actual_abw_g": 2.182633333,
+          "error_g": 0.3194,
+          "error": 0.3194,
+          "source_cutoff_row": 26,
+          "source_target_row": 33
+        },
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 25,
+          "horizon_days": 7,
+          "model": "rolling_adg",
+          "predicted_abw_g": 2.1443,
+          "actual_abw_g": 2.182633333,
+          "error_g": -0.0383,
+          "error": -0.0383,
+          "source_cutoff_row": 26,
+          "source_target_row": 33
+        },
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 26,
+          "horizon_days": 7,
+          "model": "fixed_adg_0.15",
+          "predicted_abw_g": 2.6193,
+          "actual_abw_g": 2.283833333,
+          "error_g": 0.3355,
+          "error": 0.3355,
+          "source_cutoff_row": 27,
+          "source_target_row": 34
+        },
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 26,
+          "horizon_days": 7,
+          "model": "rolling_adg",
+          "predicted_abw_g": 2.2938,
+          "actual_abw_g": 2.283833333,
+          "error_g": 0.01,
+          "error": 0.01,
+          "source_cutoff_row": 27,
+          "source_target_row": 34
+        },
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 27,
+          "horizon_days": 7,
+          "model": "fixed_adg_0.15",
+          "predicted_abw_g": 2.7412,
+          "actual_abw_g": 2.398875926,
+          "error_g": 0.3423,
+          "error": 0.3423,
+          "source_cutoff_row": 28,
+          "source_target_row": 35
+        },
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 27,
+          "horizon_days": 7,
+          "model": "rolling_adg",
+          "predicted_abw_g": 2.4479,
+          "actual_abw_g": 2.398875926,
+          "error_g": 0.049,
+          "error": 0.049,
+          "source_cutoff_row": 28,
+          "source_target_row": 35
+        },
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 28,
+          "horizon_days": 7,
+          "model": "fixed_adg_0.15",
+          "predicted_abw_g": 2.8677,
+          "actual_abw_g": 2.500714815,
+          "error_g": 0.367,
+          "error": 0.367,
+          "source_cutoff_row": 29,
+          "source_target_row": 36
+        },
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 28,
+          "horizon_days": 7,
+          "model": "rolling_adg",
+          "predicted_abw_g": 2.6066,
+          "actual_abw_g": 2.500714815,
+          "error_g": 0.1059,
+          "error": 0.1059,
+          "source_cutoff_row": 29,
+          "source_target_row": 36
+        },
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 29,
+          "horizon_days": 7,
+          "model": "fixed_adg_0.15",
+          "predicted_abw_g": 2.9988,
+          "actual_abw_g": 2.602553704,
+          "error_g": 0.3962,
+          "error": 0.3962,
+          "source_cutoff_row": 30,
+          "source_target_row": 37
+        },
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "outcome": "abw",
+          "unit": "g",
+          "checkpoint_doc": 29,
+          "horizon_days": 7,
+          "model": "rolling_adg",
+          "predicted_abw_g": 2.7699,
+          "actual_abw_g": 2.602553704,
+          "error_g": 0.1673,
+          "error": 0.1673,
+          "source_cutoff_row": 30,
+          "source_target_row": 37
+        }
+      ],
+      "source_rows": [
+        {
+          "row": 2,
+          "doc": 1,
+          "abw_g": 0.0145,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "1"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "0.0145"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "35"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "31"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "1"
+            },
+            "date": {
+              "column": "date",
+              "original": "6/24/23"
+            }
+          }
+        },
+        {
+          "row": 3,
+          "doc": 2,
+          "abw_g": 0.0237,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "2"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "0.0237"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "0.8"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "30.7"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "1"
+            },
+            "date": {
+              "column": "date",
+              "original": "6/25/23"
+            }
+          }
+        },
+        {
+          "row": 4,
+          "doc": 3,
+          "abw_g": 0.0352,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "3"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "0.0352"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "0.9"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "30.6"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "1"
+            },
+            "date": {
+              "column": "date",
+              "original": "6/26/23"
+            }
+          }
+        },
+        {
+          "row": 5,
+          "doc": 4,
+          "abw_g": 0.0513,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "4"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "0.0513"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "36.9"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "30.3"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "1"
+            },
+            "date": {
+              "column": "date",
+              "original": "6/27/23"
+            }
+          }
+        },
+        {
+          "row": 6,
+          "doc": 5,
+          "abw_g": 0.072,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "5"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "0.072"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "37"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "29.2"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "1"
+            },
+            "date": {
+              "column": "date",
+              "original": "6/28/23"
+            }
+          }
+        },
+        {
+          "row": 7,
+          "doc": 6,
+          "abw_g": 0.0973,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "6"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "0.0973"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "38.2"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "29.8"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "1"
+            },
+            "date": {
+              "column": "date",
+              "original": "6/29/23"
+            }
+          }
+        },
+        {
+          "row": 8,
+          "doc": 7,
+          "abw_g": 0.1272,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "7"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "0.1272"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "38.4"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "29.2"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "1"
+            },
+            "date": {
+              "column": "date",
+              "original": "6/30/23"
+            }
+          }
+        },
+        {
+          "row": 9,
+          "doc": 8,
+          "abw_g": 0.1617,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "8"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "0.1617"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "39.7"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "29.2"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "1"
+            },
+            "date": {
+              "column": "date",
+              "original": "7/1/23"
+            }
+          }
+        },
+        {
+          "row": 10,
+          "doc": 9,
+          "abw_g": 0.2008,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "9"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "0.2008"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "39.9"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "28.9"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "1"
+            },
+            "date": {
+              "column": "date",
+              "original": "7/2/23"
+            }
+          }
+        },
+        {
+          "row": 11,
+          "doc": 10,
+          "abw_g": 0.2445,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "10"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "0.2445"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "37.5"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "29"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "1"
+            },
+            "date": {
+              "column": "date",
+              "original": "7/3/23"
+            }
+          }
+        },
+        {
+          "row": 12,
+          "doc": 11,
+          "abw_g": 0.2928,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "11"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "0.2928"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "37.7"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "29.7"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "1"
+            },
+            "date": {
+              "column": "date",
+              "original": "7/4/23"
+            }
+          }
+        },
+        {
+          "row": 13,
+          "doc": 12,
+          "abw_g": 0.3457,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "12"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "0.3457"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "43.8"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "29.8"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "1"
+            },
+            "date": {
+              "column": "date",
+              "original": "7/5/23"
+            }
+          }
+        },
+        {
+          "row": 14,
+          "doc": 13,
+          "abw_g": 0.4032,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "13"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "0.4032"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "44.4"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "29.2"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "1"
+            },
+            "date": {
+              "column": "date",
+              "original": "7/6/23"
+            }
+          }
+        },
+        {
+          "row": 15,
+          "doc": 14,
+          "abw_g": 0.4653,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "14"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "0.4653"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "11.8"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "29.2"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "1"
+            },
+            "date": {
+              "column": "date",
+              "original": "7/7/23"
+            }
+          }
+        },
+        {
+          "row": 16,
+          "doc": 15,
+          "abw_g": 0.532,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "15"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "0.532"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "12.5"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "29.35"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "1"
+            },
+            "date": {
+              "column": "date",
+              "original": "7/8/23"
+            }
+          }
+        },
+        {
+          "row": 17,
+          "doc": 16,
+          "abw_g": 0.6033,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "16"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "0.6033"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "13.3"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "29.34"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "1"
+            },
+            "date": {
+              "column": "date",
+              "original": "7/9/23"
+            }
+          }
+        },
+        {
+          "row": 18,
+          "doc": 17,
+          "abw_g": 0.6792,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "17"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "0.6792"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "9.1"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "28.84375"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "1"
+            },
+            "date": {
+              "column": "date",
+              "original": "7/10/23"
+            }
+          }
+        },
+        {
+          "row": 19,
+          "doc": 18,
+          "abw_g": 0.7597,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "18"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "0.7597"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "14.1"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "28.74823529"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "1"
+            },
+            "date": {
+              "column": "date",
+              "original": "7/11/23"
+            }
+          }
+        },
+        {
+          "row": 20,
+          "doc": 19,
+          "abw_g": 0.8448,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "19"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "0.8448"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "18"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "28.65272059"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "1"
+            },
+            "date": {
+              "column": "date",
+              "original": "7/12/23"
+            }
+          }
+        },
+        {
+          "row": 21,
+          "doc": 20,
+          "abw_g": 0.9345,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "20"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "0.9345"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "9.8"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "28.55720588"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "1"
+            },
+            "date": {
+              "column": "date",
+              "original": "7/13/23"
+            }
+          }
+        },
+        {
+          "row": 22,
+          "doc": 21,
+          "abw_g": 1.0288,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "21"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "1.0288"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "15.7"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "28.46169118"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "1"
+            },
+            "date": {
+              "column": "date",
+              "original": "7/14/23"
+            }
+          }
+        },
+        {
+          "row": 23,
+          "doc": 22,
+          "abw_g": 1.1277,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "22"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "1.1277"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "22.4"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "28.36617647"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "1"
+            },
+            "date": {
+              "column": "date",
+              "original": "7/15/23"
+            }
+          }
+        },
+        {
+          "row": 24,
+          "doc": 23,
+          "abw_g": 1.2312,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "23"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "1.2312"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "23.8"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "28.27066176"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "1"
+            },
+            "date": {
+              "column": "date",
+              "original": "7/16/23"
+            }
+          }
+        },
+        {
+          "row": 25,
+          "doc": 24,
+          "abw_g": 1.3393,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "24"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "1.3393"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "25.6"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "28.17514706"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "1"
+            },
+            "date": {
+              "column": "date",
+              "original": "7/17/23"
+            }
+          }
+        },
+        {
+          "row": 26,
+          "doc": 25,
+          "abw_g": 1.452,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "25"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "1.452"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "25.1"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "28.07963235"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "1"
+            },
+            "date": {
+              "column": "date",
+              "original": "7/18/23"
+            }
+          }
+        },
+        {
+          "row": 27,
+          "doc": 26,
+          "abw_g": 1.5693,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "26"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "1.5693"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "26.4"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "27.98411764"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "1"
+            },
+            "date": {
+              "column": "date",
+              "original": "7/19/23"
+            }
+          }
+        },
+        {
+          "row": 28,
+          "doc": 27,
+          "abw_g": 1.6912,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "27"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "1.6912"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "25.3"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "27.88860294"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "1"
+            },
+            "date": {
+              "column": "date",
+              "original": "7/20/23"
+            }
+          }
+        },
+        {
+          "row": 29,
+          "doc": 28,
+          "abw_g": 1.8177,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "28"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "1.8177"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "29.1"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "27.79308824"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "1"
+            },
+            "date": {
+              "column": "date",
+              "original": "7/21/23"
+            }
+          }
+        },
+        {
+          "row": 30,
+          "doc": 29,
+          "abw_g": 1.9488,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "29"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "1.9488"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "30.5"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "27.69757353"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "1"
+            },
+            "date": {
+              "column": "date",
+              "original": "7/22/23"
+            }
+          }
+        },
+        {
+          "row": 31,
+          "doc": 30,
+          "abw_g": 1.980233333,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "30"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "1.980233333"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "31.8"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "27.60205883"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "1"
+            },
+            "date": {
+              "column": "date",
+              "original": "7/23/23"
+            }
+          }
+        },
+        {
+          "row": 32,
+          "doc": 31,
+          "abw_g": 2.081433333,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "31"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "2.081433333"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "33.1"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "27.50654412"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "1"
+            },
+            "date": {
+              "column": "date",
+              "original": "7/24/23"
+            }
+          }
+        },
+        {
+          "row": 33,
+          "doc": 32,
+          "abw_g": 2.182633333,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "32"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "2.182633333"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "29.6"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "27.41102941"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "1"
+            },
+            "date": {
+              "column": "date",
+              "original": "7/25/23"
+            }
+          }
+        },
+        {
+          "row": 34,
+          "doc": 33,
+          "abw_g": 2.283833333,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "33"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "2.283833333"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "30.2"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "28.55720588"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "1"
+            },
+            "date": {
+              "column": "date",
+              "original": "7/26/23"
+            }
+          }
+        },
+        {
+          "row": 35,
+          "doc": 34,
+          "abw_g": 2.398875926,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "34"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "2.398875926"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "32.8"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "28.87558823"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "1"
+            },
+            "date": {
+              "column": "date",
+              "original": "7/27/23"
+            }
+          }
+        },
+        {
+          "row": 36,
+          "doc": 35,
+          "abw_g": 2.500714815,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "35"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "2.500714815"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "32.8"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "29.40091911"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "1"
+            },
+            "date": {
+              "column": "date",
+              "original": "7/28/23"
+            }
+          }
+        },
+        {
+          "row": 37,
+          "doc": 36,
+          "abw_g": 2.602553704,
+          "cells": {
+            "doc": {
+              "column": "doc",
+              "original": "36"
+            },
+            "abw": {
+              "column": "abw",
+              "original": "2.602553704"
+            },
+            "feed": {
+              "column": "feed_given",
+              "original": "32.8"
+            },
+            "do": {
+              "column": "do",
+              "original": "6"
+            },
+            "temperature": {
+              "column": "temperature",
+              "original": "30.13319852"
+            },
+            "nh3": {
+              "column": "nh3",
+              "original": ""
+            },
+            "survival_raw": {
+              "column": "sr",
+              "original": "1"
+            },
+            "date": {
+              "column": "date",
+              "original": "7/29/23"
+            }
+          }
+        }
+      ],
+      "biological_validation_established": false,
+      "limitations": [
+        "Reported daily series may include interpolation; independent measured targets unidentified",
+        "Only early-cycle records; no full-cycle or cross-farm validation",
+        "Feed supplied is not evidence of optimal feeding; missing chemistry/protein prevents feeding-model validation",
+        "Retrospective tail check; no causal conclusions or simulator calibration"
+      ]
+    }
+  ],
+  "biological_validation_established": false,
+  "synthetic_benchmark_modified": false
+}

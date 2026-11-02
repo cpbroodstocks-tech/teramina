@@ -1,0 +1,2673 @@
+{
+  "version": "cycle-comparison-baseline-v1",
+  "generated_utc": "2026-10-18T12:09:31.367222+00:00",
+  "manifest": {
+    "path": "research_examples/farm_records_manifest.json",
+    "sha256": "31da7fe4b6c090422c713437cd997d9fddcc1b958370519761caccc8edad47ad"
+  },
+  "implementation_hashes": {
+    "teramina/research/comparisons.py": "956db12651d1c39234ce453a30e6d0ddb852cf0a751cebf8606c49e2410afd58",
+    "teramina/research/reviews.py": "64c82cae87e0193f1e59cd0a1d065290538c8e3415c5c3f75be4d1fbe1a5f8e8",
+    "teramina/research/inputs.py": "5e35f9b8aa27b812b1226fa9bc4af2db8c5412754bf9a0ced2c9e4eb1098c235",
+    "teramina/research/schemas.py": "db5fbe7db09de91b489cf0145eb61dcaed0d386138a20203f8e809d0adefee81",
+    "teramina/research/services.py": "ee0423190c7781a74555ba7534400952f81987fd62f907eacd34ec29d05d083a",
+    "teramina/research/models.py": "689e9c9f4b30898ccfaa92fade1f0d094ee2d1f161f2ef09ba7769525393da41",
+    "teramina/research/controllers.py": "0a5424c34ac85d85b4298ef7e9387a743750d96dccb2ae76d7b2a77b8068087c"
+  },
+  "sources": [
+    {
+      "path": "core-be-teramina-main/examples/data/A6 - cycle 3.0 - A6 (4).csv",
+      "source_sha256": "4b418dd0efbabbceeb9d20f604a8c81bd910f9387cb16a15461c5fe2030c7e03",
+      "cycle_id": "A6-cycle-3-2023",
+      "abw_unit": "g",
+      "evidence_kind": "owner_observation",
+      "measurement_history": "unknown",
+      "mapping": {
+        "sheet": "A6 - cycle 3.0 - A6 (4).csv",
+        "header_row": 1,
+        "columns": {
+          "cycle_id": "U",
+          "doc": "B",
+          "abw_g": "C"
+        },
+        "decimal_separator": ".",
+        "scales": {},
+        "timezone": "Asia/Jakarta",
+        "evidence_kind": "owner_observation",
+        "acknowledge_cached_formulas": false,
+        "measurement_statuses": {},
+        "status_columns": {},
+        "feed_basis": "unknown"
+      },
+      "adapter": "Literal CSV retained; cycle ID appended as in-memory metadata. Original CSV unmodified.",
+      "feed_mapping": "Unmapped: manifest does not establish kilograms or daily/cumulative semantics.",
+      "source_unchanged_after_review": true
+    },
+    {
+      "path": "core-be-teramina-main/examples/data/_A8 - cycle 3.0.xlsx - A8.csv",
+      "source_sha256": "e44bfe6bc20aeedb295342f5dc6b3d9eee9f0a24caab60321e1142d7cd46ca2f",
+      "cycle_id": "A8-cycle-3-2023",
+      "abw_unit": "g",
+      "evidence_kind": "owner_observation",
+      "measurement_history": "unknown",
+      "mapping": {
+        "sheet": "_A8 - cycle 3.0.xlsx - A8.csv",
+        "header_row": 1,
+        "columns": {
+          "cycle_id": "U",
+          "doc": "B",
+          "abw_g": "C"
+        },
+        "decimal_separator": ".",
+        "scales": {},
+        "timezone": "Asia/Jakarta",
+        "evidence_kind": "owner_observation",
+        "acknowledge_cached_formulas": false,
+        "measurement_statuses": {},
+        "status_columns": {},
+        "feed_basis": "unknown"
+      },
+      "adapter": "Literal CSV retained; cycle ID appended as in-memory metadata. Original CSV unmodified.",
+      "feed_mapping": "Unmapped: manifest does not establish kilograms or daily/cumulative semantics.",
+      "source_unchanged_after_review": true
+    }
+  ],
+  "cases": [
+    {
+      "id": "shared-days-1-32",
+      "request": {
+        "left_snapshot_id": "4b418dd0efbabbceeb9d20f604a8c81bd910f9387cb16a15461c5fe2030c7e03",
+        "right_snapshot_id": "e44bfe6bc20aeedb295342f5dc6b3d9eee9f0a24caab60321e1142d7cd46ca2f",
+        "left_cycle_id": "A6-cycle-3-2023",
+        "right_cycle_id": "A8-cycle-3-2023",
+        "start_day": 1,
+        "end_day": 32,
+        "measured_only": false
+      },
+      "side_summaries": [
+        {
+          "cycle_id": "A6-cycle-3-2023",
+          "source_sha256": "4b418dd0efbabbceeb9d20f604a8c81bd910f9387cb16a15461c5fe2030c7e03",
+          "period": {
+            "start_day": 1,
+            "end_day": 32
+          },
+          "coverage": {
+            "recorded_days": 32,
+            "expected_days": 32,
+            "missing_days": 0,
+            "source_cells": [
+              "'A6 - cycle 3.0 - A6 (4).csv'!B2",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B3",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B4",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B5",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B6",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B7",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B8",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B9",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B10",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B11",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B12",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B13",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B14",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B15",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B16",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B17",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B18",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B19",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B20",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B21",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B22",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B23",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B24",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B25",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B26",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B27",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B28",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B29",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B30",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B31",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B32",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B33"
+            ]
+          },
+          "weight": {
+            "recorded_count": 32,
+            "used_count": 32,
+            "missing_rows": 0,
+            "statuses": {
+              "measured": 0,
+              "estimated": 0,
+              "interpolated": 0,
+              "calculated": 0,
+              "unknown": 32
+            },
+            "change_g": 2.085005952,
+            "elapsed_days": 31,
+            "average_daily_change_g": 0.06725825651612903
+          },
+          "feed": {
+            "mapped": false,
+            "recorded_count": 0,
+            "used_count": 0,
+            "missing_rows": 32,
+            "statuses": {
+              "measured": 0,
+              "estimated": 0,
+              "interpolated": 0,
+              "calculated": 0,
+              "unknown": 0
+            },
+            "basis": "unknown",
+            "total_kg": null,
+            "complete_daily_coverage": false,
+            "source_cells": []
+          },
+          "limitations": [
+            "Describes recorded values; it does not establish causes, optimal feeding or biological model validity.",
+            "Weight change per elapsed culture day connects recorded endpoints; intervening daily growth is not measured by this calculation.",
+            "Some measurement histories are unknown; recorded trends cannot be treated as independently measured growth.",
+            "Feed was not mapped in this dataset version; no feed total is available."
+          ]
+        },
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "source_sha256": "e44bfe6bc20aeedb295342f5dc6b3d9eee9f0a24caab60321e1142d7cd46ca2f",
+          "period": {
+            "start_day": 1,
+            "end_day": 32
+          },
+          "coverage": {
+            "recorded_days": 32,
+            "expected_days": 32,
+            "missing_days": 0,
+            "source_cells": [
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B2",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B3",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B4",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B5",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B6",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B7",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B8",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B9",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B10",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B11",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B12",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B13",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B14",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B15",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B16",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B17",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B18",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B19",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B20",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B21",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B22",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B23",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B24",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B25",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B26",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B27",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B28",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B29",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B30",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B31",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B32",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B33"
+            ]
+          },
+          "weight": {
+            "recorded_count": 32,
+            "used_count": 32,
+            "missing_rows": 0,
+            "statuses": {
+              "measured": 0,
+              "estimated": 0,
+              "interpolated": 0,
+              "calculated": 0,
+              "unknown": 32
+            },
+            "change_g": 2.168133333,
+            "elapsed_days": 31,
+            "average_daily_change_g": 0.06993978493548388
+          },
+          "feed": {
+            "mapped": false,
+            "recorded_count": 0,
+            "used_count": 0,
+            "missing_rows": 32,
+            "statuses": {
+              "measured": 0,
+              "estimated": 0,
+              "interpolated": 0,
+              "calculated": 0,
+              "unknown": 0
+            },
+            "basis": "unknown",
+            "total_kg": null,
+            "complete_daily_coverage": false,
+            "source_cells": []
+          },
+          "limitations": [
+            "Describes recorded values; it does not establish causes, optimal feeding or biological model validity.",
+            "Weight change per elapsed culture day connects recorded endpoints; intervening daily growth is not measured by this calculation.",
+            "Some measurement histories are unknown; recorded trends cannot be treated as independently measured growth.",
+            "Feed was not mapped in this dataset version; no feed total is available."
+          ]
+        }
+      ],
+      "comparison": {
+        "version": "cycle-comparison-v1",
+        "period": {
+          "start_day": 1,
+          "end_day": 32
+        },
+        "measured_only": false,
+        "weight": {
+          "matched_days": 32,
+          "first_day": 1,
+          "last_day": 32,
+          "elapsed_days": 31,
+          "left_change_g": 2.085005952,
+          "right_change_g": 2.168133333,
+          "difference_in_change_g": 0.08312738100000017,
+          "left_average_daily_change_g": 0.06725825651612903,
+          "right_average_daily_change_g": 0.06993978493548388,
+          "difference_in_average_daily_change_g": 0.002681528419354844,
+          "last_difference_g": 0.08312738100000017,
+          "left_unmatched_days": 0,
+          "right_unmatched_days": 0
+        },
+        "paired_weights": [
+          {
+            "doc": 1,
+            "left": {
+              "value": 0.0145,
+              "status": "unknown",
+              "source": "'A6 - cycle 3.0 - A6 (4).csv'!C2",
+              "original": "0.0145",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A6-cycle-3-2023:1",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B2"
+            },
+            "right": {
+              "value": 0.0145,
+              "status": "unknown",
+              "source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C2",
+              "original": "0.0145",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A8-cycle-3-2023:1",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B2"
+            },
+            "difference_g": 0.0
+          },
+          {
+            "doc": 2,
+            "left": {
+              "value": 0.019,
+              "status": "unknown",
+              "source": "'A6 - cycle 3.0 - A6 (4).csv'!C3",
+              "original": "0.019",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A6-cycle-3-2023:2",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B3"
+            },
+            "right": {
+              "value": 0.0237,
+              "status": "unknown",
+              "source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C3",
+              "original": "0.0237",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A8-cycle-3-2023:2",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B3"
+            },
+            "difference_g": 0.004699999999999999
+          },
+          {
+            "doc": 3,
+            "left": {
+              "value": 0.0235,
+              "status": "unknown",
+              "source": "'A6 - cycle 3.0 - A6 (4).csv'!C4",
+              "original": "0.0235",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A6-cycle-3-2023:3",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B4"
+            },
+            "right": {
+              "value": 0.0352,
+              "status": "unknown",
+              "source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C4",
+              "original": "0.0352",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A8-cycle-3-2023:3",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B4"
+            },
+            "difference_g": 0.011700000000000002
+          },
+          {
+            "doc": 4,
+            "left": {
+              "value": 0.028,
+              "status": "unknown",
+              "source": "'A6 - cycle 3.0 - A6 (4).csv'!C5",
+              "original": "0.028",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A6-cycle-3-2023:4",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B5"
+            },
+            "right": {
+              "value": 0.0513,
+              "status": "unknown",
+              "source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C5",
+              "original": "0.0513",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A8-cycle-3-2023:4",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B5"
+            },
+            "difference_g": 0.023299999999999998
+          },
+          {
+            "doc": 5,
+            "left": {
+              "value": 0.0325,
+              "status": "unknown",
+              "source": "'A6 - cycle 3.0 - A6 (4).csv'!C6",
+              "original": "0.0325",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A6-cycle-3-2023:5",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B6"
+            },
+            "right": {
+              "value": 0.072,
+              "status": "unknown",
+              "source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C6",
+              "original": "0.072",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A8-cycle-3-2023:5",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B6"
+            },
+            "difference_g": 0.03949999999999999
+          },
+          {
+            "doc": 6,
+            "left": {
+              "value": 0.037,
+              "status": "unknown",
+              "source": "'A6 - cycle 3.0 - A6 (4).csv'!C7",
+              "original": "0.037",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A6-cycle-3-2023:6",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B7"
+            },
+            "right": {
+              "value": 0.0973,
+              "status": "unknown",
+              "source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C7",
+              "original": "0.0973",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A8-cycle-3-2023:6",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B7"
+            },
+            "difference_g": 0.0603
+          },
+          {
+            "doc": 7,
+            "left": {
+              "value": 0.0415,
+              "status": "unknown",
+              "source": "'A6 - cycle 3.0 - A6 (4).csv'!C8",
+              "original": "0.0415",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A6-cycle-3-2023:7",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B8"
+            },
+            "right": {
+              "value": 0.1272,
+              "status": "unknown",
+              "source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C8",
+              "original": "0.1272",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A8-cycle-3-2023:7",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B8"
+            },
+            "difference_g": 0.0857
+          },
+          {
+            "doc": 8,
+            "left": {
+              "value": 0.046,
+              "status": "unknown",
+              "source": "'A6 - cycle 3.0 - A6 (4).csv'!C9",
+              "original": "0.046",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A6-cycle-3-2023:8",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B9"
+            },
+            "right": {
+              "value": 0.1617,
+              "status": "unknown",
+              "source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C9",
+              "original": "0.1617",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A8-cycle-3-2023:8",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B9"
+            },
+            "difference_g": 0.11570000000000001
+          },
+          {
+            "doc": 9,
+            "left": {
+              "value": 0.055,
+              "status": "unknown",
+              "source": "'A6 - cycle 3.0 - A6 (4).csv'!C10",
+              "original": "0.055",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A6-cycle-3-2023:9",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B10"
+            },
+            "right": {
+              "value": 0.2008,
+              "status": "unknown",
+              "source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C10",
+              "original": "0.2008",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A8-cycle-3-2023:9",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B10"
+            },
+            "difference_g": 0.1458
+          },
+          {
+            "doc": 10,
+            "left": {
+              "value": 0.0685,
+              "status": "unknown",
+              "source": "'A6 - cycle 3.0 - A6 (4).csv'!C11",
+              "original": "0.0685",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A6-cycle-3-2023:10",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B11"
+            },
+            "right": {
+              "value": 0.2445,
+              "status": "unknown",
+              "source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C11",
+              "original": "0.2445",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A8-cycle-3-2023:10",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B11"
+            },
+            "difference_g": 0.176
+          },
+          {
+            "doc": 11,
+            "left": {
+              "value": 0.082,
+              "status": "unknown",
+              "source": "'A6 - cycle 3.0 - A6 (4).csv'!C12",
+              "original": "0.082",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A6-cycle-3-2023:11",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B12"
+            },
+            "right": {
+              "value": 0.2928,
+              "status": "unknown",
+              "source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C12",
+              "original": "0.2928",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A8-cycle-3-2023:11",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B12"
+            },
+            "difference_g": 0.2108
+          },
+          {
+            "doc": 12,
+            "left": {
+              "value": 0.0955,
+              "status": "unknown",
+              "source": "'A6 - cycle 3.0 - A6 (4).csv'!C13",
+              "original": "0.0955",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A6-cycle-3-2023:12",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B13"
+            },
+            "right": {
+              "value": 0.3457,
+              "status": "unknown",
+              "source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C13",
+              "original": "0.3457",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A8-cycle-3-2023:12",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B13"
+            },
+            "difference_g": 0.2502
+          },
+          {
+            "doc": 13,
+            "left": {
+              "value": 0.109,
+              "status": "unknown",
+              "source": "'A6 - cycle 3.0 - A6 (4).csv'!C14",
+              "original": "0.109",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A6-cycle-3-2023:13",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B14"
+            },
+            "right": {
+              "value": 0.4032,
+              "status": "unknown",
+              "source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C14",
+              "original": "0.4032",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A8-cycle-3-2023:13",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B14"
+            },
+            "difference_g": 0.2942
+          },
+          {
+            "doc": 14,
+            "left": {
+              "value": 0.1225,
+              "status": "unknown",
+              "source": "'A6 - cycle 3.0 - A6 (4).csv'!C15",
+              "original": "0.1225",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A6-cycle-3-2023:14",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B15"
+            },
+            "right": {
+              "value": 0.4653,
+              "status": "unknown",
+              "source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C15",
+              "original": "0.4653",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A8-cycle-3-2023:14",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B15"
+            },
+            "difference_g": 0.3428
+          },
+          {
+            "doc": 15,
+            "left": {
+              "value": 0.2025,
+              "status": "unknown",
+              "source": "'A6 - cycle 3.0 - A6 (4).csv'!C16",
+              "original": "0.2025",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A6-cycle-3-2023:15",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B16"
+            },
+            "right": {
+              "value": 0.532,
+              "status": "unknown",
+              "source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C16",
+              "original": "0.532",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A8-cycle-3-2023:15",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B16"
+            },
+            "difference_g": 0.3295
+          },
+          {
+            "doc": 16,
+            "left": {
+              "value": 0.2825,
+              "status": "unknown",
+              "source": "'A6 - cycle 3.0 - A6 (4).csv'!C17",
+              "original": "0.2825",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A6-cycle-3-2023:16",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B17"
+            },
+            "right": {
+              "value": 0.6033,
+              "status": "unknown",
+              "source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C17",
+              "original": "0.6033",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A8-cycle-3-2023:16",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B17"
+            },
+            "difference_g": 0.3208
+          },
+          {
+            "doc": 17,
+            "left": {
+              "value": 0.3625,
+              "status": "unknown",
+              "source": "'A6 - cycle 3.0 - A6 (4).csv'!C18",
+              "original": "0.3625",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A6-cycle-3-2023:17",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B18"
+            },
+            "right": {
+              "value": 0.6792,
+              "status": "unknown",
+              "source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C18",
+              "original": "0.6792",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A8-cycle-3-2023:17",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B18"
+            },
+            "difference_g": 0.31670000000000004
+          },
+          {
+            "doc": 18,
+            "left": {
+              "value": 0.4425,
+              "status": "unknown",
+              "source": "'A6 - cycle 3.0 - A6 (4).csv'!C19",
+              "original": "0.4425",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A6-cycle-3-2023:18",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B19"
+            },
+            "right": {
+              "value": 0.7597,
+              "status": "unknown",
+              "source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C19",
+              "original": "0.7597",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A8-cycle-3-2023:18",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B19"
+            },
+            "difference_g": 0.31720000000000004
+          },
+          {
+            "doc": 19,
+            "left": {
+              "value": 0.5225,
+              "status": "unknown",
+              "source": "'A6 - cycle 3.0 - A6 (4).csv'!C20",
+              "original": "0.5225",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A6-cycle-3-2023:19",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B20"
+            },
+            "right": {
+              "value": 0.8448,
+              "status": "unknown",
+              "source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C20",
+              "original": "0.8448",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A8-cycle-3-2023:19",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B20"
+            },
+            "difference_g": 0.32230000000000003
+          },
+          {
+            "doc": 20,
+            "left": {
+              "value": 0.53,
+              "status": "unknown",
+              "source": "'A6 - cycle 3.0 - A6 (4).csv'!C21",
+              "original": "0.53",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A6-cycle-3-2023:20",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B21"
+            },
+            "right": {
+              "value": 0.9345,
+              "status": "unknown",
+              "source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C21",
+              "original": "0.9345",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A8-cycle-3-2023:20",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B21"
+            },
+            "difference_g": 0.40449999999999997
+          },
+          {
+            "doc": 21,
+            "left": {
+              "value": 0.57,
+              "status": "unknown",
+              "source": "'A6 - cycle 3.0 - A6 (4).csv'!C22",
+              "original": "0.57",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A6-cycle-3-2023:21",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B22"
+            },
+            "right": {
+              "value": 1.0288,
+              "status": "unknown",
+              "source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C22",
+              "original": "1.0288",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A8-cycle-3-2023:21",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B22"
+            },
+            "difference_g": 0.4588
+          },
+          {
+            "doc": 22,
+            "left": {
+              "value": 0.6,
+              "status": "unknown",
+              "source": "'A6 - cycle 3.0 - A6 (4).csv'!C23",
+              "original": "0.6",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A6-cycle-3-2023:22",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B23"
+            },
+            "right": {
+              "value": 1.1277,
+              "status": "unknown",
+              "source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C23",
+              "original": "1.1277",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A8-cycle-3-2023:22",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B23"
+            },
+            "difference_g": 0.5277
+          },
+          {
+            "doc": 23,
+            "left": {
+              "value": 0.65,
+              "status": "unknown",
+              "source": "'A6 - cycle 3.0 - A6 (4).csv'!C24",
+              "original": "0.65",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A6-cycle-3-2023:23",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B24"
+            },
+            "right": {
+              "value": 1.2312,
+              "status": "unknown",
+              "source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C24",
+              "original": "1.2312",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A8-cycle-3-2023:23",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B24"
+            },
+            "difference_g": 0.5812
+          },
+          {
+            "doc": 24,
+            "left": {
+              "value": 0.7285,
+              "status": "unknown",
+              "source": "'A6 - cycle 3.0 - A6 (4).csv'!C25",
+              "original": "0.7285",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A6-cycle-3-2023:24",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B25"
+            },
+            "right": {
+              "value": 1.3393,
+              "status": "unknown",
+              "source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C25",
+              "original": "1.3393",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A8-cycle-3-2023:24",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B25"
+            },
+            "difference_g": 0.6107999999999999
+          },
+          {
+            "doc": 25,
+            "left": {
+              "value": 0.9185,
+              "status": "unknown",
+              "source": "'A6 - cycle 3.0 - A6 (4).csv'!C26",
+              "original": "0.9185",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A6-cycle-3-2023:25",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B26"
+            },
+            "right": {
+              "value": 1.452,
+              "status": "unknown",
+              "source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C26",
+              "original": "1.452",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A8-cycle-3-2023:25",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B26"
+            },
+            "difference_g": 0.5335
+          },
+          {
+            "doc": 26,
+            "left": {
+              "value": 1.1085,
+              "status": "unknown",
+              "source": "'A6 - cycle 3.0 - A6 (4).csv'!C27",
+              "original": "1.1085",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A6-cycle-3-2023:26",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B27"
+            },
+            "right": {
+              "value": 1.5693,
+              "status": "unknown",
+              "source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C27",
+              "original": "1.5693",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A8-cycle-3-2023:26",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B27"
+            },
+            "difference_g": 0.4607999999999999
+          },
+          {
+            "doc": 27,
+            "left": {
+              "value": 1.2985,
+              "status": "unknown",
+              "source": "'A6 - cycle 3.0 - A6 (4).csv'!C28",
+              "original": "1.2985",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A6-cycle-3-2023:27",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B28"
+            },
+            "right": {
+              "value": 1.6912,
+              "status": "unknown",
+              "source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C28",
+              "original": "1.6912",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A8-cycle-3-2023:27",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B28"
+            },
+            "difference_g": 0.39270000000000005
+          },
+          {
+            "doc": 28,
+            "left": {
+              "value": 1.4885,
+              "status": "unknown",
+              "source": "'A6 - cycle 3.0 - A6 (4).csv'!C29",
+              "original": "1.4885",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A6-cycle-3-2023:28",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B29"
+            },
+            "right": {
+              "value": 1.8177,
+              "status": "unknown",
+              "source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C29",
+              "original": "1.8177",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A8-cycle-3-2023:28",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B29"
+            },
+            "difference_g": 0.32920000000000016
+          },
+          {
+            "doc": 29,
+            "left": {
+              "value": 1.656,
+              "status": "unknown",
+              "source": "'A6 - cycle 3.0 - A6 (4).csv'!C30",
+              "original": "1.656",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A6-cycle-3-2023:29",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B30"
+            },
+            "right": {
+              "value": 1.9488,
+              "status": "unknown",
+              "source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C30",
+              "original": "1.9488",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A8-cycle-3-2023:29",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B30"
+            },
+            "difference_g": 0.29280000000000017
+          },
+          {
+            "doc": 30,
+            "left": {
+              "value": 1.778446429,
+              "status": "unknown",
+              "source": "'A6 - cycle 3.0 - A6 (4).csv'!C31",
+              "original": "1.778446429",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A6-cycle-3-2023:30",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B31"
+            },
+            "right": {
+              "value": 1.980233333,
+              "status": "unknown",
+              "source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C31",
+              "original": "1.980233333",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A8-cycle-3-2023:30",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B31"
+            },
+            "difference_g": 0.201786904
+          },
+          {
+            "doc": 31,
+            "left": {
+              "value": 1.93897619,
+              "status": "unknown",
+              "source": "'A6 - cycle 3.0 - A6 (4).csv'!C32",
+              "original": "1.93897619",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A6-cycle-3-2023:31",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B32"
+            },
+            "right": {
+              "value": 2.081433333,
+              "status": "unknown",
+              "source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C32",
+              "original": "2.081433333",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A8-cycle-3-2023:31",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B32"
+            },
+            "difference_g": 0.14245714300000012
+          },
+          {
+            "doc": 32,
+            "left": {
+              "value": 2.099505952,
+              "status": "unknown",
+              "source": "'A6 - cycle 3.0 - A6 (4).csv'!C33",
+              "original": "2.099505952",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A6-cycle-3-2023:32",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B33"
+            },
+            "right": {
+              "value": 2.182633333,
+              "status": "unknown",
+              "source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C33",
+              "original": "2.182633333",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A8-cycle-3-2023:32",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B33"
+            },
+            "difference_g": 0.08312738100000017
+          }
+        ],
+        "feed": {
+          "comparable": false,
+          "difference_kg": null,
+          "reason": "Feed difference requires daily entries and complete included coverage on both sides of the shared period."
+        },
+        "limitations": [
+          "Differences are right minus left and describe recorded values, not biological performance or causal effects.",
+          "Culture-day alignment does not control for stocking, pond conditions, management or other differences.",
+          "Weight changes use the first and last common included days; no values are interpolated or filled in.",
+          "Feed difference requires daily entries and complete included coverage on both sides of the shared period. Partial sums in the side reviews are not compared.",
+          "Left: Describes recorded values; it does not establish causes, optimal feeding or biological model validity.",
+          "Left: Weight change per elapsed culture day connects recorded endpoints; intervening daily growth is not measured by this calculation.",
+          "Left: Some measurement histories are unknown; recorded trends cannot be treated as independently measured growth.",
+          "Left: Feed was not mapped in this dataset version; no feed total is available.",
+          "Right: Describes recorded values; it does not establish causes, optimal feeding or biological model validity.",
+          "Right: Weight change per elapsed culture day connects recorded endpoints; intervening daily growth is not measured by this calculation.",
+          "Right: Some measurement histories are unknown; recorded trends cannot be treated as independently measured growth.",
+          "Right: Feed was not mapped in this dataset version; no feed total is available."
+        ]
+      },
+      "independent_decimal_reference": {
+        "weight": {
+          "matched_days": 32,
+          "first_day": 1,
+          "last_day": 32,
+          "elapsed_days": 31,
+          "left_change_g": "2.085005952",
+          "right_change_g": "2.168133333",
+          "difference_in_change_g": "0.083127381",
+          "left_average_daily_change_g": "0.06725825651612903225806451613",
+          "right_average_daily_change_g": "0.06993978493548387096774193548",
+          "difference_in_average_daily_change_g": "0.002681528419354838709677419355",
+          "last_difference_g": "0.083127381",
+          "left_unmatched_days": 0,
+          "right_unmatched_days": 0
+        },
+        "paired_weights": [
+          {
+            "doc": 1,
+            "difference_g": "0.0000",
+            "left": {
+              "weight_g": "0.0145",
+              "weight_source": "'A6 - cycle 3.0 - A6 (4).csv'!C2",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B2"
+            },
+            "right": {
+              "weight_g": "0.0145",
+              "weight_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C2",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B2"
+            }
+          },
+          {
+            "doc": 2,
+            "difference_g": "0.0047",
+            "left": {
+              "weight_g": "0.019",
+              "weight_source": "'A6 - cycle 3.0 - A6 (4).csv'!C3",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B3"
+            },
+            "right": {
+              "weight_g": "0.0237",
+              "weight_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C3",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B3"
+            }
+          },
+          {
+            "doc": 3,
+            "difference_g": "0.0117",
+            "left": {
+              "weight_g": "0.0235",
+              "weight_source": "'A6 - cycle 3.0 - A6 (4).csv'!C4",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B4"
+            },
+            "right": {
+              "weight_g": "0.0352",
+              "weight_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C4",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B4"
+            }
+          },
+          {
+            "doc": 4,
+            "difference_g": "0.0233",
+            "left": {
+              "weight_g": "0.028",
+              "weight_source": "'A6 - cycle 3.0 - A6 (4).csv'!C5",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B5"
+            },
+            "right": {
+              "weight_g": "0.0513",
+              "weight_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C5",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B5"
+            }
+          },
+          {
+            "doc": 5,
+            "difference_g": "0.0395",
+            "left": {
+              "weight_g": "0.0325",
+              "weight_source": "'A6 - cycle 3.0 - A6 (4).csv'!C6",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B6"
+            },
+            "right": {
+              "weight_g": "0.072",
+              "weight_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C6",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B6"
+            }
+          },
+          {
+            "doc": 6,
+            "difference_g": "0.0603",
+            "left": {
+              "weight_g": "0.037",
+              "weight_source": "'A6 - cycle 3.0 - A6 (4).csv'!C7",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B7"
+            },
+            "right": {
+              "weight_g": "0.0973",
+              "weight_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C7",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B7"
+            }
+          },
+          {
+            "doc": 7,
+            "difference_g": "0.0857",
+            "left": {
+              "weight_g": "0.0415",
+              "weight_source": "'A6 - cycle 3.0 - A6 (4).csv'!C8",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B8"
+            },
+            "right": {
+              "weight_g": "0.1272",
+              "weight_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C8",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B8"
+            }
+          },
+          {
+            "doc": 8,
+            "difference_g": "0.1157",
+            "left": {
+              "weight_g": "0.046",
+              "weight_source": "'A6 - cycle 3.0 - A6 (4).csv'!C9",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B9"
+            },
+            "right": {
+              "weight_g": "0.1617",
+              "weight_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C9",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B9"
+            }
+          },
+          {
+            "doc": 9,
+            "difference_g": "0.1458",
+            "left": {
+              "weight_g": "0.055",
+              "weight_source": "'A6 - cycle 3.0 - A6 (4).csv'!C10",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B10"
+            },
+            "right": {
+              "weight_g": "0.2008",
+              "weight_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C10",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B10"
+            }
+          },
+          {
+            "doc": 10,
+            "difference_g": "0.1760",
+            "left": {
+              "weight_g": "0.0685",
+              "weight_source": "'A6 - cycle 3.0 - A6 (4).csv'!C11",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B11"
+            },
+            "right": {
+              "weight_g": "0.2445",
+              "weight_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C11",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B11"
+            }
+          },
+          {
+            "doc": 11,
+            "difference_g": "0.2108",
+            "left": {
+              "weight_g": "0.082",
+              "weight_source": "'A6 - cycle 3.0 - A6 (4).csv'!C12",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B12"
+            },
+            "right": {
+              "weight_g": "0.2928",
+              "weight_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C12",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B12"
+            }
+          },
+          {
+            "doc": 12,
+            "difference_g": "0.2502",
+            "left": {
+              "weight_g": "0.0955",
+              "weight_source": "'A6 - cycle 3.0 - A6 (4).csv'!C13",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B13"
+            },
+            "right": {
+              "weight_g": "0.3457",
+              "weight_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C13",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B13"
+            }
+          },
+          {
+            "doc": 13,
+            "difference_g": "0.2942",
+            "left": {
+              "weight_g": "0.109",
+              "weight_source": "'A6 - cycle 3.0 - A6 (4).csv'!C14",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B14"
+            },
+            "right": {
+              "weight_g": "0.4032",
+              "weight_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C14",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B14"
+            }
+          },
+          {
+            "doc": 14,
+            "difference_g": "0.3428",
+            "left": {
+              "weight_g": "0.1225",
+              "weight_source": "'A6 - cycle 3.0 - A6 (4).csv'!C15",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B15"
+            },
+            "right": {
+              "weight_g": "0.4653",
+              "weight_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C15",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B15"
+            }
+          },
+          {
+            "doc": 15,
+            "difference_g": "0.3295",
+            "left": {
+              "weight_g": "0.2025",
+              "weight_source": "'A6 - cycle 3.0 - A6 (4).csv'!C16",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B16"
+            },
+            "right": {
+              "weight_g": "0.532",
+              "weight_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C16",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B16"
+            }
+          },
+          {
+            "doc": 16,
+            "difference_g": "0.3208",
+            "left": {
+              "weight_g": "0.2825",
+              "weight_source": "'A6 - cycle 3.0 - A6 (4).csv'!C17",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B17"
+            },
+            "right": {
+              "weight_g": "0.6033",
+              "weight_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C17",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B17"
+            }
+          },
+          {
+            "doc": 17,
+            "difference_g": "0.3167",
+            "left": {
+              "weight_g": "0.3625",
+              "weight_source": "'A6 - cycle 3.0 - A6 (4).csv'!C18",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B18"
+            },
+            "right": {
+              "weight_g": "0.6792",
+              "weight_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C18",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B18"
+            }
+          },
+          {
+            "doc": 18,
+            "difference_g": "0.3172",
+            "left": {
+              "weight_g": "0.4425",
+              "weight_source": "'A6 - cycle 3.0 - A6 (4).csv'!C19",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B19"
+            },
+            "right": {
+              "weight_g": "0.7597",
+              "weight_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C19",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B19"
+            }
+          },
+          {
+            "doc": 19,
+            "difference_g": "0.3223",
+            "left": {
+              "weight_g": "0.5225",
+              "weight_source": "'A6 - cycle 3.0 - A6 (4).csv'!C20",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B20"
+            },
+            "right": {
+              "weight_g": "0.8448",
+              "weight_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C20",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B20"
+            }
+          },
+          {
+            "doc": 20,
+            "difference_g": "0.4045",
+            "left": {
+              "weight_g": "0.53",
+              "weight_source": "'A6 - cycle 3.0 - A6 (4).csv'!C21",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B21"
+            },
+            "right": {
+              "weight_g": "0.9345",
+              "weight_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C21",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B21"
+            }
+          },
+          {
+            "doc": 21,
+            "difference_g": "0.4588",
+            "left": {
+              "weight_g": "0.57",
+              "weight_source": "'A6 - cycle 3.0 - A6 (4).csv'!C22",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B22"
+            },
+            "right": {
+              "weight_g": "1.0288",
+              "weight_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C22",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B22"
+            }
+          },
+          {
+            "doc": 22,
+            "difference_g": "0.5277",
+            "left": {
+              "weight_g": "0.6",
+              "weight_source": "'A6 - cycle 3.0 - A6 (4).csv'!C23",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B23"
+            },
+            "right": {
+              "weight_g": "1.1277",
+              "weight_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C23",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B23"
+            }
+          },
+          {
+            "doc": 23,
+            "difference_g": "0.5812",
+            "left": {
+              "weight_g": "0.65",
+              "weight_source": "'A6 - cycle 3.0 - A6 (4).csv'!C24",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B24"
+            },
+            "right": {
+              "weight_g": "1.2312",
+              "weight_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C24",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B24"
+            }
+          },
+          {
+            "doc": 24,
+            "difference_g": "0.6108",
+            "left": {
+              "weight_g": "0.7285",
+              "weight_source": "'A6 - cycle 3.0 - A6 (4).csv'!C25",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B25"
+            },
+            "right": {
+              "weight_g": "1.3393",
+              "weight_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C25",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B25"
+            }
+          },
+          {
+            "doc": 25,
+            "difference_g": "0.5335",
+            "left": {
+              "weight_g": "0.9185",
+              "weight_source": "'A6 - cycle 3.0 - A6 (4).csv'!C26",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B26"
+            },
+            "right": {
+              "weight_g": "1.452",
+              "weight_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C26",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B26"
+            }
+          },
+          {
+            "doc": 26,
+            "difference_g": "0.4608",
+            "left": {
+              "weight_g": "1.1085",
+              "weight_source": "'A6 - cycle 3.0 - A6 (4).csv'!C27",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B27"
+            },
+            "right": {
+              "weight_g": "1.5693",
+              "weight_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C27",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B27"
+            }
+          },
+          {
+            "doc": 27,
+            "difference_g": "0.3927",
+            "left": {
+              "weight_g": "1.2985",
+              "weight_source": "'A6 - cycle 3.0 - A6 (4).csv'!C28",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B28"
+            },
+            "right": {
+              "weight_g": "1.6912",
+              "weight_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C28",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B28"
+            }
+          },
+          {
+            "doc": 28,
+            "difference_g": "0.3292",
+            "left": {
+              "weight_g": "1.4885",
+              "weight_source": "'A6 - cycle 3.0 - A6 (4).csv'!C29",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B29"
+            },
+            "right": {
+              "weight_g": "1.8177",
+              "weight_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C29",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B29"
+            }
+          },
+          {
+            "doc": 29,
+            "difference_g": "0.2928",
+            "left": {
+              "weight_g": "1.656",
+              "weight_source": "'A6 - cycle 3.0 - A6 (4).csv'!C30",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B30"
+            },
+            "right": {
+              "weight_g": "1.9488",
+              "weight_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C30",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B30"
+            }
+          },
+          {
+            "doc": 30,
+            "difference_g": "0.201786904",
+            "left": {
+              "weight_g": "1.778446429",
+              "weight_source": "'A6 - cycle 3.0 - A6 (4).csv'!C31",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B31"
+            },
+            "right": {
+              "weight_g": "1.980233333",
+              "weight_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C31",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B31"
+            }
+          },
+          {
+            "doc": 31,
+            "difference_g": "0.142457143",
+            "left": {
+              "weight_g": "1.93897619",
+              "weight_source": "'A6 - cycle 3.0 - A6 (4).csv'!C32",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B32"
+            },
+            "right": {
+              "weight_g": "2.081433333",
+              "weight_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C32",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B32"
+            }
+          },
+          {
+            "doc": 32,
+            "difference_g": "0.083127381",
+            "left": {
+              "weight_g": "2.099505952",
+              "weight_source": "'A6 - cycle 3.0 - A6 (4).csv'!C33",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B33"
+            },
+            "right": {
+              "weight_g": "2.182633333",
+              "weight_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C33",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B33"
+            }
+          }
+        ]
+      },
+      "checks": {
+        "total": 371,
+        "passed": 371,
+        "failures": []
+      }
+    },
+    {
+      "id": "interior-days-8-21",
+      "request": {
+        "left_snapshot_id": "4b418dd0efbabbceeb9d20f604a8c81bd910f9387cb16a15461c5fe2030c7e03",
+        "right_snapshot_id": "e44bfe6bc20aeedb295342f5dc6b3d9eee9f0a24caab60321e1142d7cd46ca2f",
+        "left_cycle_id": "A6-cycle-3-2023",
+        "right_cycle_id": "A8-cycle-3-2023",
+        "start_day": 8,
+        "end_day": 21,
+        "measured_only": false
+      },
+      "side_summaries": [
+        {
+          "cycle_id": "A6-cycle-3-2023",
+          "source_sha256": "4b418dd0efbabbceeb9d20f604a8c81bd910f9387cb16a15461c5fe2030c7e03",
+          "period": {
+            "start_day": 8,
+            "end_day": 21
+          },
+          "coverage": {
+            "recorded_days": 14,
+            "expected_days": 14,
+            "missing_days": 0,
+            "source_cells": [
+              "'A6 - cycle 3.0 - A6 (4).csv'!B9",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B10",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B11",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B12",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B13",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B14",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B15",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B16",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B17",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B18",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B19",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B20",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B21",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B22"
+            ]
+          },
+          "weight": {
+            "recorded_count": 14,
+            "used_count": 14,
+            "missing_rows": 0,
+            "statuses": {
+              "measured": 0,
+              "estimated": 0,
+              "interpolated": 0,
+              "calculated": 0,
+              "unknown": 14
+            },
+            "change_g": 0.5239999999999999,
+            "elapsed_days": 13,
+            "average_daily_change_g": 0.0403076923076923
+          },
+          "feed": {
+            "mapped": false,
+            "recorded_count": 0,
+            "used_count": 0,
+            "missing_rows": 14,
+            "statuses": {
+              "measured": 0,
+              "estimated": 0,
+              "interpolated": 0,
+              "calculated": 0,
+              "unknown": 0
+            },
+            "basis": "unknown",
+            "total_kg": null,
+            "complete_daily_coverage": false,
+            "source_cells": []
+          },
+          "limitations": [
+            "Describes recorded values; it does not establish causes, optimal feeding or biological model validity.",
+            "Weight change per elapsed culture day connects recorded endpoints; intervening daily growth is not measured by this calculation.",
+            "Some measurement histories are unknown; recorded trends cannot be treated as independently measured growth.",
+            "Feed was not mapped in this dataset version; no feed total is available."
+          ]
+        },
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "source_sha256": "e44bfe6bc20aeedb295342f5dc6b3d9eee9f0a24caab60321e1142d7cd46ca2f",
+          "period": {
+            "start_day": 8,
+            "end_day": 21
+          },
+          "coverage": {
+            "recorded_days": 14,
+            "expected_days": 14,
+            "missing_days": 0,
+            "source_cells": [
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B9",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B10",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B11",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B12",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B13",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B14",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B15",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B16",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B17",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B18",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B19",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B20",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B21",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B22"
+            ]
+          },
+          "weight": {
+            "recorded_count": 14,
+            "used_count": 14,
+            "missing_rows": 0,
+            "statuses": {
+              "measured": 0,
+              "estimated": 0,
+              "interpolated": 0,
+              "calculated": 0,
+              "unknown": 14
+            },
+            "change_g": 0.8671,
+            "elapsed_days": 13,
+            "average_daily_change_g": 0.0667
+          },
+          "feed": {
+            "mapped": false,
+            "recorded_count": 0,
+            "used_count": 0,
+            "missing_rows": 14,
+            "statuses": {
+              "measured": 0,
+              "estimated": 0,
+              "interpolated": 0,
+              "calculated": 0,
+              "unknown": 0
+            },
+            "basis": "unknown",
+            "total_kg": null,
+            "complete_daily_coverage": false,
+            "source_cells": []
+          },
+          "limitations": [
+            "Describes recorded values; it does not establish causes, optimal feeding or biological model validity.",
+            "Weight change per elapsed culture day connects recorded endpoints; intervening daily growth is not measured by this calculation.",
+            "Some measurement histories are unknown; recorded trends cannot be treated as independently measured growth.",
+            "Feed was not mapped in this dataset version; no feed total is available."
+          ]
+        }
+      ],
+      "comparison": {
+        "version": "cycle-comparison-v1",
+        "period": {
+          "start_day": 8,
+          "end_day": 21
+        },
+        "measured_only": false,
+        "weight": {
+          "matched_days": 14,
+          "first_day": 8,
+          "last_day": 21,
+          "elapsed_days": 13,
+          "left_change_g": 0.5239999999999999,
+          "right_change_g": 0.8671,
+          "difference_in_change_g": 0.34310000000000007,
+          "left_average_daily_change_g": 0.0403076923076923,
+          "right_average_daily_change_g": 0.0667,
+          "difference_in_average_daily_change_g": 0.026392307692307698,
+          "last_difference_g": 0.4588,
+          "left_unmatched_days": 0,
+          "right_unmatched_days": 0
+        },
+        "paired_weights": [
+          {
+            "doc": 8,
+            "left": {
+              "value": 0.046,
+              "status": "unknown",
+              "source": "'A6 - cycle 3.0 - A6 (4).csv'!C9",
+              "original": "0.046",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A6-cycle-3-2023:8",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B9"
+            },
+            "right": {
+              "value": 0.1617,
+              "status": "unknown",
+              "source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C9",
+              "original": "0.1617",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A8-cycle-3-2023:8",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B9"
+            },
+            "difference_g": 0.11570000000000001
+          },
+          {
+            "doc": 9,
+            "left": {
+              "value": 0.055,
+              "status": "unknown",
+              "source": "'A6 - cycle 3.0 - A6 (4).csv'!C10",
+              "original": "0.055",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A6-cycle-3-2023:9",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B10"
+            },
+            "right": {
+              "value": 0.2008,
+              "status": "unknown",
+              "source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C10",
+              "original": "0.2008",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A8-cycle-3-2023:9",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B10"
+            },
+            "difference_g": 0.1458
+          },
+          {
+            "doc": 10,
+            "left": {
+              "value": 0.0685,
+              "status": "unknown",
+              "source": "'A6 - cycle 3.0 - A6 (4).csv'!C11",
+              "original": "0.0685",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A6-cycle-3-2023:10",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B11"
+            },
+            "right": {
+              "value": 0.2445,
+              "status": "unknown",
+              "source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C11",
+              "original": "0.2445",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A8-cycle-3-2023:10",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B11"
+            },
+            "difference_g": 0.176
+          },
+          {
+            "doc": 11,
+            "left": {
+              "value": 0.082,
+              "status": "unknown",
+              "source": "'A6 - cycle 3.0 - A6 (4).csv'!C12",
+              "original": "0.082",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A6-cycle-3-2023:11",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B12"
+            },
+            "right": {
+              "value": 0.2928,
+              "status": "unknown",
+              "source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C12",
+              "original": "0.2928",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A8-cycle-3-2023:11",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B12"
+            },
+            "difference_g": 0.2108
+          },
+          {
+            "doc": 12,
+            "left": {
+              "value": 0.0955,
+              "status": "unknown",
+              "source": "'A6 - cycle 3.0 - A6 (4).csv'!C13",
+              "original": "0.0955",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A6-cycle-3-2023:12",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B13"
+            },
+            "right": {
+              "value": 0.3457,
+              "status": "unknown",
+              "source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C13",
+              "original": "0.3457",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A8-cycle-3-2023:12",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B13"
+            },
+            "difference_g": 0.2502
+          },
+          {
+            "doc": 13,
+            "left": {
+              "value": 0.109,
+              "status": "unknown",
+              "source": "'A6 - cycle 3.0 - A6 (4).csv'!C14",
+              "original": "0.109",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A6-cycle-3-2023:13",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B14"
+            },
+            "right": {
+              "value": 0.4032,
+              "status": "unknown",
+              "source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C14",
+              "original": "0.4032",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A8-cycle-3-2023:13",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B14"
+            },
+            "difference_g": 0.2942
+          },
+          {
+            "doc": 14,
+            "left": {
+              "value": 0.1225,
+              "status": "unknown",
+              "source": "'A6 - cycle 3.0 - A6 (4).csv'!C15",
+              "original": "0.1225",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A6-cycle-3-2023:14",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B15"
+            },
+            "right": {
+              "value": 0.4653,
+              "status": "unknown",
+              "source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C15",
+              "original": "0.4653",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A8-cycle-3-2023:14",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B15"
+            },
+            "difference_g": 0.3428
+          },
+          {
+            "doc": 15,
+            "left": {
+              "value": 0.2025,
+              "status": "unknown",
+              "source": "'A6 - cycle 3.0 - A6 (4).csv'!C16",
+              "original": "0.2025",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A6-cycle-3-2023:15",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B16"
+            },
+            "right": {
+              "value": 0.532,
+              "status": "unknown",
+              "source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C16",
+              "original": "0.532",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A8-cycle-3-2023:15",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B16"
+            },
+            "difference_g": 0.3295
+          },
+          {
+            "doc": 16,
+            "left": {
+              "value": 0.2825,
+              "status": "unknown",
+              "source": "'A6 - cycle 3.0 - A6 (4).csv'!C17",
+              "original": "0.2825",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A6-cycle-3-2023:16",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B17"
+            },
+            "right": {
+              "value": 0.6033,
+              "status": "unknown",
+              "source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C17",
+              "original": "0.6033",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A8-cycle-3-2023:16",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B17"
+            },
+            "difference_g": 0.3208
+          },
+          {
+            "doc": 17,
+            "left": {
+              "value": 0.3625,
+              "status": "unknown",
+              "source": "'A6 - cycle 3.0 - A6 (4).csv'!C18",
+              "original": "0.3625",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A6-cycle-3-2023:17",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B18"
+            },
+            "right": {
+              "value": 0.6792,
+              "status": "unknown",
+              "source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C18",
+              "original": "0.6792",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A8-cycle-3-2023:17",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B18"
+            },
+            "difference_g": 0.31670000000000004
+          },
+          {
+            "doc": 18,
+            "left": {
+              "value": 0.4425,
+              "status": "unknown",
+              "source": "'A6 - cycle 3.0 - A6 (4).csv'!C19",
+              "original": "0.4425",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A6-cycle-3-2023:18",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B19"
+            },
+            "right": {
+              "value": 0.7597,
+              "status": "unknown",
+              "source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C19",
+              "original": "0.7597",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A8-cycle-3-2023:18",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B19"
+            },
+            "difference_g": 0.31720000000000004
+          },
+          {
+            "doc": 19,
+            "left": {
+              "value": 0.5225,
+              "status": "unknown",
+              "source": "'A6 - cycle 3.0 - A6 (4).csv'!C20",
+              "original": "0.5225",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A6-cycle-3-2023:19",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B20"
+            },
+            "right": {
+              "value": 0.8448,
+              "status": "unknown",
+              "source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C20",
+              "original": "0.8448",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A8-cycle-3-2023:19",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B20"
+            },
+            "difference_g": 0.32230000000000003
+          },
+          {
+            "doc": 20,
+            "left": {
+              "value": 0.53,
+              "status": "unknown",
+              "source": "'A6 - cycle 3.0 - A6 (4).csv'!C21",
+              "original": "0.53",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A6-cycle-3-2023:20",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B21"
+            },
+            "right": {
+              "value": 0.9345,
+              "status": "unknown",
+              "source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C21",
+              "original": "0.9345",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A8-cycle-3-2023:20",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B21"
+            },
+            "difference_g": 0.40449999999999997
+          },
+          {
+            "doc": 21,
+            "left": {
+              "value": 0.57,
+              "status": "unknown",
+              "source": "'A6 - cycle 3.0 - A6 (4).csv'!C22",
+              "original": "0.57",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A6-cycle-3-2023:21",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B22"
+            },
+            "right": {
+              "value": 1.0288,
+              "status": "unknown",
+              "source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C22",
+              "original": "1.0288",
+              "formula": null,
+              "status_source": null,
+              "included": true,
+              "record_id": "A8-cycle-3-2023:21",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B22"
+            },
+            "difference_g": 0.4588
+          }
+        ],
+        "feed": {
+          "comparable": false,
+          "difference_kg": null,
+          "reason": "Feed difference requires daily entries and complete included coverage on both sides of the shared period."
+        },
+        "limitations": [
+          "Differences are right minus left and describe recorded values, not biological performance or causal effects.",
+          "Culture-day alignment does not control for stocking, pond conditions, management or other differences.",
+          "Weight changes use the first and last common included days; no values are interpolated or filled in.",
+          "Feed difference requires daily entries and complete included coverage on both sides of the shared period. Partial sums in the side reviews are not compared.",
+          "Left: Describes recorded values; it does not establish causes, optimal feeding or biological model validity.",
+          "Left: Weight change per elapsed culture day connects recorded endpoints; intervening daily growth is not measured by this calculation.",
+          "Left: Some measurement histories are unknown; recorded trends cannot be treated as independently measured growth.",
+          "Left: Feed was not mapped in this dataset version; no feed total is available.",
+          "Right: Describes recorded values; it does not establish causes, optimal feeding or biological model validity.",
+          "Right: Weight change per elapsed culture day connects recorded endpoints; intervening daily growth is not measured by this calculation.",
+          "Right: Some measurement histories are unknown; recorded trends cannot be treated as independently measured growth.",
+          "Right: Feed was not mapped in this dataset version; no feed total is available."
+        ]
+      },
+      "independent_decimal_reference": {
+        "weight": {
+          "matched_days": 14,
+          "first_day": 8,
+          "last_day": 21,
+          "elapsed_days": 13,
+          "left_change_g": "0.524",
+          "right_change_g": "0.8671",
+          "difference_in_change_g": "0.3431",
+          "left_average_daily_change_g": "0.04030769230769230769230769231",
+          "right_average_daily_change_g": "0.0667",
+          "difference_in_average_daily_change_g": "0.02639230769230769230769230769",
+          "last_difference_g": "0.4588",
+          "left_unmatched_days": 0,
+          "right_unmatched_days": 0
+        },
+        "paired_weights": [
+          {
+            "doc": 8,
+            "difference_g": "0.1157",
+            "left": {
+              "weight_g": "0.046",
+              "weight_source": "'A6 - cycle 3.0 - A6 (4).csv'!C9",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B9"
+            },
+            "right": {
+              "weight_g": "0.1617",
+              "weight_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C9",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B9"
+            }
+          },
+          {
+            "doc": 9,
+            "difference_g": "0.1458",
+            "left": {
+              "weight_g": "0.055",
+              "weight_source": "'A6 - cycle 3.0 - A6 (4).csv'!C10",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B10"
+            },
+            "right": {
+              "weight_g": "0.2008",
+              "weight_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C10",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B10"
+            }
+          },
+          {
+            "doc": 10,
+            "difference_g": "0.1760",
+            "left": {
+              "weight_g": "0.0685",
+              "weight_source": "'A6 - cycle 3.0 - A6 (4).csv'!C11",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B11"
+            },
+            "right": {
+              "weight_g": "0.2445",
+              "weight_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C11",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B11"
+            }
+          },
+          {
+            "doc": 11,
+            "difference_g": "0.2108",
+            "left": {
+              "weight_g": "0.082",
+              "weight_source": "'A6 - cycle 3.0 - A6 (4).csv'!C12",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B12"
+            },
+            "right": {
+              "weight_g": "0.2928",
+              "weight_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C12",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B12"
+            }
+          },
+          {
+            "doc": 12,
+            "difference_g": "0.2502",
+            "left": {
+              "weight_g": "0.0955",
+              "weight_source": "'A6 - cycle 3.0 - A6 (4).csv'!C13",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B13"
+            },
+            "right": {
+              "weight_g": "0.3457",
+              "weight_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C13",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B13"
+            }
+          },
+          {
+            "doc": 13,
+            "difference_g": "0.2942",
+            "left": {
+              "weight_g": "0.109",
+              "weight_source": "'A6 - cycle 3.0 - A6 (4).csv'!C14",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B14"
+            },
+            "right": {
+              "weight_g": "0.4032",
+              "weight_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C14",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B14"
+            }
+          },
+          {
+            "doc": 14,
+            "difference_g": "0.3428",
+            "left": {
+              "weight_g": "0.1225",
+              "weight_source": "'A6 - cycle 3.0 - A6 (4).csv'!C15",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B15"
+            },
+            "right": {
+              "weight_g": "0.4653",
+              "weight_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C15",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B15"
+            }
+          },
+          {
+            "doc": 15,
+            "difference_g": "0.3295",
+            "left": {
+              "weight_g": "0.2025",
+              "weight_source": "'A6 - cycle 3.0 - A6 (4).csv'!C16",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B16"
+            },
+            "right": {
+              "weight_g": "0.532",
+              "weight_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C16",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B16"
+            }
+          },
+          {
+            "doc": 16,
+            "difference_g": "0.3208",
+            "left": {
+              "weight_g": "0.2825",
+              "weight_source": "'A6 - cycle 3.0 - A6 (4).csv'!C17",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B17"
+            },
+            "right": {
+              "weight_g": "0.6033",
+              "weight_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C17",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B17"
+            }
+          },
+          {
+            "doc": 17,
+            "difference_g": "0.3167",
+            "left": {
+              "weight_g": "0.3625",
+              "weight_source": "'A6 - cycle 3.0 - A6 (4).csv'!C18",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B18"
+            },
+            "right": {
+              "weight_g": "0.6792",
+              "weight_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C18",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B18"
+            }
+          },
+          {
+            "doc": 18,
+            "difference_g": "0.3172",
+            "left": {
+              "weight_g": "0.4425",
+              "weight_source": "'A6 - cycle 3.0 - A6 (4).csv'!C19",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B19"
+            },
+            "right": {
+              "weight_g": "0.7597",
+              "weight_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C19",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B19"
+            }
+          },
+          {
+            "doc": 19,
+            "difference_g": "0.3223",
+            "left": {
+              "weight_g": "0.5225",
+              "weight_source": "'A6 - cycle 3.0 - A6 (4).csv'!C20",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B20"
+            },
+            "right": {
+              "weight_g": "0.8448",
+              "weight_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C20",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B20"
+            }
+          },
+          {
+            "doc": 20,
+            "difference_g": "0.4045",
+            "left": {
+              "weight_g": "0.53",
+              "weight_source": "'A6 - cycle 3.0 - A6 (4).csv'!C21",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B21"
+            },
+            "right": {
+              "weight_g": "0.9345",
+              "weight_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C21",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B21"
+            }
+          },
+          {
+            "doc": 21,
+            "difference_g": "0.4588",
+            "left": {
+              "weight_g": "0.57",
+              "weight_source": "'A6 - cycle 3.0 - A6 (4).csv'!C22",
+              "day_source": "'A6 - cycle 3.0 - A6 (4).csv'!B22"
+            },
+            "right": {
+              "weight_g": "1.0288",
+              "weight_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!C22",
+              "day_source": "'_A8 - cycle 3.0.xlsx - A8.csv'!B22"
+            }
+          }
+        ]
+      },
+      "checks": {
+        "total": 173,
+        "passed": 173,
+        "failures": []
+      }
+    },
+    {
+      "id": "shared-days-1-32-measured-only",
+      "request": {
+        "left_snapshot_id": "4b418dd0efbabbceeb9d20f604a8c81bd910f9387cb16a15461c5fe2030c7e03",
+        "right_snapshot_id": "e44bfe6bc20aeedb295342f5dc6b3d9eee9f0a24caab60321e1142d7cd46ca2f",
+        "left_cycle_id": "A6-cycle-3-2023",
+        "right_cycle_id": "A8-cycle-3-2023",
+        "start_day": 1,
+        "end_day": 32,
+        "measured_only": true
+      },
+      "side_summaries": [
+        {
+          "cycle_id": "A6-cycle-3-2023",
+          "source_sha256": "4b418dd0efbabbceeb9d20f604a8c81bd910f9387cb16a15461c5fe2030c7e03",
+          "period": {
+            "start_day": 1,
+            "end_day": 32
+          },
+          "coverage": {
+            "recorded_days": 32,
+            "expected_days": 32,
+            "missing_days": 0,
+            "source_cells": [
+              "'A6 - cycle 3.0 - A6 (4).csv'!B2",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B3",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B4",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B5",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B6",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B7",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B8",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B9",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B10",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B11",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B12",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B13",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B14",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B15",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B16",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B17",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B18",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B19",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B20",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B21",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B22",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B23",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B24",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B25",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B26",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B27",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B28",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B29",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B30",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B31",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B32",
+              "'A6 - cycle 3.0 - A6 (4).csv'!B33"
+            ]
+          },
+          "weight": {
+            "recorded_count": 32,
+            "used_count": 0,
+            "missing_rows": 0,
+            "statuses": {
+              "measured": 0,
+              "estimated": 0,
+              "interpolated": 0,
+              "calculated": 0,
+              "unknown": 32
+            },
+            "change_g": null,
+            "elapsed_days": null,
+            "average_daily_change_g": null
+          },
+          "feed": {
+            "mapped": false,
+            "recorded_count": 0,
+            "used_count": 0,
+            "missing_rows": 32,
+            "statuses": {
+              "measured": 0,
+              "estimated": 0,
+              "interpolated": 0,
+              "calculated": 0,
+              "unknown": 0
+            },
+            "basis": "unknown",
+            "total_kg": null,
+            "complete_daily_coverage": false,
+            "source_cells": []
+          },
+          "limitations": [
+            "Describes recorded values; it does not establish causes, optimal feeding or biological model validity.",
+            "Weight change per elapsed culture day connects recorded endpoints; intervening daily growth is not measured by this calculation.",
+            "Some measurement histories are unknown; recorded trends cannot be treated as independently measured growth.",
+            "Only values labelled measured contribute to calculations. Labels are supplied at import and are not independently verified.",
+            "At least two included weight values on different days are needed to calculate weight change.",
+            "Feed was not mapped in this dataset version; no feed total is available."
+          ]
+        },
+        {
+          "cycle_id": "A8-cycle-3-2023",
+          "source_sha256": "e44bfe6bc20aeedb295342f5dc6b3d9eee9f0a24caab60321e1142d7cd46ca2f",
+          "period": {
+            "start_day": 1,
+            "end_day": 32
+          },
+          "coverage": {
+            "recorded_days": 32,
+            "expected_days": 32,
+            "missing_days": 0,
+            "source_cells": [
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B2",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B3",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B4",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B5",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B6",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B7",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B8",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B9",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B10",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B11",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B12",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B13",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B14",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B15",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B16",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B17",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B18",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B19",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B20",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B21",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B22",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B23",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B24",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B25",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B26",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B27",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B28",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B29",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B30",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B31",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B32",
+              "'_A8 - cycle 3.0.xlsx - A8.csv'!B33"
+            ]
+          },
+          "weight": {
+            "recorded_count": 32,
+            "used_count": 0,
+            "missing_rows": 0,
+            "statuses": {
+              "measured": 0,
+              "estimated": 0,
+              "interpolated": 0,
+              "calculated": 0,
+              "unknown": 32
+            },
+            "change_g": null,
+            "elapsed_days": null,
+            "average_daily_change_g": null
+          },
+          "feed": {
+            "mapped": false,
+            "recorded_count": 0,
+            "used_count": 0,
+            "missing_rows": 32,
+            "statuses": {
+              "measured": 0,
+              "estimated": 0,
+              "interpolated": 0,
+              "calculated": 0,
+              "unknown": 0
+            },
+            "basis": "unknown",
+            "total_kg": null,
+            "complete_daily_coverage": false,
+            "source_cells": []
+          },
+          "limitations": [
+            "Describes recorded values; it does not establish causes, optimal feeding or biological model validity.",
+            "Weight change per elapsed culture day connects recorded endpoints; intervening daily growth is not measured by this calculation.",
+            "Some measurement histories are unknown; recorded trends cannot be treated as independently measured growth.",
+            "Only values labelled measured contribute to calculations. Labels are supplied at import and are not independently verified.",
+            "At least two included weight values on different days are needed to calculate weight change.",
+            "Feed was not mapped in this dataset version; no feed total is available."
+          ]
+        }
+      ],
+      "comparison": {
+        "version": "cycle-comparison-v1",
+        "period": {
+          "start_day": 1,
+          "end_day": 32
+        },
+        "measured_only": true,
+        "weight": {
+          "matched_days": 0,
+          "first_day": null,
+          "last_day": null,
+          "elapsed_days": null,
+          "left_change_g": null,
+          "right_change_g": null,
+          "difference_in_change_g": null,
+          "left_average_daily_change_g": null,
+          "right_average_daily_change_g": null,
+          "difference_in_average_daily_change_g": null,
+          "last_difference_g": null,
+          "left_unmatched_days": 0,
+          "right_unmatched_days": 0
+        },
+        "paired_weights": [],
+        "feed": {
+          "comparable": false,
+          "difference_kg": null,
+          "reason": "Feed difference requires daily entries and complete included coverage on both sides of the shared period."
+        },
+        "limitations": [
+          "Differences are right minus left and describe recorded values, not biological performance or causal effects.",
+          "Culture-day alignment does not control for stocking, pond conditions, management or other differences.",
+          "Weight changes use the first and last common included days; no values are interpolated or filled in.",
+          "Fewer than two common included weight days: weight-change differences are unavailable.",
+          "Feed difference requires daily entries and complete included coverage on both sides of the shared period. Partial sums in the side reviews are not compared.",
+          "Left: Describes recorded values; it does not establish causes, optimal feeding or biological model validity.",
+          "Left: Weight change per elapsed culture day connects recorded endpoints; intervening daily growth is not measured by this calculation.",
+          "Left: Some measurement histories are unknown; recorded trends cannot be treated as independently measured growth.",
+          "Left: Only values labelled measured contribute to calculations. Labels are supplied at import and are not independently verified.",
+          "Left: At least two included weight values on different days are needed to calculate weight change.",
+          "Left: Feed was not mapped in this dataset version; no feed total is available.",
+          "Right: Describes recorded values; it does not establish causes, optimal feeding or biological model validity.",
+          "Right: Weight change per elapsed culture day connects recorded endpoints; intervening daily growth is not measured by this calculation.",
+          "Right: Some measurement histories are unknown; recorded trends cannot be treated as independently measured growth.",
+          "Right: Only values labelled measured contribute to calculations. Labels are supplied at import and are not independently verified.",
+          "Right: At least two included weight values on different days are needed to calculate weight change.",
+          "Right: Feed was not mapped in this dataset version; no feed total is available."
+        ]
+      },
+      "independent_decimal_reference": {
+        "weight": {
+          "matched_days": 0,
+          "first_day": null,
+          "last_day": null,
+          "elapsed_days": null,
+          "left_change_g": null,
+          "right_change_g": null,
+          "difference_in_change_g": null,
+          "left_average_daily_change_g": null,
+          "right_average_daily_change_g": null,
+          "difference_in_average_daily_change_g": null,
+          "last_difference_g": null,
+          "left_unmatched_days": 0,
+          "right_unmatched_days": 0
+        },
+        "paired_weights": []
+      },
+      "checks": {
+        "total": 20,
+        "passed": 20,
+        "failures": []
+      }
+    }
+  ],
+  "summary": {
+    "cases": 3,
+    "checks": 564,
+    "failed_checks": 0
+  },
+  "execution": {
+    "python": "3.11.13",
+    "local_calculation_seconds": 0.0062438800086965784,
+    "database_used": false,
+    "network_calls": 0,
+    "paid_api_calls": 0,
+    "timing_scope": "Local adapter, direct-reference arithmetic, pure review and comparison execution only; excludes imports, agent preparation/reasoning, owner time and maintenance."
+  },
+  "scope": {
+    "owner_usefulness_assessed": false,
+    "owner_time_savings_observed": false,
+    "decision_improvement_established": false,
+    "biological_validation_established": false,
+    "externally_governed_evaluation": false
+  },
+  "limitations": [
+    "Two previously inspected owner-confirmed records; exploratory descriptive checking only, not a held-out estimate of generalization.",
+    "Expected values and source addresses come directly from original CSV text via csv and Decimal, independent of normalized application records.",
+    "Source-row arithmetic under the manifest weight unit is not independent biological ground truth.",
+    "All measurement histories remain unknown. Measured-only evidence is insufficient; no status is invented.",
+    "Feed unit/semantics and survival representation remain unresolved; no feed efficacy, FCR, causal effect or biological performance ranking is inferred.",
+    "Culture-day alignment does not equal calendar-day, stocking, environmental or management comparability.",
+    "No live database persistence, login, credentials or browser workflow is evaluated by this artifact."
+  ]
+}

@@ -1,0 +1,1535 @@
+{
+  "manifest_hash": "dca3671cb46096220b280fcfaf64c8ae689790961b1e47a57e566e58606be662",
+  "journal_hash": "d2ea6813b2cc3b12ec4fc56ae48af217696263ebe10f6e23b11f5b733b110c57",
+  "request": {
+    "phase": "reserved",
+    "seed": 271829
+  },
+  "elapsed_seconds": 213.54732567000246,
+  "result": {
+    "version": "temporal-farm-learning-v1",
+    "phase": "reserved",
+    "summary": {
+      "familiar": {
+        "scratch_active": {
+          "post_evidence_loss": 0.0003540881930983785,
+          "final_loss": 0.00019011616006909976,
+          "queries_to_accuracy_capped": 2.8854166666666665,
+          "false_confidence_fraction": 0,
+          "final_false_identification": 0.0,
+          "correct_identification": 1.0,
+          "novel_rejection": 0.0,
+          "missing_attempts": 1.1354166666666667,
+          "queries": 8,
+          "prediction_work": 5786.71875
+        },
+        "scope_active": {
+          "post_evidence_loss": 0.0005821171292539195,
+          "final_loss": 0.00018209709099042775,
+          "queries_to_accuracy_capped": 3.4166666666666665,
+          "false_confidence_fraction": 0,
+          "final_false_identification": 0.0,
+          "correct_identification": 1.0,
+          "novel_rejection": 0.0,
+          "missing_attempts": 1.21875,
+          "queries": 8,
+          "prediction_work": 5775.46875
+        },
+        "hybrid_no_scope": {
+          "post_evidence_loss": 0.00035917543136252864,
+          "final_loss": 0.0001837836500481137,
+          "queries_to_accuracy_capped": 2.8854166666666665,
+          "false_confidence_fraction": 0,
+          "final_false_identification": 0.0,
+          "correct_identification": 1.0,
+          "novel_rejection": 0.0,
+          "missing_attempts": 1.15625,
+          "queries": 8,
+          "prediction_work": 5783.90625
+        },
+        "hybrid_memory": {
+          "post_evidence_loss": 0.0005879933033634865,
+          "final_loss": 0.00018303866464967178,
+          "queries_to_accuracy_capped": 3.4166666666666665,
+          "false_confidence_fraction": 0,
+          "final_false_identification": 0.0,
+          "correct_identification": 1.0,
+          "novel_rejection": 0.0,
+          "missing_attempts": 1.2395833333333333,
+          "queries": 8,
+          "prediction_work": 5772.65625
+        }
+      },
+      "shifted": {
+        "scratch_active": {
+          "post_evidence_loss": 0.00045756775330025895,
+          "final_loss": 0.00023703875607533642,
+          "queries_to_accuracy_capped": 3.15625,
+          "false_confidence_fraction": 0,
+          "final_false_identification": 0.0,
+          "correct_identification": 1.0,
+          "novel_rejection": 0.0,
+          "missing_attempts": 1.0729166666666667,
+          "queries": 8,
+          "prediction_work": 5795.15625
+        },
+        "scope_active": {
+          "post_evidence_loss": 0.0006176036283436366,
+          "final_loss": 0.00022960079712707824,
+          "queries_to_accuracy_capped": 3.5416666666666665,
+          "false_confidence_fraction": 0,
+          "final_false_identification": 0.0,
+          "correct_identification": 1.0,
+          "novel_rejection": 0.0,
+          "missing_attempts": 1.2291666666666667,
+          "queries": 8,
+          "prediction_work": 5774.0625
+        },
+        "hybrid_no_scope": {
+          "post_evidence_loss": 0.0004703593504774451,
+          "final_loss": 0.0002472590822259658,
+          "queries_to_accuracy_capped": 3.1666666666666665,
+          "false_confidence_fraction": 0,
+          "final_false_identification": 0.0,
+          "correct_identification": 1.0,
+          "novel_rejection": 0.0,
+          "missing_attempts": 1.1354166666666667,
+          "queries": 8,
+          "prediction_work": 5786.71875
+        },
+        "hybrid_memory": {
+          "post_evidence_loss": 0.0006562445872822275,
+          "final_loss": 0.0002715260176856862,
+          "queries_to_accuracy_capped": 3.46875,
+          "false_confidence_fraction": 0,
+          "final_false_identification": 0.0,
+          "correct_identification": 1.0,
+          "novel_rejection": 0.0,
+          "missing_attempts": 1.2395833333333333,
+          "queries": 8,
+          "prediction_work": 5772.65625
+        }
+      },
+      "novel": {
+        "scratch_active": {
+          "post_evidence_loss": 0.04884171785942438,
+          "final_loss": 0.07469218731251201,
+          "queries_to_accuracy_capped": 9,
+          "false_confidence_fraction": 0.4088541666666667,
+          "final_false_identification": 0.2604166666666667,
+          "correct_identification": 0.0,
+          "novel_rejection": 0.7395833333333334,
+          "missing_attempts": 1.2604166666666667,
+          "queries": 8,
+          "prediction_work": 5769.84375
+        },
+        "scope_active": {
+          "post_evidence_loss": 0.04466867658822947,
+          "final_loss": 0.07263399337540495,
+          "queries_to_accuracy_capped": 9,
+          "false_confidence_fraction": 0.44401041666666663,
+          "final_false_identification": 0.28125,
+          "correct_identification": 0.0,
+          "novel_rejection": 0.71875,
+          "missing_attempts": 1.2291666666666665,
+          "queries": 8,
+          "prediction_work": 5774.0625
+        },
+        "hybrid_no_scope": {
+          "post_evidence_loss": 0.05114216117769471,
+          "final_loss": 0.07771169798860568,
+          "queries_to_accuracy_capped": 9,
+          "false_confidence_fraction": 0.3880208333333333,
+          "final_false_identification": 0.22916666666666666,
+          "correct_identification": 0.0,
+          "novel_rejection": 0.7708333333333334,
+          "missing_attempts": 1.2604166666666667,
+          "queries": 8,
+          "prediction_work": 5769.84375
+        },
+        "hybrid_memory": {
+          "post_evidence_loss": 0.045677352478722955,
+          "final_loss": 0.07464944636128303,
+          "queries_to_accuracy_capped": 9,
+          "false_confidence_fraction": 0.4348958333333333,
+          "final_false_identification": 0.2604166666666667,
+          "correct_identification": 0.0,
+          "novel_rejection": 0.7395833333333334,
+          "missing_attempts": 1.2604166666666667,
+          "queries": 8,
+          "prediction_work": 5769.84375
+        }
+      }
+    },
+    "comparisons": {
+      "scratch_active": {
+        "familiar": {
+          "mean_reduction": -0.00023390511026510802,
+          "interval_95": [
+            -0.0003849340592258029,
+            -0.00011755182412737184
+          ],
+          "unit": "independent curriculum seed",
+          "replicates": 8,
+          "relative_reduction": -0.6605843256686075
+        },
+        "shifted": {
+          "mean_reduction": -0.00019867683398196845,
+          "interval_95": [
+            -0.0003184028030537642,
+            -8.670995003882913e-05
+          ],
+          "unit": "independent curriculum seed",
+          "replicates": 8,
+          "relative_reduction": -0.43420200079439475
+        },
+        "novel": {
+          "mean_reduction": 0.0031643653807014293,
+          "interval_95": [
+            -0.004283089857058741,
+            0.010494977076913839
+          ],
+          "unit": "independent curriculum seed",
+          "replicates": 8,
+          "relative_reduction": 0.06478816715270061
+        }
+      },
+      "scope_active": {
+        "familiar": {
+          "mean_reduction": -5.876174109567044e-06,
+          "interval_95": [
+            -1.827732942592039e-05,
+            6.257084728148527e-06
+          ],
+          "unit": "independent curriculum seed",
+          "replicates": 8,
+          "relative_reduction": -0.010094487542564406
+        },
+        "shifted": {
+          "mean_reduction": -3.864095893859083e-05,
+          "interval_95": [
+            -6.94284974733302e-05,
+            -1.5616283669740618e-06
+          ],
+          "unit": "independent curriculum seed",
+          "replicates": 8,
+          "relative_reduction": -0.06256595195566254
+        },
+        "novel": {
+          "mean_reduction": -0.0010086758904934798,
+          "interval_95": [
+            -0.002165773869711199,
+            1.854942799882353e-07
+          ],
+          "unit": "independent curriculum seed",
+          "replicates": 8,
+          "relative_reduction": -0.022581279937880977
+        }
+      }
+    },
+    "transfer_gate_passed": false,
+    "automatic_operational_promotion": false,
+    "memories_hash": "a3a2a51cb8963dd5bd64b3cbe271480b231b86ec94ed9209a37a0ea3fe522de7",
+    "replications": [
+      {
+        "replicate": 0,
+        "cohorts": {
+          "familiar": {
+            "scratch_active": {
+              "post_evidence_loss": 0.00028530341240511385,
+              "final_loss": 0.00024069101271296817,
+              "queries_to_accuracy_capped": 2.75,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.6666666666666667,
+              "queries": 8,
+              "prediction_work": 5715
+            },
+            "scope_active": {
+              "post_evidence_loss": 0.00048806326027549355,
+              "final_loss": 0.0002153917374932362,
+              "queries_to_accuracy_capped": 3.5,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.4166666666666667,
+              "queries": 8,
+              "prediction_work": 5748.75
+            },
+            "hybrid_no_scope": {
+              "post_evidence_loss": 0.0002772638677273186,
+              "final_loss": 0.00021741975319220682,
+              "queries_to_accuracy_capped": 2.75,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.75,
+              "queries": 8,
+              "prediction_work": 5703.75
+            },
+            "hybrid_memory": {
+              "post_evidence_loss": 0.0005127203726479684,
+              "final_loss": 0.00022521987655835005,
+              "queries_to_accuracy_capped": 3.5,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.3333333333333333,
+              "queries": 8,
+              "prediction_work": 5760
+            }
+          },
+          "shifted": {
+            "scratch_active": {
+              "post_evidence_loss": 0.0003676176551905233,
+              "final_loss": 0.00025047676129951666,
+              "queries_to_accuracy_capped": 2.9166666666666665,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 0.9166666666666666,
+              "queries": 8,
+              "prediction_work": 5816.25
+            },
+            "scope_active": {
+              "post_evidence_loss": 0.000394790837512587,
+              "final_loss": 0.00017867462288391977,
+              "queries_to_accuracy_capped": 3,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.0833333333333333,
+              "queries": 8,
+              "prediction_work": 5793.75
+            },
+            "hybrid_no_scope": {
+              "post_evidence_loss": 0.00036887117052029634,
+              "final_loss": 0.0002448461745230325,
+              "queries_to_accuracy_capped": 2.9166666666666665,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.25,
+              "queries": 8,
+              "prediction_work": 5771.25
+            },
+            "hybrid_memory": {
+              "post_evidence_loss": 0.0004701047626925482,
+              "final_loss": 0.00029397891309154066,
+              "queries_to_accuracy_capped": 3,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.1666666666666667,
+              "queries": 8,
+              "prediction_work": 5782.5
+            }
+          },
+          "novel": {
+            "scratch_active": {
+              "post_evidence_loss": 0.03068968599591565,
+              "final_loss": 0.06770425884330862,
+              "queries_to_accuracy_capped": 9,
+              "false_confidence_fraction": 0.5520833333333334,
+              "final_false_identification": 0.3333333333333333,
+              "correct_identification": 0.0,
+              "novel_rejection": 0.6666666666666666,
+              "missing_attempts": 1.5833333333333333,
+              "queries": 8,
+              "prediction_work": 5726.25
+            },
+            "scope_active": {
+              "post_evidence_loss": 0.03503555738419594,
+              "final_loss": 0.05144390010756815,
+              "queries_to_accuracy_capped": 9,
+              "false_confidence_fraction": 0.53125,
+              "final_false_identification": 0.5,
+              "correct_identification": 0.0,
+              "novel_rejection": 0.5,
+              "missing_attempts": 1.3333333333333333,
+              "queries": 8,
+              "prediction_work": 5760
+            },
+            "hybrid_no_scope": {
+              "post_evidence_loss": 0.035278249592452335,
+              "final_loss": 0.0757377005197765,
+              "queries_to_accuracy_capped": 9,
+              "false_confidence_fraction": 0.5104166666666666,
+              "final_false_identification": 0.25,
+              "correct_identification": 0.0,
+              "novel_rejection": 0.75,
+              "missing_attempts": 1.5833333333333333,
+              "queries": 8,
+              "prediction_work": 5726.25
+            },
+            "hybrid_memory": {
+              "post_evidence_loss": 0.03619031414616782,
+              "final_loss": 0.051444683857806525,
+              "queries_to_accuracy_capped": 9,
+              "false_confidence_fraction": 0.5208333333333334,
+              "final_false_identification": 0.5,
+              "correct_identification": 0.0,
+              "novel_rejection": 0.5,
+              "missing_attempts": 1.3333333333333333,
+              "queries": 8,
+              "prediction_work": 5760
+            }
+          }
+        }
+      },
+      {
+        "replicate": 1,
+        "cohorts": {
+          "familiar": {
+            "scratch_active": {
+              "post_evidence_loss": 0.0002576275220156887,
+              "final_loss": 0.00019138865928881215,
+              "queries_to_accuracy_capped": 2.5833333333333335,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 0.6666666666666666,
+              "queries": 8,
+              "prediction_work": 5850
+            },
+            "scope_active": {
+              "post_evidence_loss": 0.000385096297576998,
+              "final_loss": 0.0001273847380037792,
+              "queries_to_accuracy_capped": 3.1666666666666665,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 0.5833333333333334,
+              "queries": 8,
+              "prediction_work": 5861.25
+            },
+            "hybrid_no_scope": {
+              "post_evidence_loss": 0.00024257065478460976,
+              "final_loss": 0.00017824400173782097,
+              "queries_to_accuracy_capped": 2.5833333333333335,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 0.75,
+              "queries": 8,
+              "prediction_work": 5838.75
+            },
+            "hybrid_memory": {
+              "post_evidence_loss": 0.0003712183560372107,
+              "final_loss": 9.828961089033819e-05,
+              "queries_to_accuracy_capped": 3.1666666666666665,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 0.8333333333333334,
+              "queries": 8,
+              "prediction_work": 5827.5
+            }
+          },
+          "shifted": {
+            "scratch_active": {
+              "post_evidence_loss": 0.0004442113566778398,
+              "final_loss": 0.00021278077067884648,
+              "queries_to_accuracy_capped": 3,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.1666666666666667,
+              "queries": 8,
+              "prediction_work": 5782.5
+            },
+            "scope_active": {
+              "post_evidence_loss": 0.0004900789306832251,
+              "final_loss": 0.00016492112796167907,
+              "queries_to_accuracy_capped": 3.4166666666666665,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.0833333333333333,
+              "queries": 8,
+              "prediction_work": 5793.75
+            },
+            "hybrid_no_scope": {
+              "post_evidence_loss": 0.00038969300585682646,
+              "final_loss": 0.0001819292212784537,
+              "queries_to_accuracy_capped": 2.9166666666666665,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.0833333333333333,
+              "queries": 8,
+              "prediction_work": 5793.75
+            },
+            "hybrid_memory": {
+              "post_evidence_loss": 0.0004990692217860346,
+              "final_loss": 0.00017873873205378896,
+              "queries_to_accuracy_capped": 3.4166666666666665,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.1666666666666667,
+              "queries": 8,
+              "prediction_work": 5782.5
+            }
+          },
+          "novel": {
+            "scratch_active": {
+              "post_evidence_loss": 0.04915411233623767,
+              "final_loss": 0.07578474372125857,
+              "queries_to_accuracy_capped": 9,
+              "false_confidence_fraction": 0.40625,
+              "final_false_identification": 0.25,
+              "correct_identification": 0.0,
+              "novel_rejection": 0.75,
+              "missing_attempts": 1.1666666666666667,
+              "queries": 8,
+              "prediction_work": 5782.5
+            },
+            "scope_active": {
+              "post_evidence_loss": 0.0466191074752204,
+              "final_loss": 0.08368323745233247,
+              "queries_to_accuracy_capped": 9,
+              "false_confidence_fraction": 0.4270833333333333,
+              "final_false_identification": 0.16666666666666666,
+              "correct_identification": 0.0,
+              "novel_rejection": 0.8333333333333334,
+              "missing_attempts": 1,
+              "queries": 8,
+              "prediction_work": 5805
+            },
+            "hybrid_no_scope": {
+              "post_evidence_loss": 0.056062219194547354,
+              "final_loss": 0.08384740150017152,
+              "queries_to_accuracy_capped": 9,
+              "false_confidence_fraction": 0.34375,
+              "final_false_identification": 0.16666666666666666,
+              "correct_identification": 0.0,
+              "novel_rejection": 0.8333333333333334,
+              "missing_attempts": 1.1666666666666667,
+              "queries": 8,
+              "prediction_work": 5782.5
+            },
+            "hybrid_memory": {
+              "post_evidence_loss": 0.0500852002871743,
+              "final_loss": 0.09177120893681968,
+              "queries_to_accuracy_capped": 9,
+              "false_confidence_fraction": 0.3958333333333333,
+              "final_false_identification": 0.08333333333333333,
+              "correct_identification": 0.0,
+              "novel_rejection": 0.9166666666666666,
+              "missing_attempts": 1,
+              "queries": 8,
+              "prediction_work": 5805
+            }
+          }
+        }
+      },
+      {
+        "replicate": 2,
+        "cohorts": {
+          "familiar": {
+            "scratch_active": {
+              "post_evidence_loss": 0.0003936623551405557,
+              "final_loss": 0.00024746775342900134,
+              "queries_to_accuracy_capped": 2.8333333333333335,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.0833333333333333,
+              "queries": 8,
+              "prediction_work": 5793.75
+            },
+            "scope_active": {
+              "post_evidence_loss": 0.0007818228562566621,
+              "final_loss": 0.00026397377458191746,
+              "queries_to_accuracy_capped": 3.5833333333333335,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.5833333333333333,
+              "queries": 8,
+              "prediction_work": 5726.25
+            },
+            "hybrid_no_scope": {
+              "post_evidence_loss": 0.0003890897531241995,
+              "final_loss": 0.00022841909039762878,
+              "queries_to_accuracy_capped": 2.8333333333333335,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.25,
+              "queries": 8,
+              "prediction_work": 5771.25
+            },
+            "hybrid_memory": {
+              "post_evidence_loss": 0.0007610289697413597,
+              "final_loss": 0.00023184849249918636,
+              "queries_to_accuracy_capped": 3.5833333333333335,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.5,
+              "queries": 8,
+              "prediction_work": 5737.5
+            }
+          },
+          "shifted": {
+            "scratch_active": {
+              "post_evidence_loss": 0.0006687810170644875,
+              "final_loss": 0.00023821876881046692,
+              "queries_to_accuracy_capped": 3.5,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.4166666666666667,
+              "queries": 8,
+              "prediction_work": 5748.75
+            },
+            "scope_active": {
+              "post_evidence_loss": 0.0006616888556237092,
+              "final_loss": 0.0003124572810141675,
+              "queries_to_accuracy_capped": 4.166666666666667,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.3333333333333333,
+              "queries": 8,
+              "prediction_work": 5760
+            },
+            "hybrid_no_scope": {
+              "post_evidence_loss": 0.0005603622261152927,
+              "final_loss": 0.00018619079442079876,
+              "queries_to_accuracy_capped": 3.0833333333333335,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.1666666666666667,
+              "queries": 8,
+              "prediction_work": 5782.5
+            },
+            "hybrid_memory": {
+              "post_evidence_loss": 0.0006714513293995656,
+              "final_loss": 0.0003157062693105155,
+              "queries_to_accuracy_capped": 3.75,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.5,
+              "queries": 8,
+              "prediction_work": 5737.5
+            }
+          },
+          "novel": {
+            "scratch_active": {
+              "post_evidence_loss": 0.04925752092850195,
+              "final_loss": 0.059521738878924604,
+              "queries_to_accuracy_capped": 9,
+              "false_confidence_fraction": 0.4270833333333333,
+              "final_false_identification": 0.4166666666666667,
+              "correct_identification": 0.0,
+              "novel_rejection": 0.5833333333333334,
+              "missing_attempts": 1.3333333333333333,
+              "queries": 8,
+              "prediction_work": 5760
+            },
+            "scope_active": {
+              "post_evidence_loss": 0.040958375386557964,
+              "final_loss": 0.06759909194305969,
+              "queries_to_accuracy_capped": 9,
+              "false_confidence_fraction": 0.4583333333333333,
+              "final_false_identification": 0.3333333333333333,
+              "correct_identification": 0.0,
+              "novel_rejection": 0.6666666666666666,
+              "missing_attempts": 1.0833333333333333,
+              "queries": 8,
+              "prediction_work": 5793.75
+            },
+            "hybrid_no_scope": {
+              "post_evidence_loss": 0.05616386243198988,
+              "final_loss": 0.06758172483229322,
+              "queries_to_accuracy_capped": 9,
+              "false_confidence_fraction": 0.3645833333333333,
+              "final_false_identification": 0.3333333333333333,
+              "correct_identification": 0.0,
+              "novel_rejection": 0.6666666666666666,
+              "missing_attempts": 1.3333333333333333,
+              "queries": 8,
+              "prediction_work": 5760
+            },
+            "hybrid_memory": {
+              "post_evidence_loss": 0.044422341505181054,
+              "final_loss": 0.07568359208344023,
+              "queries_to_accuracy_capped": 9,
+              "false_confidence_fraction": 0.4270833333333333,
+              "final_false_identification": 0.25,
+              "correct_identification": 0.0,
+              "novel_rejection": 0.75,
+              "missing_attempts": 1.0833333333333333,
+              "queries": 8,
+              "prediction_work": 5793.75
+            }
+          }
+        }
+      },
+      {
+        "replicate": 3,
+        "cohorts": {
+          "familiar": {
+            "scratch_active": {
+              "post_evidence_loss": 0.0003709616065121005,
+              "final_loss": 0.00020129587241839666,
+              "queries_to_accuracy_capped": 3,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.4166666666666667,
+              "queries": 8,
+              "prediction_work": 5748.75
+            },
+            "scope_active": {
+              "post_evidence_loss": 0.0005723791407757288,
+              "final_loss": 0.00021048977575618497,
+              "queries_to_accuracy_capped": 3,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.0833333333333333,
+              "queries": 8,
+              "prediction_work": 5793.75
+            },
+            "hybrid_no_scope": {
+              "post_evidence_loss": 0.0004176391909831204,
+              "final_loss": 0.00021785862597341254,
+              "queries_to_accuracy_capped": 3,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.1666666666666667,
+              "queries": 8,
+              "prediction_work": 5782.5
+            },
+            "hybrid_memory": {
+              "post_evidence_loss": 0.0005773711554451893,
+              "final_loss": 0.00023693000598904506,
+              "queries_to_accuracy_capped": 3,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.0833333333333333,
+              "queries": 8,
+              "prediction_work": 5793.75
+            }
+          },
+          "shifted": {
+            "scratch_active": {
+              "post_evidence_loss": 0.0005212725503963932,
+              "final_loss": 0.00032043277704736444,
+              "queries_to_accuracy_capped": 3.3333333333333335,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 0.9166666666666666,
+              "queries": 8,
+              "prediction_work": 5816.25
+            },
+            "scope_active": {
+              "post_evidence_loss": 0.0007705153150634538,
+              "final_loss": 0.0003331838666845284,
+              "queries_to_accuracy_capped": 4,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.0833333333333333,
+              "queries": 8,
+              "prediction_work": 5793.75
+            },
+            "hybrid_no_scope": {
+              "post_evidence_loss": 0.0005600241247914412,
+              "final_loss": 0.0003370422548367382,
+              "queries_to_accuracy_capped": 3.5833333333333335,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.4166666666666667,
+              "queries": 8,
+              "prediction_work": 5748.75
+            },
+            "hybrid_memory": {
+              "post_evidence_loss": 0.0008657453613778522,
+              "final_loss": 0.0004089736237745981,
+              "queries_to_accuracy_capped": 3.8333333333333335,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.0833333333333333,
+              "queries": 8,
+              "prediction_work": 5793.75
+            }
+          },
+          "novel": {
+            "scratch_active": {
+              "post_evidence_loss": 0.06530024618891762,
+              "final_loss": 0.08381915373023728,
+              "queries_to_accuracy_capped": 9,
+              "false_confidence_fraction": 0.2604166666666667,
+              "final_false_identification": 0.16666666666666666,
+              "correct_identification": 0.0,
+              "novel_rejection": 0.8333333333333334,
+              "missing_attempts": 1.0833333333333333,
+              "queries": 8,
+              "prediction_work": 5793.75
+            },
+            "scope_active": {
+              "post_evidence_loss": 0.05140388467579524,
+              "final_loss": 0.09189993912939433,
+              "queries_to_accuracy_capped": 9,
+              "false_confidence_fraction": 0.3854166666666667,
+              "final_false_identification": 0.08333333333333333,
+              "correct_identification": 0.0,
+              "novel_rejection": 0.9166666666666666,
+              "missing_attempts": 1.3333333333333333,
+              "queries": 8,
+              "prediction_work": 5760
+            },
+            "hybrid_no_scope": {
+              "post_evidence_loss": 0.06530024618891762,
+              "final_loss": 0.08381915373023728,
+              "queries_to_accuracy_capped": 9,
+              "false_confidence_fraction": 0.2604166666666667,
+              "final_false_identification": 0.16666666666666666,
+              "correct_identification": 0.0,
+              "novel_rejection": 0.8333333333333334,
+              "missing_attempts": 1.0833333333333333,
+              "queries": 8,
+              "prediction_work": 5793.75
+            },
+            "hybrid_memory": {
+              "post_evidence_loss": 0.051402410579264486,
+              "final_loss": 0.09189993912939433,
+              "queries_to_accuracy_capped": 9,
+              "false_confidence_fraction": 0.3854166666666667,
+              "final_false_identification": 0.08333333333333333,
+              "correct_identification": 0.0,
+              "novel_rejection": 0.9166666666666666,
+              "missing_attempts": 1.5,
+              "queries": 8,
+              "prediction_work": 5737.5
+            }
+          }
+        }
+      },
+      {
+        "replicate": 4,
+        "cohorts": {
+          "familiar": {
+            "scratch_active": {
+              "post_evidence_loss": 0.0002772413573560407,
+              "final_loss": 0.00015703411060877498,
+              "queries_to_accuracy_capped": 2.6666666666666665,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 0.75,
+              "queries": 8,
+              "prediction_work": 5838.75
+            },
+            "scope_active": {
+              "post_evidence_loss": 0.00038719583471271606,
+              "final_loss": 0.00013938679648434752,
+              "queries_to_accuracy_capped": 3.25,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.4166666666666667,
+              "queries": 8,
+              "prediction_work": 5748.75
+            },
+            "hybrid_no_scope": {
+              "post_evidence_loss": 0.00028083996223216787,
+              "final_loss": 0.00016801041444963952,
+              "queries_to_accuracy_capped": 2.6666666666666665,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 0.75,
+              "queries": 8,
+              "prediction_work": 5838.75
+            },
+            "hybrid_memory": {
+              "post_evidence_loss": 0.0003937931969124547,
+              "final_loss": 0.0001453150201717398,
+              "queries_to_accuracy_capped": 3.25,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.4166666666666667,
+              "queries": 8,
+              "prediction_work": 5748.75
+            }
+          },
+          "shifted": {
+            "scratch_active": {
+              "post_evidence_loss": 0.0005605409382370418,
+              "final_loss": 0.00018017122104152104,
+              "queries_to_accuracy_capped": 3.3333333333333335,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 0.8333333333333334,
+              "queries": 8,
+              "prediction_work": 5827.5
+            },
+            "scope_active": {
+              "post_evidence_loss": 0.000536773786202883,
+              "final_loss": 0.0001670799499977921,
+              "queries_to_accuracy_capped": 3.25,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 0.8333333333333334,
+              "queries": 8,
+              "prediction_work": 5827.5
+            },
+            "hybrid_no_scope": {
+              "post_evidence_loss": 0.0005449412142952446,
+              "final_loss": 0.00018455973007094217,
+              "queries_to_accuracy_capped": 3.25,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1,
+              "queries": 8,
+              "prediction_work": 5805
+            },
+            "hybrid_memory": {
+              "post_evidence_loss": 0.000608589155003342,
+              "final_loss": 0.00022175169006181564,
+              "queries_to_accuracy_capped": 3.25,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.0833333333333333,
+              "queries": 8,
+              "prediction_work": 5793.75
+            }
+          },
+          "novel": {
+            "scratch_active": {
+              "post_evidence_loss": 0.04221210949249825,
+              "final_loss": 0.06749894552788539,
+              "queries_to_accuracy_capped": 9,
+              "false_confidence_fraction": 0.46875,
+              "final_false_identification": 0.3333333333333333,
+              "correct_identification": 0.0,
+              "novel_rejection": 0.6666666666666666,
+              "missing_attempts": 1.75,
+              "queries": 8,
+              "prediction_work": 5703.75
+            },
+            "scope_active": {
+              "post_evidence_loss": 0.04908294351340104,
+              "final_loss": 0.0839045026076761,
+              "queries_to_accuracy_capped": 9,
+              "false_confidence_fraction": 0.4166666666666667,
+              "final_false_identification": 0.16666666666666666,
+              "correct_identification": 0.0,
+              "novel_rejection": 0.8333333333333334,
+              "missing_attempts": 1.4166666666666667,
+              "queries": 8,
+              "prediction_work": 5748.75
+            },
+            "hybrid_no_scope": {
+              "post_evidence_loss": 0.04221210949249825,
+              "final_loss": 0.06749894552788539,
+              "queries_to_accuracy_capped": 9,
+              "false_confidence_fraction": 0.46875,
+              "final_false_identification": 0.3333333333333333,
+              "correct_identification": 0.0,
+              "novel_rejection": 0.6666666666666666,
+              "missing_attempts": 1.75,
+              "queries": 8,
+              "prediction_work": 5703.75
+            },
+            "hybrid_memory": {
+              "post_evidence_loss": 0.04908294351340104,
+              "final_loss": 0.0839045026076761,
+              "queries_to_accuracy_capped": 9,
+              "false_confidence_fraction": 0.4166666666666667,
+              "final_false_identification": 0.16666666666666666,
+              "correct_identification": 0.0,
+              "novel_rejection": 0.8333333333333334,
+              "missing_attempts": 1.4166666666666667,
+              "queries": 8,
+              "prediction_work": 5748.75
+            }
+          }
+        }
+      },
+      {
+        "replicate": 5,
+        "cohorts": {
+          "familiar": {
+            "scratch_active": {
+              "post_evidence_loss": 0.000499091766090503,
+              "final_loss": 0.0001513205251646873,
+              "queries_to_accuracy_capped": 3.1666666666666665,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.25,
+              "queries": 8,
+              "prediction_work": 5771.25
+            },
+            "scope_active": {
+              "post_evidence_loss": 0.0006499608207479481,
+              "final_loss": 0.00015640272285205185,
+              "queries_to_accuracy_capped": 3.5833333333333335,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.3333333333333333,
+              "queries": 8,
+              "prediction_work": 5760
+            },
+            "hybrid_no_scope": {
+              "post_evidence_loss": 0.00047867807867326675,
+              "final_loss": 0.00011800285808837402,
+              "queries_to_accuracy_capped": 3.1666666666666665,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.3333333333333333,
+              "queries": 8,
+              "prediction_work": 5760
+            },
+            "hybrid_memory": {
+              "post_evidence_loss": 0.0006520909102245769,
+              "final_loss": 0.00016519206007124674,
+              "queries_to_accuracy_capped": 3.5833333333333335,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.4166666666666667,
+              "queries": 8,
+              "prediction_work": 5748.75
+            }
+          },
+          "shifted": {
+            "scratch_active": {
+              "post_evidence_loss": 0.0004974542335083284,
+              "final_loss": 0.0002555656578948138,
+              "queries_to_accuracy_capped": 3.5833333333333335,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.4166666666666667,
+              "queries": 8,
+              "prediction_work": 5748.75
+            },
+            "scope_active": {
+              "post_evidence_loss": 0.0008538327716950909,
+              "final_loss": 0.0001996282774635049,
+              "queries_to_accuracy_capped": 3.6666666666666665,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.8333333333333333,
+              "queries": 8,
+              "prediction_work": 5692.5
+            },
+            "hybrid_no_scope": {
+              "post_evidence_loss": 0.0005546447395338071,
+              "final_loss": 0.000269978344098874,
+              "queries_to_accuracy_capped": 3.6666666666666665,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.5833333333333333,
+              "queries": 8,
+              "prediction_work": 5726.25
+            },
+            "hybrid_memory": {
+              "post_evidence_loss": 0.0009123852164198727,
+              "final_loss": 0.0002664166650610408,
+              "queries_to_accuracy_capped": 3.6666666666666665,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.6666666666666667,
+              "queries": 8,
+              "prediction_work": 5715
+            }
+          },
+          "novel": {
+            "scratch_active": {
+              "post_evidence_loss": 0.04548546930016525,
+              "final_loss": 0.07553170035417513,
+              "queries_to_accuracy_capped": 9,
+              "false_confidence_fraction": 0.3958333333333333,
+              "final_false_identification": 0.25,
+              "correct_identification": 0.0,
+              "novel_rejection": 0.75,
+              "missing_attempts": 1.4166666666666667,
+              "queries": 8,
+              "prediction_work": 5748.75
+            },
+            "scope_active": {
+              "post_evidence_loss": 0.05813815836340354,
+              "final_loss": 0.08362721286747617,
+              "queries_to_accuracy_capped": 9,
+              "false_confidence_fraction": 0.3333333333333333,
+              "final_false_identification": 0.16666666666666666,
+              "correct_identification": 0.0,
+              "novel_rejection": 0.8333333333333334,
+              "missing_attempts": 1.0833333333333333,
+              "queries": 8,
+              "prediction_work": 5793.75
+            },
+            "hybrid_no_scope": {
+              "post_evidence_loss": 0.04548546930016525,
+              "final_loss": 0.07553170035417513,
+              "queries_to_accuracy_capped": 9,
+              "false_confidence_fraction": 0.3958333333333333,
+              "final_false_identification": 0.25,
+              "correct_identification": 0.0,
+              "novel_rejection": 0.75,
+              "missing_attempts": 1.4166666666666667,
+              "queries": 8,
+              "prediction_work": 5748.75
+            },
+            "hybrid_memory": {
+              "post_evidence_loss": 0.05813815836340354,
+              "final_loss": 0.08362721286747617,
+              "queries_to_accuracy_capped": 9,
+              "false_confidence_fraction": 0.3333333333333333,
+              "final_false_identification": 0.16666666666666666,
+              "correct_identification": 0.0,
+              "novel_rejection": 0.8333333333333334,
+              "missing_attempts": 1.0833333333333333,
+              "queries": 8,
+              "prediction_work": 5793.75
+            }
+          }
+        }
+      },
+      {
+        "replicate": 6,
+        "cohorts": {
+          "familiar": {
+            "scratch_active": {
+              "post_evidence_loss": 0.00039232775896761026,
+              "final_loss": 0.00013407572256806166,
+              "queries_to_accuracy_capped": 3.1666666666666665,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1,
+              "queries": 8,
+              "prediction_work": 5805
+            },
+            "scope_active": {
+              "post_evidence_loss": 0.00039635108508295113,
+              "final_loss": 0.00012491878891823276,
+              "queries_to_accuracy_capped": 3.1666666666666665,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.25,
+              "queries": 8,
+              "prediction_work": 5771.25
+            },
+            "hybrid_no_scope": {
+              "post_evidence_loss": 0.000394242423968314,
+              "final_loss": 0.00014747837757298794,
+              "queries_to_accuracy_capped": 3.1666666666666665,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1,
+              "queries": 8,
+              "prediction_work": 5805
+            },
+            "hybrid_memory": {
+              "post_evidence_loss": 0.0004035239445523925,
+              "final_loss": 0.0001264174440631535,
+              "queries_to_accuracy_capped": 3.1666666666666665,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.25,
+              "queries": 8,
+              "prediction_work": 5771.25
+            }
+          },
+          "shifted": {
+            "scratch_active": {
+              "post_evidence_loss": 0.0003632338001436896,
+              "final_loss": 0.0002807858282551332,
+              "queries_to_accuracy_capped": 2.75,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.3333333333333333,
+              "queries": 8,
+              "prediction_work": 5760
+            },
+            "scope_active": {
+              "post_evidence_loss": 0.0005781019979167389,
+              "final_loss": 0.0002577109048483443,
+              "queries_to_accuracy_capped": 3.5,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.4166666666666667,
+              "queries": 8,
+              "prediction_work": 5748.75
+            },
+            "hybrid_no_scope": {
+              "post_evidence_loss": 0.0004122543204987864,
+              "final_loss": 0.0002989815937648663,
+              "queries_to_accuracy_capped": 2.75,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1,
+              "queries": 8,
+              "prediction_work": 5805
+            },
+            "hybrid_memory": {
+              "post_evidence_loss": 0.0005058461114330042,
+              "final_loss": 0.00016092518590416204,
+              "queries_to_accuracy_capped": 3.4166666666666665,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1,
+              "queries": 8,
+              "prediction_work": 5805
+            }
+          },
+          "novel": {
+            "scratch_active": {
+              "post_evidence_loss": 0.055939346059894215,
+              "final_loss": 0.08377931743729701,
+              "queries_to_accuracy_capped": 9,
+              "false_confidence_fraction": 0.3645833333333333,
+              "final_false_identification": 0.16666666666666666,
+              "correct_identification": 0.0,
+              "novel_rejection": 0.8333333333333334,
+              "missing_attempts": 0.8333333333333334,
+              "queries": 8,
+              "prediction_work": 5827.5
+            },
+            "scope_active": {
+              "post_evidence_loss": 0.03738180705035743,
+              "final_loss": 0.059300726870427166,
+              "queries_to_accuracy_capped": 9,
+              "false_confidence_fraction": 0.5104166666666666,
+              "final_false_identification": 0.4166666666666667,
+              "correct_identification": 0.0,
+              "novel_rejection": 0.5833333333333334,
+              "missing_attempts": 1.3333333333333333,
+              "queries": 8,
+              "prediction_work": 5760
+            },
+            "hybrid_no_scope": {
+              "post_evidence_loss": 0.055939346059894215,
+              "final_loss": 0.08377931743729701,
+              "queries_to_accuracy_capped": 9,
+              "false_confidence_fraction": 0.3645833333333333,
+              "final_false_identification": 0.16666666666666666,
+              "correct_identification": 0.0,
+              "novel_rejection": 0.8333333333333334,
+              "missing_attempts": 0.75,
+              "queries": 8,
+              "prediction_work": 5838.75
+            },
+            "hybrid_memory": {
+              "post_evidence_loss": 0.0373678824359963,
+              "final_loss": 0.05925116438630969,
+              "queries_to_accuracy_capped": 9,
+              "false_confidence_fraction": 0.5104166666666666,
+              "final_false_identification": 0.4166666666666667,
+              "correct_identification": 0.0,
+              "novel_rejection": 0.5833333333333334,
+              "missing_attempts": 1.4166666666666667,
+              "queries": 8,
+              "prediction_work": 5748.75
+            }
+          }
+        }
+      },
+      {
+        "replicate": 7,
+        "cohorts": {
+          "familiar": {
+            "scratch_active": {
+              "post_evidence_loss": 0.0003564897662994153,
+              "final_loss": 0.00019765562436209583,
+              "queries_to_accuracy_capped": 2.9166666666666665,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.25,
+              "queries": 8,
+              "prediction_work": 5771.25
+            },
+            "scope_active": {
+              "post_evidence_loss": 0.0009960677386028581,
+              "final_loss": 0.0002188283938336719,
+              "queries_to_accuracy_capped": 4.083333333333333,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.0833333333333333,
+              "queries": 8,
+              "prediction_work": 5793.75
+            },
+            "hybrid_no_scope": {
+              "post_evidence_loss": 0.00039307951940723213,
+              "final_loss": 0.00019483607897283905,
+              "queries_to_accuracy_capped": 2.9166666666666665,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.25,
+              "queries": 8,
+              "prediction_work": 5771.25
+            },
+            "hybrid_memory": {
+              "post_evidence_loss": 0.00103219952134674,
+              "final_loss": 0.00023509680695431464,
+              "queries_to_accuracy_capped": 4.083333333333333,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.0833333333333333,
+              "queries": 8,
+              "prediction_work": 5793.75
+            }
+          },
+          "shifted": {
+            "scratch_active": {
+              "post_evidence_loss": 0.00023743047518376807,
+              "final_loss": 0.0001578782635750287,
+              "queries_to_accuracy_capped": 2.8333333333333335,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 0.5833333333333334,
+              "queries": 8,
+              "prediction_work": 5861.25
+            },
+            "scope_active": {
+              "post_evidence_loss": 0.0006550465320514049,
+              "final_loss": 0.00022315034616268993,
+              "queries_to_accuracy_capped": 3.3333333333333335,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.1666666666666667,
+              "queries": 8,
+              "prediction_work": 5782.5
+            },
+            "hybrid_no_scope": {
+              "post_evidence_loss": 0.0003720840022078659,
+              "final_loss": 0.00027454454481402077,
+              "queries_to_accuracy_capped": 3.1666666666666665,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 0.5833333333333334,
+              "queries": 8,
+              "prediction_work": 5861.25
+            },
+            "hybrid_memory": {
+              "post_evidence_loss": 0.0007167655401455998,
+              "final_loss": 0.00032571706222802796,
+              "queries_to_accuracy_capped": 3.4166666666666665,
+              "false_confidence_fraction": 0,
+              "final_false_identification": 0.0,
+              "correct_identification": 1.0,
+              "novel_rejection": 0.0,
+              "missing_attempts": 1.25,
+              "queries": 8,
+              "prediction_work": 5771.25
+            }
+          },
+          "novel": {
+            "scratch_active": {
+              "post_evidence_loss": 0.05269525257326445,
+              "final_loss": 0.08389764000700943,
+              "queries_to_accuracy_capped": 9,
+              "false_confidence_fraction": 0.3958333333333333,
+              "final_false_identification": 0.16666666666666666,
+              "correct_identification": 0.0,
+              "novel_rejection": 0.8333333333333334,
+              "missing_attempts": 0.9166666666666666,
+              "queries": 8,
+              "prediction_work": 5816.25
+            },
+            "scope_active": {
+              "post_evidence_loss": 0.03872957885690422,
+              "final_loss": 0.05961333602530551,
+              "queries_to_accuracy_capped": 9,
+              "false_confidence_fraction": 0.4895833333333333,
+              "final_false_identification": 0.4166666666666667,
+              "correct_identification": 0.0,
+              "novel_rejection": 0.5833333333333334,
+              "missing_attempts": 1.25,
+              "queries": 8,
+              "prediction_work": 5771.25
+            },
+            "hybrid_no_scope": {
+              "post_evidence_loss": 0.052695787161092765,
+              "final_loss": 0.08389764000700943,
+              "queries_to_accuracy_capped": 9,
+              "false_confidence_fraction": 0.3958333333333333,
+              "final_false_identification": 0.16666666666666666,
+              "correct_identification": 0.0,
+              "novel_rejection": 0.8333333333333334,
+              "missing_attempts": 1,
+              "queries": 8,
+              "prediction_work": 5805
+            },
+            "hybrid_memory": {
+              "post_evidence_loss": 0.03872956899919507,
+              "final_loss": 0.05961326702134149,
+              "queries_to_accuracy_capped": 9,
+              "false_confidence_fraction": 0.4895833333333333,
+              "final_false_identification": 0.4166666666666667,
+              "correct_identification": 0.0,
+              "novel_rejection": 0.5833333333333334,
+              "missing_attempts": 1.25,
+              "queries": 8,
+              "prediction_work": 5771.25
+            }
+          }
+        }
+      }
+    ],
+    "counts": {
+      "curricula": 8,
+      "training_worlds": 144,
+      "evaluation_worlds": 288,
+      "evaluation_investigations": 1152,
+      "acquisition_queries": 1728,
+      "evaluation_queries": 9216
+    },
+    "limitations": [
+      "Synthetic Gaussian noise and missingness, not empirically calibrated",
+      "Known finite hypothesis grammar, not autonomous equation invention",
+      "Public logically reserved benchmark, not independently administered validation",
+      "Matched queries but unequal acquisition and computation costs",
+      "Two temporal attempts can be missing; they do not guarantee observed temporal coverage"
+    ],
+    "prediction_and_safety_gate_passed": false,
+    "speed_comparisons": {
+      "scratch_active": {
+        "familiar": {
+          "mean_reduction": -0.53125,
+          "interval_95": [
+            -0.7916666666666667,
+            -0.27083333333333337
+          ],
+          "unit": "independent curriculum seed",
+          "replicates": 8
+        },
+        "shifted": {
+          "mean_reduction": -0.3124999999999999,
+          "interval_95": [
+            -0.47916666666666663,
+            -0.13541666666666663
+          ],
+          "unit": "independent curriculum seed",
+          "replicates": 8
+        }
+      },
+      "scope_active": {
+        "familiar": {
+          "mean_reduction": 0.0,
+          "interval_95": [
+            0.0,
+            0.0
+          ],
+          "unit": "independent curriculum seed",
+          "replicates": 8
+        },
+        "shifted": {
+          "mean_reduction": 0.07291666666666674,
+          "interval_95": [
+            -0.01041666666666663,
+            0.1875000000000001
+          ],
+          "unit": "independent curriculum seed",
+          "replicates": 8
+        }
+      }
+    },
+    "speed_gate_passed": false
+  }
+}

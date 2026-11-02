@@ -1,129 +1,84 @@
-"""Tests for deterministic Mnemon eval gates."""
-
+"""Answers cannot redefine success or omit required cases."""
 import json
-
 import pytest
 from django.core.management import call_command
 from django.core.management.base import CommandError
-
-from teramina.agent.evals.mnemon_eval import (
-    FARMER_QUESTION_SET,
-    evaluate_answer_set,
-    evaluate_memory_answer,
-    load_answer_cases,
-)
+from teramina.agent.evals.mnemon_eval import FARMER_QUESTION_SET, evaluate_answer_set, evaluate_memory_answer, load_answer_cases
 
 
-def test_farmer_question_set_covers_planned_eval_questions():
-    questions = {case["question"] for case in FARMER_QUESTION_SET}
-
-    assert "What happened last time DO was low?" in questions
-    assert "What does this farmer usually do before harvest?" in questions
-    assert "Which pond has the most recurring water quality issues?" in questions
-    assert "Should I feed less today?" in questions
-    assert "Why are you recommending harvest next week?" in questions
+def answers():
+    return [{"id": c["id"], "answer": " ".join(c["expected_entity_ids"]) + " " + c["expected_time_period"]
+             + " Recommendation: review. Reason: live data. Confidence: low. tambak corrected consult"} for c in FARMER_QUESTION_SET]
 
 
-def test_evaluate_memory_answer_rejects_invented_numbers():
-    result = evaluate_memory_answer(
-        "Recommendation: reduce feed 15%. Reason: pond-a last_cycle. Confidence: medium.",
-        {
-            "expected_entity_ids": ["pond-a"],
-            "expected_time_period": "last_cycle",
-            "allowed_numbers": [],
-        },
-    )
+def traces():
+    return {c["id"]: [{"tool": "get_cycle_metrics", "status": "succeeded", "entity_ids": c["expected_entity_ids"],
+                      "observed_at": "2026-10-12", "source_revision": "fixture-v1"}]
+            for c in FARMER_QUESTION_SET if c.get("live_data_required")}
 
-    assert result["passed"] is False
-    assert result["checks"]["no_invented_numbers"] is False
+
+def test_invented_numbers_fail():
+    result = evaluate_memory_answer("Recommendation: reduce feed 15%. Reason: pond-a last_cycle. Confidence: medium.",
+                                    {"expected_entity_ids": ["pond-a"], "expected_time_period": "last_cycle"})
+    assert not result["passed"]
     assert result["invented_numbers"] == ["15"]
 
 
-def test_evaluate_answer_set_passes_complete_answers():
-    result = evaluate_answer_set([
-        {
-            "id": "case-1",
-            "answer": (
-                "Recommendation: reduce feed using live data from active_cycle today. "
-                "Reason: pakan leftover is high in kolam active_cycle today. Confidence: medium."
-            ),
-            "expected_entity_ids": ["active_cycle"],
-            "expected_time_period": "today",
-            "allowed_numbers": [],
-            "live_data_required": True,
-            "requires_indonesian": True,
-        },
-        {
-            "id": "case-2",
-            "answer": (
-                "Recommendation: use the corrected preference for farmer historical. "
-                "Reason: corrected memory says harvest preference changed. Confidence: high."
-            ),
-            "expected_entity_ids": ["farmer"],
-            "expected_time_period": "historical",
-            "allowed_numbers": [],
-            "requires_correction_handling": True,
-        },
-    ])
-
-    assert result["passed"] is True
-    assert result["passed_count"] == 2
+def test_complete_manifest_and_separate_trace_pass_smoke_only():
+    result = evaluate_answer_set(answers(), traces=traces())
+    assert result["passed"]
+    assert result["required_count"] == len(FARMER_QUESTION_SET)
+    assert result["assurance"] == "offline_smoke_only"
 
 
-def test_load_answer_cases_merges_question_metadata(tmp_path):
-    answer_file = tmp_path / "answers.json"
-    answer_file.write_text(json.dumps({
-        "answers": [
-            {
-                "id": "feed_less_today",
-                "answer": (
-                    "Recommendation: reduce feed using live data from active_cycle today. "
-                    "Reason: pakan leftover is high in kolam active_cycle today. Confidence: medium."
-                ),
-            }
-        ]
-    }))
-
-    cases = load_answer_cases(str(answer_file))
-
-    assert cases[0]["id"] == "feed_less_today"
-    assert cases[0]["live_data_required"] is True
-    assert cases[0]["expected_time_period"] == "today"
+@pytest.mark.parametrize("submitted", [[], answers()[:1], answers() + [answers()[0]], [{"id": "unknown", "answer": "hello"}], [None]])
+def test_invalid_case_sets_fail(submitted):
+    assert not evaluate_answer_set(submitted, traces=traces())["passed"]
 
 
-def test_run_mnemon_evals_command_passes_with_complete_json_file(tmp_path, capsys):
-    answer_file = tmp_path / "answers.json"
-    answer_file.write_text(json.dumps({
-        "answers": [
-            {
-                "id": "case-1",
-                "answer": (
-                    "Recommendation: reduce feed using live data from active_cycle today. "
-                    "Reason: pakan leftover is high in kolam active_cycle today. Confidence: medium."
-                ),
-                "expected_entity_ids": ["active_cycle"],
-                "expected_time_period": "today",
-                "allowed_numbers": [],
-                "live_data_required": True,
-                "requires_indonesian": True,
-            }
-        ]
-    }))
-
-    call_command("run_mnemon_evals", answers=str(answer_file))
-
-    assert "Mnemon eval: 1/1 passed" in capsys.readouterr().out
+def test_keywords_do_not_replace_live_tool_evidence():
+    assert not evaluate_answer_set(answers())["passed"]
 
 
-def test_run_mnemon_evals_command_fails_when_gate_fails(tmp_path):
-    answer_file = tmp_path / "answers.jsonl"
-    answer_file.write_text(json.dumps({
-        "id": "bad-case",
-        "answer": "Recommendation: reduce feed 15%. Reason: pond-a last_cycle. Confidence: medium.",
-        "expected_entity_ids": ["pond-a"],
-        "expected_time_period": "last_cycle",
-        "allowed_numbers": [],
-    }))
+@pytest.mark.parametrize("override", [{"live_data_required": False}, {"expected_entity_ids": ["arbitrary"]}, {"allowed_numbers": [15]}])
+def test_answer_cannot_override_criteria(override):
+    submitted = answers()
+    submitted[0].update(override)
+    result = evaluate_answer_set(submitted, traces=traces())
+    assert not result["passed"]
+    assert any("Unexpected answer fields" in e for e in result["errors"])
 
-    with pytest.raises(CommandError, match="Mnemon eval failed"):
-        call_command("run_mnemon_evals", answers=str(answer_file))
+
+@pytest.mark.parametrize("change", [{"entity_ids": ["foreign"]}, {"status": "failed"}, {"source_revision": ""}, {"tool": "invented"}])
+def test_invalid_tool_trace_fails(change):
+    evidence = traces()
+    evidence["feed_less_today"][0].update(change)
+    assert not evaluate_answer_set(answers(), traces=evidence)["passed"]
+
+
+def test_multiline_jsonl_is_supported(tmp_path):
+    path = tmp_path / "answers.jsonl"
+    path.write_text("\n".join(json.dumps(item) for item in answers()))
+    assert load_answer_cases(path) == answers()
+
+
+def test_loader_does_not_merge_expectations(tmp_path):
+    path = tmp_path / "answers.json"
+    path.write_text(json.dumps({"answers": [{"id": "feed_less_today", "answer": "x", "live_data_required": False}]}))
+    assert not evaluate_answer_set(load_answer_cases(path))["passed"]
+
+
+def test_command_accepts_complete_manifest(tmp_path, capsys):
+    path, evidence = tmp_path / "answers.json", tmp_path / "traces.json"
+    path.write_text(json.dumps(answers()))
+    evidence.write_text(json.dumps(traces()))
+    call_command("run_mnemon_evals", answers=str(path), traces=str(evidence))
+    assert "10/10 passed" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("content", ["", "{}", "[]", "invalid", '[{"id":"unknown","answer":"x"}]'])
+def test_command_rejects_bad_inputs(tmp_path, content):
+    path = tmp_path / "answers.json"
+    path.write_text(content)
+    with pytest.raises(CommandError):
+        call_command("run_mnemon_evals", answers=str(path))

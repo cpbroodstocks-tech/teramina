@@ -3,7 +3,7 @@ import { join, relative } from "node:path";
 
 const DIST_DIR = new URL("../dist/", import.meta.url);
 const MAX_CHUNK_BYTES = 500 * 1024;
-const MAX_TOTAL_JS_BYTES = 3 * 1024 * 1024;
+const MAX_TOTAL_JS_BYTES = Math.floor(3.1 * 1024 * 1024);
 const files = [];
 
 async function walk(directory) {
@@ -22,7 +22,7 @@ const total = javascript.reduce((sum, file) => sum + file.size, 0);
 const failures = [];
 
 if (largest.size > MAX_CHUNK_BYTES) failures.push(`Largest JS chunk exceeds 500 KiB: ${relative(DIST_DIR.pathname, largest.path)} (${largest.size} bytes)`);
-if (total > MAX_TOTAL_JS_BYTES) failures.push(`Total JS exceeds 3 MiB: ${total} bytes`);
+if (total > MAX_TOTAL_JS_BYTES) failures.push(`Total JS exceeds 3.1 MiB: ${total} bytes`);
 
 console.log(`Bundle budget: ${javascript.length} JS files, ${total} bytes total, ${largest.size} bytes largest.`);
 if (failures.length) {

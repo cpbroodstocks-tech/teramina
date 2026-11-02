@@ -5,6 +5,9 @@ import os
 import hashlib
 import json
 import time
+import math
+from collections import Counter
+from copy import deepcopy
 from datetime import datetime, date as date_type
 from uuid import UUID
 
@@ -250,6 +253,8 @@ def _normalize_date(val) -> str | None:
     Handles: YYYY-MM-DD, DD/MM/YYYY, MM/DD/YYYY, DD-MM-YYYY, DD-Mon-YY/YYYY, DD Month YYYY.
     Returns None if value is empty or unparseable.
     """
+    if isinstance(val, (datetime, date_type)):
+        return val.strftime("%Y-%m-%d")
     if not val:
         return None
     s = str(val).strip()
@@ -391,7 +396,7 @@ def _persist_failed_sync_log(
         return None
 
 
-def _delete_result_rows(cycle_data: CycleData | None, cycle_id: str, keys: set[str]) -> int:
+def _delete_result_rows(cycle_data: CycleData | None, cycle_id: str, keys: set[str], tab=None, spreadsheet_id=None, dry_run=False) -> int:
     if not keys:
         return 0
     if cycle_data is None:
@@ -399,13 +404,20 @@ def _delete_result_rows(cycle_data: CycleData | None, cycle_id: str, keys: set[s
     if not cycle_data or not cycle_data.result_data:
         return 0
 
-    before = len(cycle_data.result_data)
-    cycle_data.result_data = [
-        r for r in cycle_data.result_data
-        if (r.get("sheet_row_id") or str(r.get("date", ""))) not in keys
-    ]
-    deleted = before - len(cycle_data.result_data)
-    if deleted:
+    retained = []
+    deleted = 0
+    for row in deepcopy(cycle_data.result_data):
+        owner = row.get(f"{tab.lower()}_source", {}) if tab else {}
+        if owner.get("spreadsheet_id") == spreadsheet_id and owner.get("row_id") in keys:
+            deleted += 1
+            if _clear_tab_observations(row, tab):
+                retained.append(row)
+        elif (row.get("sheet_row_id") or _normalize_date(row.get("date"))) in keys:
+            raise ValueError("Ambiguous legacy row deletion: explicit tab ownership is required")
+        else:
+            retained.append(row)
+    if deleted and not dry_run:
+        cycle_data.result_data = retained
         cycle_data.last_updated = datetime.utcnow()
         cycle_data.save()
     return deleted
@@ -424,6 +436,130 @@ def _share_spreadsheet(spreadsheet_id: str, email: str) -> None:
         logger.warning("Failed to share spreadsheet %s with %s: %s", spreadsheet_id, email, exc)
 
 
+DAILY_FIELDS = (
+    "do_morning", "do_afternoon", "do_avg", "temp_morning", "temp_afternoon", "temp_avg",
+    "ph_morning", "ph_afternoon", "salinity", "nh3", "turbidity", "feed_given_kg",
+    "feed_leftover", "feed_type", "protein_content", "feeding_frequency", "notes",
+)
+TAB_OBSERVATION_FIELDS = {
+    TAB_DAILY_LOG: DAILY_FIELDS,
+    TAB_ABW_SAMPLING: ("abw_sample_count", "abw_total_weight_g", "abw", "abw_min_g", "abw_max_g", "abw_cv_pct", "sampled_by", "abw_notes"),
+    TAB_MORTALITY: ("mortality_count", "mortality_notes"),
+}
+
+
+def _clear_tab_observations(row, tab):
+    owner = row.pop(f"{tab.lower()}_source", {})
+    for field in TAB_OBSERVATION_FIELDS[tab]:
+        row.pop(field, None)
+        row.get("measurement_metadata", {}).pop(field, None)
+    if not row.get("measurement_metadata"):
+        row.pop("measurement_metadata", None)
+    if row.get("sheet_row_id") == owner.get("row_id"):
+        row.pop("sheet_row_id", None)
+    return any(key not in {"date", "doc", "source", "sheet_row_id"} for key in row)
+
+
+def _sheet_measurements(entry, fields, derived=()):
+    return {
+        field: {"is_observation": entry.get(field) is not None, "value": entry.get(field),
+                "observed_at": entry["date"] if entry.get(field) is not None else None,
+                "provenance": ("derived" if field in derived else "measured") if entry.get(field) is not None else "unknown",
+                "source": "google_sheets"}
+        for field in fields
+    }
+
+
+def _reconcile_daily_log(cycle_data, cycle_id, spreadsheet_id, entries, deletions, dry_run, collector):
+    """Reconcile only explicitly owned daily observations and aggregate feed records."""
+    rows = deepcopy(cycle_data.result_data) if cycle_data else []
+    feed_records = list(FeedRealization.objects(cycle_id=cycle_id))
+    changes = entries + deletions
+    key_counts = Counter(entry["sheet_row_id"] for entry in changes)
+    date_counts = Counter(entry["date"] for entry in entries)
+    doc_counts = Counter(entry["doc"] for entry in entries if entry.get("feed_given_kg") is not None)
+    counts = {"inserted": 0, "updated": 0, "deleted": 0, "rejected": 0}
+    feed_changes = []
+
+    for entry in changes:
+        owner = {"spreadsheet_id": spreadsheet_id, "row_id": entry["sheet_row_id"]}
+        deleting = entry in deletions
+        owned_rows = [row for row in rows if row.get("daily_log_source") == owner]
+        targets = [row for row in rows if _normalize_date(row.get("date")) == entry["date"]]
+        owned_feeds = [feed for feed in feed_records if feed.source == "google_sheets"
+                       and feed.spreadsheet_id == spreadsheet_id and feed.sheet_row_id == entry["sheet_row_id"]]
+        numeric_feed = not deleting and entry.get("feed_given_kg") is not None
+        reason = None
+        if key_counts[entry["sheet_row_id"]] > 1 or (not deleting and date_counts[entry["date"]] > 1):
+            reason = "duplicate_daily_identity"
+        elif numeric_feed and doc_counts[entry["doc"]] > 1:
+            reason = "feed_source_conflict"
+        elif len(owned_rows) > 1 or len(targets) > 1 or len(owned_feeds) > 1:
+            reason = "ambiguous_daily_source"
+        elif numeric_feed and any(feed.doc == entry["doc"] and feed not in owned_feeds for feed in feed_records):
+            reason = "feed_source_conflict"
+        elif targets and any(targets[0].get(field) is not None for field in ("do", "temperature", "feed_given")):
+            reason = "daily_source_conflict"
+        elif targets and targets[0] not in owned_rows and (
+            targets[0].get("daily_log_source") or any(
+                targets[0].get(field) is not None or targets[0].get("measurement_metadata", {}).get(field, {}).get("value") is not None
+                for field in DAILY_FIELDS
+            )
+        ):
+            reason = "daily_source_conflict"
+        elif deleting and not owned_rows and any(row.get("sheet_row_id") == entry["sheet_row_id"] for row in rows):
+            reason = "daily_source_conflict"
+        if reason:
+            counts["rejected"] += 1
+            collector.append({"tab": TAB_DAILY_LOG, "row_number": entry["_sheet_row"],
+                              "field": "feed_given_kg" if reason == "feed_source_conflict" else "row_id",
+                              "raw_value": entry["sheet_row_id"], "reason": reason})
+            continue
+
+        old = owned_rows[0] if owned_rows else None
+        if old is not None and (deleting or _normalize_date(old["date"]) != entry["date"]):
+            if not _clear_tab_observations(old, TAB_DAILY_LOG):
+                rows.remove(old)
+        if deleting:
+            counts["deleted"] += int(bool(owned_rows or owned_feeds))
+            feed_changes.extend((feed, None) for feed in owned_feeds)
+            continue
+
+        target = next((row for row in rows if _normalize_date(row.get("date")) == entry["date"]), None)
+        counts["updated" if target is not None else "inserted"] += 1
+        if target is None:
+            target = {}
+            rows.append(target)
+        target.setdefault("measurement_metadata", {}).update(entry.get("measurement_metadata", {}))
+        target.update({key: value for key, value in entry.items() if key not in {"_sheet_row", "measurement_metadata"}})
+        target["daily_log_source"] = owner
+        if numeric_feed:
+            feed = owned_feeds[0] if owned_feeds else FeedRealization(
+                cycle_id=cycle_id, ration_number=0, source="google_sheets",
+                spreadsheet_id=spreadsheet_id, sheet_row_id=entry["sheet_row_id"],
+            )
+            feed_changes.append((feed, entry))
+        else:
+            feed_changes.extend((feed, None) for feed in owned_feeds)
+
+    if not dry_run and any(counts[key] for key in ("inserted", "updated", "deleted")):
+        if cycle_data is None:
+            cycle_data = CycleData(cycle_id=cycle_id, result_data=rows)
+        cycle_data.result_data = rows
+        cycle_data.last_updated = datetime.utcnow()
+        cycle_data.save()
+        for feed, entry in feed_changes:
+            if entry is None:
+                feed.delete()
+            else:
+                feed.doc = entry["doc"]
+                feed.feed_given = entry["feed_given_kg"]
+                feed.feed_leftover = entry.get("feed_leftover")
+                feed.last_updated = datetime.utcnow()
+                feed.save()
+    return cycle_data, counts
+
+
 def _upsert_result_data(cycle_data: CycleData | None, cycle_id: str, new_rows: list) -> CycleData:
     """
     Upsert rows into CycleData.result_data by date key.
@@ -435,13 +571,15 @@ def _upsert_result_data(cycle_data: CycleData | None, cycle_id: str, new_rows: l
         cycle_data = CycleData.objects(cycle_id=cycle_id).first()
 
     if cycle_data and cycle_data.result_data:
-        date_map = {str(r.get("date", "")): i for i, r in enumerate(cycle_data.result_data)}
+        date_map = {_normalize_date(r.get("date")): i for i, r in enumerate(cycle_data.result_data)}
         for row in new_rows:
-            key = str(row.get("date", ""))
+            key = _normalize_date(row.get("date"))
             if key in date_map:
                 existing = cycle_data.result_data[date_map[key]]
                 for field, value in row.items():
-                    if value is not None and value != "":
+                    if field == "measurement_metadata":
+                        existing.setdefault(field, {}).update(value)
+                    elif value is not None and value != "":
                         existing[field] = value
             else:
                 cycle_data.result_data.append(row)
@@ -747,17 +885,17 @@ class SheetService:
                 }
 
             new_or_updated = []
-            delete_keys = set()
+            delete_rows = []
             date_to_sheet_row: dict = {}
 
             for row_idx, row in enumerate(rows):
                 sheet_row = row_idx + 3  # rows 1–2 are headers
-                if not row or not _col(row, 0):
+                if not row or (not _col(row, 0) and not _is_delete_marker(_col(row, 21))):
                     continue
                 date_str = _normalize_date(_col(row, 0))
                 row_key = _row_identity(row, 20, date_str or f"{TAB_DAILY_LOG}:{sheet_row}")
                 if _is_delete_marker(_col(row, 21)):
-                    delete_keys.add(row_key)
+                    delete_rows.append({"sheet_row_id": row_key, "date": date_str, "_sheet_row": sheet_row})
                     continue
                 if not date_str:
                     rejected += 1
@@ -769,22 +907,34 @@ class SheetService:
                     continue
 
                 doc = _safe_int(_col(row, 1)) or _auto_fill_doc(date_str, start_date)
+                invalid_fields = []
+                for column, field in ((4, "do_avg"), (7, "temp_avg"), (13, "feed_given_kg")):
+                    raw_value = _col(row, column)
+                    parsed = _safe_float(raw_value)
+                    if _safe_str(raw_value) not in ("", "N/A", "-") and (parsed is None or not math.isfinite(parsed)):
+                        invalid_fields.append((field, raw_value))
+                if invalid_fields:
+                    rejected += 1
+                    rejected_rows_collector.extend({
+                        "tab": TAB_DAILY_LOG, "row_number": sheet_row, "field": field,
+                        "raw_value": str(value), "reason": f"invalid_number:{field}",
+                    } for field, value in invalid_fields)
+                    continue
                 do_morning = _safe_float(_col(row, 2))
                 do_afternoon = _safe_float(_col(row, 3))
-                do_avg = _safe_float(_col(row, 4)) or (
-                    round((do_morning + do_afternoon) / 2, 2)
-                    if do_morning is not None and do_afternoon is not None else None
-                )
+                do_avg = _safe_float(_col(row, 4))
+                if do_avg is None and do_morning is not None and do_afternoon is not None:
+                    do_avg = round((do_morning + do_afternoon) / 2, 2)
                 temp_morning = _safe_float(_col(row, 5))
                 temp_afternoon = _safe_float(_col(row, 6))
-                temp_avg = _safe_float(_col(row, 7)) or (
-                    round((temp_morning + temp_afternoon) / 2, 2)
-                    if temp_morning is not None and temp_afternoon is not None else None
-                )
+                temp_avg = _safe_float(_col(row, 7))
+                if temp_avg is None and temp_morning is not None and temp_afternoon is not None:
+                    temp_avg = round((temp_morning + temp_afternoon) / 2, 2)
 
                 entry = {
                     "date": date_str, "doc": doc,
                     "sheet_row_id": row_key,
+                    "_sheet_row": sheet_row,
                     "do_morning": do_morning, "do_afternoon": do_afternoon, "do_avg": do_avg,
                     "temp_morning": temp_morning, "temp_afternoon": temp_afternoon,
                     "temp_avg": temp_avg,
@@ -801,6 +951,10 @@ class SheetService:
                     "notes": _safe_str(_col(row, 18)),
                     "source": "google_sheets",
                 }
+                derived = {field for field, column in (("do_avg", 4), ("temp_avg", 7)) if _safe_float(_col(row, column)) is None}
+                entry["measurement_metadata"] = _sheet_measurements(
+                    entry, [field for field in DAILY_FIELDS if field not in {"feed_type", "notes"}], derived,
+                )
                 date_to_sheet_row[date_str] = sheet_row
                 if date_str in existing_dates:
                     updated += 1
@@ -822,41 +976,11 @@ class SheetService:
                     inserted = sum(1 for e in new_or_updated if e["date"] not in existing_dates)
                     updated = sum(1 for e in new_or_updated if e["date"] in existing_dates)
 
-            if new_or_updated and not dry_run:
-                cycle_data = _upsert_result_data(cycle_data, cycle_id, new_or_updated)
-
-                # Cascade: upsert FeedRealization for rows with feed data
-                feed_entries = [e for e in new_or_updated if e.get("feed_given_kg") and e.get("doc")]
-                if feed_entries:
-                    existing_feed_docs = {
-                        r.doc for r in FeedRealization.objects(cycle_id=cycle_id).only("doc")
-                    }
-                    for fe in feed_entries:
-                        doc_val = fe["doc"]
-                        if doc_val in existing_feed_docs:
-                            update_fields = {
-                                "set__feed_given": fe["feed_given_kg"],
-                                "set__feed_ration": fe["feed_given_kg"],
-                                "set__last_updated": datetime.utcnow(),
-                            }
-                            if fe.get("feed_leftover") is not None:
-                                update_fields["set__feed_leftover"] = fe["feed_leftover"]
-                            FeedRealization.objects(
-                                cycle_id=cycle_id, doc=doc_val
-                            ).update_one(**update_fields)
-                        else:
-                            FeedRealization(
-                                cycle_id=cycle_id,
-                                doc=doc_val,
-                                ration_number=0,
-                                feed_ration=fe["feed_given_kg"],
-                                feed_given=fe["feed_given_kg"],
-                                feed_leftover=fe.get("feed_leftover"),
-                                last_updated=datetime.utcnow(),
-                            ).save()
-                            existing_feed_docs.add(doc_val)
-            if delete_keys and not dry_run:
-                deleted = _delete_result_rows(cycle_data, cycle_id, delete_keys)
+            cycle_data, reconciled = _reconcile_daily_log(
+                cycle_data, cycle_id, spreadsheet_id, new_or_updated, delete_rows, dry_run, rejected_rows_collector,
+            )
+            inserted, updated, deleted = (reconciled[key] for key in ("inserted", "updated", "deleted"))
+            rejected += reconciled["rejected"]
 
             total_inserted += inserted
             total_updated += updated
@@ -937,7 +1061,9 @@ class SheetService:
                     "sampled_by": _safe_str(_col(row, 8)),
                     "abw_notes": _safe_str(_col(row, 9)),
                     "source": "google_sheets",
+                    "abw_sampling_source": {"spreadsheet_id": spreadsheet_id, "row_id": row_key},
                 }
+                entry["measurement_metadata"] = _sheet_measurements(entry, ["abw"])
                 abw_date_to_sheet_row[date_str] = sheet_row
                 if date_str in existing_abw_dates:
                     updated += 1
@@ -961,8 +1087,8 @@ class SheetService:
 
             if new_abw and not dry_run:
                 _upsert_result_data(cycle_data, cycle_id, new_abw)
-            if delete_keys and not dry_run:
-                deleted = _delete_result_rows(cycle_data, cycle_id, delete_keys)
+            if delete_keys:
+                deleted = _delete_result_rows(cycle_data, cycle_id, delete_keys, TAB_ABW_SAMPLING, spreadsheet_id, dry_run)
 
             total_inserted += inserted
             total_updated += updated
@@ -1252,8 +1378,10 @@ class SheetService:
                     "sheet_row_id": row_key,
                     "mortality_count": dead_count,
                     "mortality_notes": _safe_str(_col(row, 3)),
+                    "mortality_source": {"spreadsheet_id": spreadsheet_id, "row_id": row_key},
                     "source": "google_sheets",
                 }
+                entry["measurement_metadata"] = _sheet_measurements(entry, ["mortality_count"])
                 mortality_rows.append(entry)
                 mortality_key = entry["sheet_row_id"]
                 if mortality_key in existing_mortality_keys:
@@ -1264,8 +1392,8 @@ class SheetService:
 
             if mortality_rows and not dry_run:
                 _upsert_result_data(cycle_data, cycle_id, mortality_rows)
-            if delete_keys and not dry_run:
-                deleted = _delete_result_rows(cycle_data, cycle_id, delete_keys)
+            if delete_keys:
+                deleted = _delete_result_rows(cycle_data, cycle_id, delete_keys, TAB_MORTALITY, spreadsheet_id, dry_run)
 
             total_inserted += inserted
             total_updated += updated

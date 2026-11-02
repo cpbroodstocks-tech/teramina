@@ -1,5 +1,7 @@
 # Mnemon Beta Readiness Todo
 
+**Historical checklist as of 2026-10-12.** Farmer beta is no longer the active objective or a prerequisite for research work. Follow [the research strategy](TERAMINA_RESEARCH_STRATEGY.md) and [updated architecture decision](SECOND_BRAIN_ARCHITECTURE_DECISION.md). Retain the checks below as implementation history and relevant regression references.
+
 ## Goal
 
 Move Mnemon from MVP-complete to beta-ready without mixing in voice notes, daily log, or Postgres/pgvector migration work.

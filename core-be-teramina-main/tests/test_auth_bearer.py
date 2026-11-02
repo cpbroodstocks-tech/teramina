@@ -12,6 +12,8 @@ import pytest
 from teramina.authentication.auth_bearer import AuthBearer
 from teramina.authentication.services.authentication_service import authenticate
 from teramina.user.models.user_model import User
+from teramina.authentication.services.token_service import create_session_tokens
+from teramina.authentication.models.refresh_session_model import RefreshSession
 
 JWT_SECRET = os.getenv("JWT_SECRET_KEY", "test-jwt-secret-with-at-least-32-bytes")
 
@@ -23,6 +25,7 @@ JWT_SECRET = os.getenv("JWT_SECRET_KEY", "test-jwt-secret-with-at-least-32-bytes
 def _make_token(user_id, email="test@farm.io", name="Farmer",
                 exp_delta=timedelta(minutes=120), secret=None):
     payload = {
+        "token_type": "access",
         "exp": datetime.now(timezone.utc) + exp_delta,
         "iat": datetime.now(timezone.utc),
         "data": {"id": str(user_id), "email": email, "name": name},
@@ -36,8 +39,10 @@ def _make_expired_token(user_id):
 
 @pytest.fixture(autouse=True)
 def clean_users():
+    RefreshSession.drop_collection()
     User.drop_collection()
     yield
+    RefreshSession.drop_collection()
     User.drop_collection()
 
 
@@ -105,20 +110,20 @@ class TestPasswordAuthenticate:
 
 class TestAuthenticateWithRefreshToken:
     def test_valid_refresh_returns_new_token_pair(self, bearer, mock_request, user):
-        token = _make_token(user.id, exp_delta=timedelta(days=7))
+        token = create_session_tokens(user)["refresh_token"]
         result = bearer.authenticate_with_refresh_token(mock_request, token)
         assert isinstance(result, dict)
         assert "token" in result
         assert "refresh_token" in result
 
     def test_new_access_token_is_decodable(self, bearer, mock_request, user):
-        token = _make_token(user.id, exp_delta=timedelta(days=7))
+        token = create_session_tokens(user)["refresh_token"]
         result = bearer.authenticate_with_refresh_token(mock_request, token)
         decoded = jwt.decode(result["token"], JWT_SECRET, algorithms=["HS256"])
         assert decoded["data"]["id"] == str(user.id)
 
     def test_new_access_token_expires_in_120min(self, bearer, mock_request, user):
-        token = _make_token(user.id, exp_delta=timedelta(days=7))
+        token = create_session_tokens(user)["refresh_token"]
         result = bearer.authenticate_with_refresh_token(mock_request, token)
         decoded = jwt.decode(result["token"], JWT_SECRET, algorithms=["HS256"])
         exp = decoded["exp"]
@@ -126,12 +131,17 @@ class TestAuthenticateWithRefreshToken:
         assert 119 * 60 <= (exp - iat) <= 121 * 60
 
     def test_expired_refresh_returns_false(self, bearer, mock_request, user):
-        token = _make_expired_token(user.id)
+        original = create_session_tokens(user)["refresh_token"]
+        claims = jwt.decode(original, JWT_SECRET, algorithms=["HS256"])
+        claims["exp"] = datetime.now(timezone.utc) - timedelta(seconds=1)
+        token = jwt.encode(claims, JWT_SECRET, algorithm="HS256")
         result = bearer.authenticate_with_refresh_token(mock_request, token)
         assert result is False
+        assert bearer.authenticate_with_refresh_token(mock_request, original)
 
-    def test_user_not_found_returns_false(self, bearer, mock_request):
-        token = _make_token("507f1f77bcf86cd799439099", exp_delta=timedelta(days=7))
+    def test_user_not_found_returns_false(self, bearer, mock_request, user):
+        token = create_session_tokens(user)["refresh_token"]
+        user.delete()
         result = bearer.authenticate_with_refresh_token(mock_request, token)
         assert result is False
 
