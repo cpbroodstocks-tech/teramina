@@ -1,6 +1,6 @@
 import { useState } from "react";
 import {
-  Alert, Box, Button, Chip, CircularProgress, MenuItem, Paper, Stack,
+  Alert, Box, Button, Checkbox, Chip, CircularProgress, FormControlLabel, MenuItem, Paper, Stack,
   Table, TableBody, TableCell, TableContainer, TableHead, TableRow, TextField, Typography,
 } from "@mui/material";
 import { errorText, exportJson, measurementLabels, researchApi, Run, useResearchAction, useResearchRun, Workspace } from "./api";
@@ -51,6 +51,12 @@ function RSIResults({ id }: { id: string }) {
           : "This trial does not establish a recursion advantage."}
       </Alert>
       <Typography variant="body2">{result.claim}</Typography>
+      {run.kind !== "code_rsi" && <Alert severity="warning">{result.evaluation_evidence?.warning
+        || "Measurement status was not recorded for this historical run. Treat scores as exploratory recorded-series agreement."}</Alert>}
+      {result.evaluation_evidence && <Typography variant="body2">
+        {result.evaluation_evidence.mode === "measured_only" ? "Measured-only evaluation" : "Recorded-series evaluation"}
+        {` · Test targets: ${Object.entries(result.evaluation_evidence.target_status_counts.test).map(([status, count]) => `${status}: ${count}`).join(", ")}`}
+      </Typography>}
       {!result.fresh_holdout && <Alert severity="warning">Final-test tasks have been evaluated before. This run is exploratory.</Alert>}
       <Typography variant="body2">{result.generations_completed} generations · stopped at {result.stop_reason?.replace(/_/g, " ")}</Typography>
       <ResultTable label="RSI final comparison" headers={["Agent", "Final loss", run.kind === "code_rsi" ? "Tasks" : "Cycles"]}
@@ -92,6 +98,7 @@ export default function RSIWorkspace({ workspace }: { workspace: Workspace }) {
   const [horizon, setHorizon] = useState(7);
   const [generations, setGenerations] = useState(3);
   const [proposer, setProposer] = useState("deterministic");
+  const [measuredOnly, setMeasuredOnly] = useState(false);
   const start = useResearchAction((data: unknown) => researchApi.post<Run>(mode === "code_rsi" ? "/code-rsi" : "/rsi", data));
   const inspect = useResearchAction((id: string) => researchApi.get(`/agents/${id}`));
   const runs = workspace.runs.filter((run) => run.kind === mode);
@@ -133,12 +140,19 @@ export default function RSIWorkspace({ workspace }: { workspace: Workspace }) {
           <MenuItem value="anthropic" disabled={!workspace.capabilities.anthropic}>AI successor proposals</MenuItem>
         </TextField>
       </Box>
+      {mode !== "code_rsi" && <>
+        <FormControlLabel control={<Checkbox checked={measuredOnly} onChange={(_, checked) => setMeasuredOnly(checked)} />}
+          label="Use only measured history and targets" />
+        <Typography variant="body2" color="text.secondary">{measuredOnly
+          ? "Uses import labels and excludes estimated, interpolated, calculated and unknown values. Measurement quality still needs review."
+          : "Includes all recorded values. Scores describe recorded-series agreement, including uncertain measurement history."}</Typography>
+      </>}
       <Typography variant="caption">{mode === "code_rsi" ? "2 candidates per arm · 180 s" : "3 candidates per arm · 120 s"} · Up to 5 generations · 32,000 tokens per run.
         AI gets development summaries. Token reservations survive retries.</Typography>
       <Button variant="contained" disabled={(mode !== "code_rsi" && (!snapshotId || !Number.isInteger(horizon) || horizon < 1 || horizon > 30)) || start.isPending
         || !Number.isInteger(generations) || generations < 1 || generations > 5}
       onClick={() => start.mutate(mode === "code_rsi" ? { seed_agent_id: seedAgentId || null, generations, proposer }
-        : { snapshot_id: snapshotId, seed_agent_id: seedAgentId || null, target, horizon, generations, proposer },
+        : { snapshot_id: snapshotId, seed_agent_id: seedAgentId || null, target, horizon, generations, proposer, measured_only: measuredOnly },
       { onSuccess: (run) => setRunId(run.id) })}>Run recursive improvement</Button>
       {start.error && <Alert severity="error">{errorText(start.error)}</Alert>}
     </Stack></Paper>

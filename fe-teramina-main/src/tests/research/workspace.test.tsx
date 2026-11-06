@@ -75,8 +75,34 @@ describe("Research workspace", () => {
     await user.click(await screen.findByRole("button", { name: "Use in experiment" }));
     await user.click(screen.getByRole("button", { name: "Run experiment" }));
     expect(await screen.findByText("Exploratory policy optimization")).toBeInTheDocument();
+    expect(screen.getByText(/Measurement status was not recorded/)).toBeInTheDocument();
     expect(within(screen.getByRole("table", { name: "Candidate history" })).getByText("Selected")).toBeInTheDocument();
     await waitFor(() => expect(api.post).toHaveBeenCalledWith("/research/runs", expect.objectContaining({ snapshot_id: dataset.id, proposer: "deterministic" })));
+  });
+
+  it("submits the measured-only filter and shows the stored result's measurement status", async () => {
+    const user = userEvent.setup();
+    workspace.snapshots = [dataset];
+    const run = { id: "run-2", status: "completed", question: "Compare forecasts", attempts: 1, error: "", progress: [], result: {
+      claim: "Exploratory forecast", fresh_holdout: true, baseline_test: { mae: 1, rmse: 1, count: 1 },
+      selected_test: { mae: 0, rmse: 0, count: 1, predictions: [
+        { cycle_id: "a", target_day: 50, actual: 3, predicted: 3, source: "C51", measurement_status: "measured" },
+      ] }, evaluation_evidence: { mode: "measured_only", warning: "Import labels are not independent verification.",
+        biological_validation: false, target_status_counts: { test: { measured: 1 } } },
+    } };
+    api.get.mockImplementation(async (path: string) => ({ payload: path.includes("/runs/") ? run : workspace }));
+    api.post.mockResolvedValue({ payload: run });
+    mount();
+    await user.click(await screen.findByRole("button", { name: "Use in experiment" }));
+    await user.click(screen.getByRole("checkbox", { name: "Use only measured history and targets" }));
+    await user.click(screen.getByRole("button", { name: "Run experiment" }));
+    expect(await screen.findByText(/Measured-only evaluation/)).toHaveTextContent("Test targets: measured: 1");
+    expect(screen.getByText("Import labels are not independent verification.")).toBeInTheDocument();
+    expect(within(screen.getByRole("table", { name: "Predictions" })).getByText("measured")).toBeInTheDocument();
+    expect(api.post).toHaveBeenCalledWith("/research/runs", expect.objectContaining({ measured_only: true }));
+    await user.click(screen.getByRole("checkbox", { name: "Use only measured history and targets" }));
+    await user.click(screen.getByRole("button", { name: "Run experiment" }));
+    await waitFor(() => expect(api.post).toHaveBeenLastCalledWith("/research/runs", expect.objectContaining({ measured_only: false })));
   });
 
   it("ignores a preview response when the mapping changed during validation", async () => {

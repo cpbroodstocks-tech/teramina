@@ -3,12 +3,12 @@ import statistics
 import time
 from collections import defaultdict
 
-from .experiments import build_examples, evaluate
+from .experiments import build_examples, evaluate, evaluation_evidence
 from .inputs import fingerprint
 from .rsi_agents import agent_id, ai_successors, changes, local_successors, random_successors
 from .schemas import AgentGenome, RSIRequest
 
-RSI_VERSION = "aquaculture-agent-rsi-v1"
+RSI_VERSION = "aquaculture-agent-rsi-v2"
 ARMS = ("recursive", "frozen_proposer", "random_search")
 
 
@@ -30,7 +30,7 @@ def task_suite(records, request):
     tasks, excluded = [], []
     for cycle_id, rows in sorted(cycles.items()):
         try:
-            parts = build_examples(rows, request.target, request.horizon)
+            parts = build_examples(rows, request.target, request.horizon, request.measured_only)
         except ValueError as exc:
             excluded.append({"cycle_id": cycle_id, "reason": str(exc)})
             continue
@@ -150,6 +150,8 @@ def run_rsi(records, request: RSIRequest, checkpoint=lambda event: None, fresh_h
     return {
         "scope": "recursive_agent_configuration", "engine_version": RSI_VERSION,
         "claim": "Bounded agent-configuration recursion on aquaculture forecasting tasks; empirical gains require fresh independent trials",
+        "evaluation_evidence": evaluation_evidence(
+            {name: [row for task in tasks for row in task["score"]] for name, tasks in suite.items()}, request.measured_only),
         "initial_agent": {"id": agent_id(seed), "genome": seed.model_dump(), "selection": seed_score},
         "selected_agents": {arm: {"id": agent_id(champion[arm]), "genome": champion[arm].model_dump()} for arm in ARMS},
         "archive": archive, "trajectory": trajectory, "final_test": final, "heldout_gain": gain,

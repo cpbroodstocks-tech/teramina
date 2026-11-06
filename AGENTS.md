@@ -123,7 +123,7 @@ New frontend files should be TypeScript where practical. Existing `.js`/`.jsx` f
 ### Commands
 
 ```bash
-pip install -r requirements.txt
+pip install --require-hashes -r requirements-dev.lock
 
 python manage.py runserver                 # Dev server
 python manage.py check                     # Django checks

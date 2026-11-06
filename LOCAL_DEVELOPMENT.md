@@ -41,11 +41,23 @@ cd core-be-teramina-main
 python3.11 -m venv .venv
 . .venv/bin/activate
 python -m pip install --upgrade pip
-pip install -r requirements-dev.txt
+pip install --require-hashes -r requirements-dev.lock
+pip check
 python manage.py runserver
 ```
 
 Copy `.env.example` to `.env` and provide development values. At minimum configure Django/JWT secrets, allowed hosts, MongoDB, CORS/CSRF origins, and Redis. Do not use production credentials in local `.env` files.
+
+`requirements.lock` pins runtime dependencies and distribution hashes; `requirements-dev.lock` adds the test dependencies using the same runtime pins. Local development, CI and Docker use Python 3.11. The locks target macOS and Linux, with platform-specific dependencies kept behind markers. Start with a fresh virtual environment when verifying reproducibility: `pip install` does not remove previously installed packages that are absent from the lock. Docker installs the runtime lock; CI installs the development lock and runs `pip check`.
+
+Keep `requirements.txt` and `requirements-dev.txt` as dependency declarations. Regenerate both locks after changing those declarations, from the backend directory, using uv 0.13.6 in a separate tooling environment:
+
+```bash
+uv pip compile requirements.txt --universal --python-version 3.11 --generate-hashes --output-file requirements.lock
+uv pip compile requirements-dev.txt --constraints requirements.lock --universal --python-version 3.11 --generate-hashes --output-file requirements-dev.lock
+```
+
+The `tool.uv.environments` setting in `pyproject.toml` restricts resolution to the supported Python/platform combinations. Existing lock pins are retained when compatible; intentional upgrades use `--upgrade-package PACKAGE` on the runtime compile, then regenerate the development lock. Review the diff, install into a fresh environment and run the checks below before accepting upgrades. See the [uv locking documentation](https://docs.astral.sh/uv/pip/compile/) for the compile and constraint behavior.
 
 Verification:
 

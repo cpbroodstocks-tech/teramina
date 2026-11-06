@@ -9,18 +9,19 @@ import math
 import os
 import statistics
 import time
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 from .inputs import fingerprint
+from .reviews import measurement
 from .schemas import ExperimentRequest, ForecastPolicy
 
-ENGINE_VERSION = "aquaculture-forecast-v1"
+ENGINE_VERSION = "aquaculture-forecast-v2"
 
 
-def build_examples(records, target, horizon):
+def build_examples(records, target, horizon, measured_only=False):
     cycles = defaultdict(list)
     for record in records:
-        if record.get(target) is not None:
+        if measurement(record, target, measured_only)["included"]:
             cycles[record["cycle_id"]].append(record)
     partitions = {"development": [], "selection": [], "test": []}
     for cycle_id, rows in sorted(cycles.items()):
@@ -48,11 +49,26 @@ def build_examples(records, target, horizon):
                 "cycle_id": cycle_id, "cutoff": current["doc"], "target_day": target_day,
                 "history": [(r["doc"], r[target]) for r in rows[max(0, i - 60):i + 1]],
                 "actual": actual[target], "source": actual["cells"][target]["cell"],
+                "measurement_status": measurement(actual, target, measured_only)["status"],
+                "history_statuses": [measurement(r, target, measured_only)["status"] for r in rows[max(0, i - 60):i + 1]],
             })
     counts = {key: len(value) for key, value in partitions.items()}
     if any(count < 3 for count in counts.values()):
-        raise ValueError(f"Insufficient observations for purged development/selection/test splits: {counts}. Use more dated samples or a shorter horizon.")
+        qualifier = " measured" if measured_only else ""
+        raise ValueError(f"Insufficient{qualifier} observations for purged development/selection/test splits: {counts}. Use more dated samples or a shorter horizon.")
     return partitions
+
+
+def evaluation_evidence(partitions, measured_only):
+    return {
+        "mode": "measured_only" if measured_only else "recorded_series",
+        "target_status_counts": {name: dict(Counter(row["measurement_status"] for row in rows)) for name, rows in partitions.items()},
+        "history_status_counts": {name: dict(Counter(status for row in rows for status in row["history_statuses"]))
+                                  for name, rows in partitions.items()},
+        "biological_validation": False,
+        "warning": ("Scores use only history and targets labelled measured in the import. Labels are not independent verification or biological validation."
+                    if measured_only else "Scores describe agreement with the recorded series, including any estimated, interpolated, calculated or unknown values. They do not establish accuracy against independent biological measurements."),
+    }
 
 
 def predict(history, horizon, policy: ForecastPolicy, target):
@@ -77,7 +93,7 @@ def evaluate(examples, policy, target, horizon):
     predictions = []
     for example in examples:
         value = predict(example["history"], horizon, policy, target)
-        predictions.append({key: example[key] for key in ("cycle_id", "cutoff", "target_day", "actual", "source")} | {
+        predictions.append({key: example[key] for key in ("cycle_id", "cutoff", "target_day", "actual", "source", "measurement_status")} | {
             "predicted": value, "error": value - example["actual"],
         })
     errors = [row["error"] for row in predictions]
@@ -127,7 +143,7 @@ def ai_proposals(parent, count, feedback, max_tokens, timeout):
 
 def run_experiment(records, request: ExperimentRequest, checkpoint=lambda event: None, fresh_holdout=True):
     started = time.monotonic()
-    partitions = build_examples(records, request.target, request.horizon)
+    partitions = build_examples(records, request.target, request.horizon, request.measured_only)
     baseline = ForecastPolicy(method="persistence")
     champion = baseline
     baseline_selection = evaluate(partitions["selection"], baseline, request.target, request.horizon)
@@ -181,6 +197,7 @@ def run_experiment(records, request: ExperimentRequest, checkpoint=lambda event:
     return {
         "engine_version": ENGINE_VERSION, "scope": "forecast_policy_search",
         "claim": "Exploratory policy optimization; no recursive agent-code improvement or causal efficacy claim",
+        "evaluation_evidence": evaluation_evidence(partitions, request.measured_only),
         "baseline": baseline.model_dump(), "selected_policy": champion.model_dump(),
         "baseline_test": baseline_test, "selected_test": final_test, "candidates": archive,
         "heldout_gain": gain, "meets_gain_threshold": gain > max(1e-9, baseline_test["mae"] * request.min_relative_gain),

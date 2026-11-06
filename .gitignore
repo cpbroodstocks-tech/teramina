@@ -12,6 +12,9 @@ staticfiles/
 venv/
 __pycache__/
 .pytest_cache/
+.coverage
+.coverage.*
+coverage/
 *.pyc
 
 # Local/editor files

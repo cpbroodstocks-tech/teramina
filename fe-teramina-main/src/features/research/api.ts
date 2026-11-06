@@ -73,6 +73,8 @@ export type RunDetail = Run & { request: Record<string, unknown>; provenance: Re
       arms: Record<string, { candidate_slots: number; policy_evaluations: number; proposal_calls: number }> };
     split?: { tasks: Record<string, string[]>; excluded_cycles: { cycle_id: string; reason: string }[] };
     provider_usage?: Record<string, unknown>[];
+    evaluation_evidence?: { mode: "measured_only" | "recorded_series"; warning: string; biological_validation: boolean;
+      target_status_counts: Record<string, Record<string, number>>; history_status_counts: Record<string, Record<string, number>> };
     baseline_test?: { mae: number; rmse: number; count: number };
     selected_test?: { mae: number; rmse: number; count: number; predictions: Record<string, unknown>[] };
     selected_policy?: Record<string, unknown>; fresh_holdout?: boolean; claim?: string;

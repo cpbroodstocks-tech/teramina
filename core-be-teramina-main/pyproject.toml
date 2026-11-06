@@ -1,0 +1,4 @@
+# Lock generation targets the Python version used by local development, CI and Docker.
+# Dependency declarations remain in requirements*.txt.
+[tool.uv]
+environments = ["python_version == '3.11' and (sys_platform == 'darwin' or sys_platform == 'linux')"]

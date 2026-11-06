@@ -25,6 +25,7 @@ jobs:
         env:
           HUSKY: 0
       - run: yarn lint
+      - run: yarn typecheck
       - run: yarn test:coverage
       - run: yarn build
         env:
@@ -58,8 +59,9 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-          cache-dependency-path: core-be-teramina-main/requirements-dev.txt
+          cache-dependency-path: core-be-teramina-main/requirements-dev.lock
       - run: python -m pip install --upgrade pip
-      - run: pip install -r requirements-dev.txt
+      - run: pip install --require-hashes -r requirements-dev.lock
+      - run: pip check
       - run: python -m pytest -q --cov=teramina --cov-report=term-missing --cov-fail-under=57
       - run: python manage.py check --deploy

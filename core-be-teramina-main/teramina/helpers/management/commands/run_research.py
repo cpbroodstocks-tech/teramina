@@ -14,6 +14,7 @@ class Command(BaseCommand):
         parser.add_argument("--user-id", required=True)
         parser.add_argument("--snapshot-id", required=True)
         parser.add_argument("--horizon", type=int, default=7)
+        parser.add_argument("--measured-only", action="store_true", help="Exclude non-measured history and targets")
         parser.add_argument("--generations", type=int, default=1)
         parser.add_argument("--target", default="abw_g")
         parser.add_argument("--rsi", action="store_true", help="Run recursive agent-configuration research with matched controls")
@@ -25,7 +26,8 @@ class Command(BaseCommand):
             if options["seed_agent_id"] and not options["rsi"]:
                 raise ValueError("--seed-agent-id requires --rsi")
             arguments = dict(snapshot_id=options["snapshot_id"], horizon=options["horizon"],
-                             generations=options["generations"], target=options["target"], proposer=options["proposer"])
+                             generations=options["generations"], target=options["target"], proposer=options["proposer"],
+                             measured_only=options["measured_only"])
             request = RSIRequest(**arguments, seed_agent_id=options["seed_agent_id"]) if options["rsi"] else ExperimentRequest(**arguments)
             run = create_run(options["user_id"], request)
             execute_run(run.id)

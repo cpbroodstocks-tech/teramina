@@ -56,9 +56,11 @@ describe("Recursive agent improvement", () => {
     await user.click(screen.getByRole("option", { name: /Nine crops/ }));
     await user.click(screen.getByRole("combobox", { name: /Starting agent version/ }));
     await user.click(screen.getByRole("option", { name: /successo/ }));
+    await user.click(screen.getByRole("checkbox", { name: "Use only measured history and targets" }));
     await user.click(screen.getByRole("button", { name: "Run recursive improvement" }));
     expect(await screen.findByText(/does not establish a recursion advantage/)).toBeInTheDocument();
-    expect(api.post).toHaveBeenCalledWith("/research/rsi", expect.objectContaining({ snapshot_id: "dataset-1", seed_agent_id: "version-1" }));
+    expect(api.post).toHaveBeenCalledWith("/research/rsi", expect.objectContaining({ snapshot_id: "dataset-1", seed_agent_id: "version-1", measured_only: true }));
+    expect(screen.getByText(/Measurement status was not recorded/)).toBeInTheDocument();
     expect(within(screen.getByRole("table", { name: "RSI final comparison" })).getByText("Frozen proposer")).toBeInTheDocument();
     expect(within(screen.getByRole("table", { name: "RSI agent lineage" })).getByText("Accepted on selection")).toBeInTheDocument();
     await user.click(screen.getByRole("combobox", { name: /Starting agent version/ }));

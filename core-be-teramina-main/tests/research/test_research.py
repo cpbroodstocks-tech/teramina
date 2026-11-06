@@ -163,6 +163,48 @@ def test_policy_search_replays_and_improves_synthetic_linear_series():
     assert result["promotion"] == "research_comparison_only"
 
 
+def test_interpolated_series_gain_is_labelled_as_recorded_agreement():
+    dataset = snapshot()
+    data = dataset.records
+    for row in data:
+        row["cells"]["abw_g"]["measurement_status"] = "interpolated"
+    result = run_experiment(data, ExperimentRequest(snapshot_id="fixture"))
+    assert result["meets_gain_threshold"]  # Agreement with an interpolated line is easy.
+    assert result["evaluation_evidence"]["mode"] == "recorded_series"
+    assert result["evaluation_evidence"]["biological_validation"] is False
+    assert "recorded series" in result["evaluation_evidence"]["warning"]
+    assert result["evaluation_evidence"]["target_status_counts"]["test"] == {"interpolated": result["selected_test"]["count"]}
+    assert all(row["measurement_status"] == "interpolated" for row in result["selected_test"]["predictions"])
+
+
+def test_measured_only_excludes_interpolation_from_history_and_targets():
+    dataset = snapshot()
+    data = dataset.records
+    for row in data:
+        row["cells"]["abw_g"]["measurement_status"] = "measured" if row["doc"] % 2 == 0 else "interpolated"
+    parts = build_examples(data, "abw_g", 2, measured_only=True)
+    for examples in parts.values():
+        assert examples
+        for example in examples:
+            assert example["measurement_status"] == "measured" and example["target_day"] % 2 == 0
+            assert all(day % 2 == 0 for day, _ in example["history"])
+            assert set(example["history_statuses"]) == {"measured"}
+    result = run_experiment(data, ExperimentRequest(snapshot_id="fixture", horizon=2, measured_only=True))
+    assert result["evaluation_evidence"]["mode"] == "measured_only"
+    assert result["evaluation_evidence"]["biological_validation"] is False
+
+
+@pytest.mark.parametrize("status,formula", [("unknown", None), ("estimated", None), ("interpolated", None),
+                                          ("calculated", None), ("measured", "=1+1")])
+def test_unmeasured_targets_cannot_enter_measured_only_forecasts(status, formula):
+    dataset = snapshot()
+    data = dataset.records
+    for row in data:
+        row["cells"]["abw_g"].update(measurement_status=status, formula=formula)
+    with pytest.raises(ValueError, match="measured"):
+        run_experiment(data, ExperimentRequest(snapshot_id="fixture", measured_only=True))
+
+
 def test_sparse_data_fails_explicitly():
     with pytest.raises(ValueError, match="Insufficient"):
         run_experiment(snapshot(tables=table(8)).records, ExperimentRequest(snapshot_id="x"))
@@ -181,6 +223,27 @@ def test_run_provenance_and_duplicate_delivery():
     again = create_run("owner", ExperimentRequest(snapshot_id=data.id))
     execute_run(again.id)
     assert not again.reload().result["fresh_holdout"]
+
+
+def test_measured_filter_survives_execution_and_does_not_reset_exposed_holdouts():
+    tables = table()
+    tables[0]["rows"][0].append({"value": "Status"})
+    for day, row in enumerate(tables[0]["rows"][1:], start=1):
+        row.append({"value": "measured" if day % 2 == 0 else "interpolated"})
+    source = save_source("owner", "mixed.xlsx", "excel", "excel:mixed.xlsx", tables)
+    data = commit_snapshot("owner", SnapshotRequest(source_id=source.id, name="Mixed",
+        mapping=mapping(status_columns={"abw_g": "E"})))
+    first = create_run("owner", ExperimentRequest(snapshot_id=data.id, horizon=2))
+    execute_run(first.id)
+    assert first.reload().status == "completed"
+    filtered = create_run("owner", ExperimentRequest(snapshot_id=data.id, horizon=2, measured_only=True))
+    execute_run(filtered.id)
+    assert filtered.reload().status == "completed"
+    assert filtered.request["measured_only"] is True
+    assert not filtered.result["fresh_holdout"]
+    assert filtered.result["evaluation_evidence"]["mode"] == "measured_only"
+    assert all(row["measurement_status"] == "measured" and row["target_day"] % 2 == 0
+               for row in filtered.result["selected_test"]["predictions"])
 
 
 def test_cancelled_run_does_not_execute():

@@ -66,9 +66,9 @@ Do not set `VITE_DEV_TOKEN` outside local development.
 
 ```bash
 cd core-be-teramina-main
-python -m venv .venv
+python3.11 -m venv .venv
 . .venv/bin/activate
-pip install -r requirements-dev.txt
+pip install --require-hashes -r requirements-dev.lock
 python manage.py runserver
 pytest -q --cov=teramina --cov-fail-under=57
 python manage.py check --deploy

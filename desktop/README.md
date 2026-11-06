@@ -79,6 +79,13 @@ space is required to stage the candidate. The installed runtime uses bundle-rela
 paths; launching from Finder does not depend on shell startup files. Local `.env`
 files and credentials are excluded; inherited shell credentials are discarded.
 
+The installer copies packages from the backend `.venv`. Prepare that environment
+with Python 3.11 and `pip install --require-hashes -r requirements-dev.lock`, following
+the [local development guide](../LOCAL_DEVELOPMENT.md), before rebuilding. Use a
+fresh environment when matching the lock exactly; installing over an existing one
+does not remove extra packages. Repository changes take effect in the installed
+app only after rebuilding and installing it.
+
 On this Intel macOS 12 machine MongoDB 7.0.45 runs successfully. MongoDB's current
 documentation lists newer macOS versions as supported; this older OS is a local
 compatibility setup, not an upstream-supported deployment:

@@ -171,6 +171,12 @@ function RunResults({ id }: { id: string }) {
       {action.error && <Alert severity="error">{errorText(action.error)}</Alert>}
       {result?.selected_test && <>
         <Alert severity="info">{result.claim}</Alert>
+        <Alert severity="warning">{result.evaluation_evidence?.warning
+          || "Measurement status was not recorded for this historical run. Treat scores as exploratory recorded-series agreement."}</Alert>
+        {result.evaluation_evidence && <Typography variant="body2">
+          {result.evaluation_evidence.mode === "measured_only" ? "Measured-only evaluation" : "Recorded-series evaluation"}
+          {` · Test targets: ${Object.entries(result.evaluation_evidence.target_status_counts.test).map(([status, count]) => `${status}: ${count}`).join(", ")}`}
+        </Typography>}
         {!result.fresh_holdout && <Alert severity="warning">This dataset has been evaluated before. Treat the result as exploratory, not a fresh holdout claim.</Alert>}
         <TableContainer><Table size="small" aria-label="Forecast comparison">
           <TableHead><TableRow>
@@ -198,10 +204,11 @@ function RunResults({ id }: { id: string }) {
         </Table></TableContainer>
         <Typography variant="h6">Predictions and source cells</Typography>
         <TableContainer sx={{ maxHeight: 280 }}><Table size="small" aria-label="Predictions">
-          <TableHead><TableRow>{["Cycle", "Day", "Observed", "Predicted", "Source cell"].map((label) => <TableCell key={label}>{label}</TableCell>)}</TableRow></TableHead>
+          <TableHead><TableRow>{["Cycle", "Day", "Recorded value", "Status", "Predicted", "Source cell"].map((label) => <TableCell key={label}>{label}</TableCell>)}</TableRow></TableHead>
           <TableBody>{result.selected_test.predictions.slice(0, 100).map((row, index) => <TableRow key={index}>
             <TableCell>{String(row.cycle_id)}</TableCell><TableCell>{String(row.target_day)}</TableCell>
             <TableCell>{decimal(Number(row.actual))}</TableCell>
+            <TableCell>{String(row.measurement_status || "unknown")}</TableCell>
             <TableCell>{decimal(Number(row.predicted))}</TableCell><TableCell>{String(row.source)}</TableCell>
           </TableRow>)}</TableBody>
         </Table></TableContainer>
@@ -222,6 +229,7 @@ export default function ResearchWorkspace() {
   const [horizon, setHorizon] = useState(7);
   const [generations, setGenerations] = useState(1);
   const [proposer, setProposer] = useState("deterministic");
+  const [measuredOnly, setMeasuredOnly] = useState(false);
   const [reference, setReference] = useState({ title: "", url: "", note: "", kind: "published_finding" });
   const [exportError, setExportError] = useState("");
   const start = useResearchAction((data: unknown) => researchApi.post<Run>("/runs", data));
@@ -281,10 +289,15 @@ export default function ResearchWorkspace() {
                 <MenuItem value="anthropic" disabled={!data.capabilities.anthropic}>AI proposer</MenuItem>
               </TextField>
             </Stack>
+            <FormControlLabel control={<Checkbox checked={measuredOnly} onChange={(_, checked) => setMeasuredOnly(checked)} />}
+              label="Use only measured history and targets" />
+            <Typography variant="body2" color="text.secondary">{measuredOnly
+              ? "Uses import labels and excludes estimated, interpolated, calculated and unknown values. Measurement quality still needs review."
+              : "Includes all recorded values. Scores describe recorded-series agreement, including uncertain measurement history."}</Typography>
             <Typography variant="caption">Up to 4 candidates per generation, 5 generations, 60 seconds. AI proposals receive aggregate development metrics, not your workbook.</Typography>
             <Button variant="contained" disabled={!snapshotId || question.trim().length < 5 || start.isPending
               || horizon < 1 || horizon > 30 || generations < 1 || generations > 5}
-            onClick={() => start.mutate({ snapshot_id: snapshotId, question, target, horizon, generations, proposer },
+            onClick={() => start.mutate({ snapshot_id: snapshotId, question, target, horizon, generations, proposer, measured_only: measuredOnly },
               { onSuccess: (run) => setRunId(run.id) })}>Run experiment</Button>
             {start.error && <Alert severity="error">{errorText(start.error)}</Alert>}
           </Stack></Paper>

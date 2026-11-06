@@ -1,6 +1,7 @@
 """Tests for Teramina agent memory services and tools."""
 
 from datetime import datetime, timedelta
+import json
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
@@ -23,7 +24,8 @@ from teramina.agent.services.agent_tools import (
     search_farm_memory,
     search_memory,
 )
-from teramina.agent.services.memory_retrieval import index_agent_memory, semantic_search_memories
+from teramina.agent.services.memory_retrieval import LocalHashEmbeddingProvider, index_agent_memory, index_memory_observation, semantic_search_memories
+from teramina.agent.services.embedding import EMBEDDING_DIM, EMBEDDING_MODEL
 from teramina.helpers.management.commands.backfill_agent_memory_graph import backfill_agent_memory_graph
 
 
@@ -255,6 +257,27 @@ class TestAgentChatContext:
 
     def setup_method(self):
         _clear_memory_collections()
+
+    def test_chat_does_not_return_or_store_unsupported_plain_response_numbers(self):
+        client = MagicMock()
+        client.messages.create.return_value = SimpleNamespace(stop_reason="end_turn", content=[SimpleNamespace(
+            text=json.dumps({"response": "Feed 999 kg today", "recommendation": None}))])
+        with patch("teramina.agent.services.agent_service._get_client", return_value=client):
+            status, response = AgentService.chat(USER_ID, "What should I do?", "", "", "", "")
+        assert status == 200
+        assert "999" not in response.payload["response"]
+        assert "999" not in AgentConversation.objects.first().messages[-1]["content"]
+
+    def test_stream_buffers_and_rejects_unsupported_plain_response_numbers(self):
+        client = MagicMock()
+        stream = client.messages.stream.return_value.__enter__.return_value
+        stream.text_stream = ['{"response":"Feed ', '999 kg today","recommendation":null}']
+        stream.get_final_message.return_value = SimpleNamespace(stop_reason="end_turn")
+        with patch("teramina.agent.services.agent_service._get_client", return_value=client):
+            events = list(AgentService.stream_chat_generator(USER_ID, "What should I do?", "", "", "", ""))
+        assert len(events) == 1 and '"type": "done"' in events[0]
+        assert "999" not in events[0]
+        assert "999" not in AgentConversation.objects.first().messages[-1]["content"]
 
     def test_chat_without_context_does_not_inject_context_ids(self):
         captured_requests = []
@@ -617,6 +640,50 @@ class TestAgentMemoryRetrieval:
     def setup_method(self):
         _clear_memory_collections()
 
+    def test_remote_embeddings_record_the_actual_model_for_both_record_types(self):
+        memory = AgentMemory(user_id=USER_ID, farm_id=FARM_ID, content="Oxygen reading", memory_type="note").save()
+        observation = MemoryObservation(user_id=USER_ID, farm_id=FARM_ID, entity_id="pond", content="Oxygen reading").save()
+        with patch("teramina.agent.services.memory_retrieval.get_embedding", return_value=[1.0] * EMBEDDING_DIM):
+            index_agent_memory(memory)
+            index_memory_observation(observation)
+            result = semantic_search_memories(FARM_ID, "oxygen", user_id=USER_ID)
+        assert result["retrieval"] == "semantic"
+        assert result["memories"][0]["source_ref"] == f"agent_memory:{memory.id}"
+        for entry in MemoryEmbedding.objects:
+            assert entry.embedding_model == EMBEDDING_MODEL
+            assert len(entry.embedding) == EMBEDDING_DIM
+
+    def test_provider_outage_uses_lexical_search_instead_of_incompatible_vectors(self):
+        other = AgentMemory(user_id=USER_ID, farm_id=FARM_ID, content="Harvest scheduled", memory_type="note").save()
+        target = AgentMemory(user_id=USER_ID, farm_id=FARM_ID, content="Oxygen reading improved", memory_type="note").save()
+        with patch("teramina.agent.services.memory_retrieval.get_embedding", return_value=[1.0] * EMBEDDING_DIM):
+            index_agent_memory(other)
+            index_agent_memory(target)
+        with patch("teramina.agent.services.memory_retrieval.get_embedding", return_value=None):
+            result = semantic_search_memories(FARM_ID, "oxygen", user_id=USER_ID, limit=1)
+        assert result["retrieval"] == "lexical_fallback"
+        assert result["memories"][0]["source_ref"] == f"agent_memory:{target.id}"
+
+    def test_same_dimension_different_models_and_legacy_wrong_dimensions_are_excluded(self):
+        memory = AgentMemory(user_id=USER_ID, farm_id=FARM_ID, content="Oxygen reading", memory_type="note").save()
+        provider = LocalHashEmbeddingProvider()
+        index_agent_memory(memory, provider)
+        entry = MemoryEmbedding.objects.first()
+        entry.embedding_model = "different-model"
+        entry.save()
+        assert semantic_search_memories(FARM_ID, "oxygen", user_id=USER_ID, provider=provider)["retrieval"] == "lexical_fallback"
+        entry.embedding_model = provider.model
+        entry.embedding = [1.0] * EMBEDDING_DIM  # Legacy remote vectors were labelled as local hash.
+        entry.save()
+        assert semantic_search_memories(FARM_ID, "oxygen", user_id=USER_ID, provider=provider)["retrieval"] == "lexical_fallback"
+
+    def test_zero_similarity_does_not_count_as_a_semantic_match(self):
+        memory = AgentMemory(user_id=USER_ID, farm_id=FARM_ID, content="Oxygen reading", memory_type="note").save()
+        provider = LocalHashEmbeddingProvider()
+        index_agent_memory(memory, provider)
+        MemoryEmbedding.objects.update(set__embedding=[0.0] * 64)
+        assert semantic_search_memories(FARM_ID, "oxygen", user_id=USER_ID, provider=provider)["retrieval"] == "lexical_fallback"
+
     def test_semantic_search_falls_back_to_lexical_without_embeddings(self):
         AgentMemory(
             user_id=USER_ID,
@@ -687,7 +754,7 @@ class TestAgentMemoryRetrieval:
         index_agent_memory(memory)
 
         with patch("teramina.agent.services.memory_retrieval.logger.info") as mock_log:
-            semantic_search_memories(FARM_ID, query="aeration", pond_id=POND_ID, user_id=USER_ID)
+            semantic_search_memories(FARM_ID, query=memory.content, pond_id=POND_ID, user_id=USER_ID)
 
         mock_log.assert_called_once()
         assert mock_log.call_args.args[1] == FARM_ID

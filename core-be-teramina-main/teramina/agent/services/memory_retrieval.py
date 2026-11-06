@@ -8,7 +8,7 @@ import time
 from datetime import datetime
 
 from teramina.agent.models.agent_model import AgentMemory, MemoryEmbedding, MemoryObservation
-from teramina.agent.services.embedding import get_embedding
+from teramina.agent.services.embedding import EMBEDDING_MODEL, get_embedding
 
 logger = logging.getLogger("teramina")
 
@@ -102,7 +102,7 @@ def index_agent_memory(memory, provider=None):
         set__source_kind="agent_memory",
         set__content=memory.content,
         set__embedding=emb,
-        set__embedding_model=getattr(provider, "model", DEFAULT_EMBEDDING_MODEL),
+        set__embedding_model=provider.model if provider is not None else EMBEDDING_MODEL,
         set__content_hash=_content_hash(memory.content),
         set__confidence=_clamp_confidence(memory.confidence),
         set__is_verified=memory.is_verified,
@@ -133,7 +133,7 @@ def index_memory_observation(observation, provider=None):
         set__source_kind="memory_observation",
         set__content=observation.content,
         set__embedding=emb,
-        set__embedding_model=getattr(provider, "model", DEFAULT_EMBEDDING_MODEL),
+        set__embedding_model=provider.model if provider is not None else EMBEDDING_MODEL,
         set__content_hash=_content_hash(observation.content),
         set__confidence=_clamp_confidence(observation.confidence),
         set__is_verified=observation.is_verified,
@@ -227,22 +227,24 @@ def semantic_search_memories(farm_id, query="", pond_id="", user_id="", limit=10
         if query_emb:
             embedding_filters = {key: value for key, value in filters.items() if value}
             embedding_filters["source_kind"] = "agent_memory"
+            embedding_filters["embedding_model"] = provider.model if provider is not None else EMBEDDING_MODEL
             embeddings = list(MemoryEmbedding.objects(**embedding_filters))
             ranked = sorted(
                 [
                     (_cosine_similarity(query_emb, embedding.embedding), embedding)
                     for embedding in embeddings
-                    if embedding.embedding
+                    if embedding.embedding and len(embedding.embedding) == len(query_emb)
                 ],
                 key=lambda item: item[0],
                 reverse=True,
             )
+            ranked = [(score, embedding) for score, embedding in ranked if score > 0]
             source_refs = [embedding.source_ref for _, embedding in ranked[:limit]]
             if source_refs:
                 memory_ids = [ref.split(":", 1)[1] for ref in source_refs if ref.startswith("agent_memory:")]
                 memories_by_id = {
                     str(memory.id): memory
-                    for memory in AgentMemory.objects(id__in=memory_ids)
+                    for memory in AgentMemory.objects(id__in=memory_ids, **filters)
                 }
                 retrieval = "semantic"
                 rows = [

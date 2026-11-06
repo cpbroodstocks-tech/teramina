@@ -287,7 +287,8 @@ def execute_run(run_id):
             save_agent_version(run, {"id": agent_id(request.initial_agent), "parent_id": "", "arm": "recursive", "generation": -1,
                 "genome": request.initial_agent.model_dump(), "selection": {}, "changes": {}, "accepted": True})
         else:
-            test_keys = {(row["cycle_id"], row["target_day"]) for row in build_examples(snapshot.records, request.target, request.horizon)["test"]}
+            test_keys = {(row["cycle_id"], row["target_day"]) for row in
+                         build_examples(snapshot.records, request.target, request.horizon, request.measured_only)["test"]}
         exposed = False
         for previous in ExperimentRun.objects(user_id=run.user_id, status="completed", request__target=request.target).only("result"):
             predictions = previous.result.get("selected_test", {}).get("predictions", [])

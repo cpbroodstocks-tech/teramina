@@ -1,4 +1,4 @@
-FROM python:3.10-slim
+FROM python:3.11-slim
 
 # install dependencies
 RUN apt-get update && apt-get install -y \
@@ -20,7 +20,7 @@ WORKDIR /app
 COPY --chown=appuser:appuser . /app
 
 # install deps as root (writes to system Python path, readable by all users)
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir --require-hashes -r requirements.lock && pip check
 
 # drop to non-root for runtime
 USER appuser

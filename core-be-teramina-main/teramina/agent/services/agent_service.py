@@ -68,7 +68,7 @@ def _enforce_safety_disclaimer(text: str) -> str:
     return text
 
 
-SYSTEM_PROMPT = """For an action recommendation, return only JSON: {"recommendation": {"state": "...", "risk": "...", "action": "...", "reason": "...", "tradeoff": "...", "next_check": "what and when", "success_signal": "...", "assumptions": [], "evidence": [{"tool": "get_cycle_metrics", "source": "exact metric source", "value": 0}]}}. Fetch get_cycle_metrics for dated evidence first. Evidence must be fresh. Never portray farmer-reported outcomes as causal proof. All model suggestions remain experimental with uncalibrated uncertainty. If data is missing, request measurements instead. For other questions, return JSON {"response": "your answer", "recommendation": null}. Never emit unstructured advice.
+SYSTEM_PROMPT = """For an action recommendation, return only JSON: {"recommendation": {"state": "...", "risk": "...", "action": "...", "reason": "...", "tradeoff": "...", "next_check": "what and when", "success_signal": "...", "assumptions": [], "evidence": [{"tool": "get_cycle_metrics", "source": "exact metric source", "value": 0}]}}. Fetch get_cycle_metrics for dated evidence first. Evidence must be fresh. Never portray farmer-reported outcomes as causal proof. All model suggestions remain experimental with uncalibrated uncertainty. If data is missing, request measurements instead. For other questions, return JSON {"response": "your answer", "recommendation": null, "evidence": []}, filling evidence with exact fresh tool/source/value citations for every number. Never emit unstructured advice.
 You are Teramina's farm management assistant for shrimp aquaculture operations.
 You help farmers understand their data, identify risks, and make better decisions.
 
@@ -80,7 +80,7 @@ Memory:
 - Do not save speculative information — only save facts the farmer has confirmed or data you have directly observed.
 
 Data integrity rules (non-negotiable):
-- Every number you state must come from a tool result returned in this conversation. If you have not called a tool and received back the number, do not state it.
+- Every number you state must come from a tool result returned in this conversation, with an exact fresh metric citation. Include an evidence array with tool, source and value in ordinary response JSON as well as recommendation cards. This includes next_check, success_signal and assumptions; do not invent numerical schedules or targets. If you have not received the number from a tool, do not state it.
 - If data is missing or a tool returned an error, say "Data unavailable for [metric]" — never estimate or infer the number.
 - If asked about a metric and you have not yet fetched it, call the appropriate tool first.
 

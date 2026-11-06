@@ -56,6 +56,19 @@ def test_sparse_or_single_cycle_cannot_be_claimed_as_rsi_transfer():
         run_rsi(records(cycles=1), RSIRequest(snapshot_id="fixture"))
 
 
+def test_rsi_preserves_status_and_respects_measured_only_filter():
+    data = records()
+    for row in data:
+        row["cells"]["abw_g"]["measurement_status"] = "interpolated"
+    result = run_rsi(data, RSIRequest(snapshot_id="fixture", generations=1))
+    assert result["evaluation_evidence"]["mode"] == "recorded_series"
+    assert set(result["evaluation_evidence"]["target_status_counts"]["test"]) == {"interpolated"}
+    for task in result["final_test"]["recursive"]["tasks"]:
+        assert all(row["measurement_status"] == "interpolated" for row in task["predictions"])
+    with pytest.raises(ValueError, match="at least six"):
+        task_suite(data, RSIRequest(snapshot_id="fixture", measured_only=True))
+
+
 def test_accepted_successor_is_the_next_proposer_and_controls_keep_seed():
     request = RSIRequest(snapshot_id="fixture", generations=3, candidates_per_generation=2, plateau_generations=3)
     with patch("teramina.research.rsi.local_successors", wraps=local_successors) as proposer:

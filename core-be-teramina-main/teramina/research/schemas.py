@@ -108,6 +108,7 @@ class ExperimentRequest(BaseModel):
     question: str = Field(default="Which forecast improves on persistence for these observations?", min_length=5, max_length=2000)
     target: Literal["abw_g", "feed_given_kg", "biomass_kg", "survival_rate", "do_mg_l", "temperature_c"] = "abw_g"
     horizon: int = Field(default=7, ge=1, le=30)
+    measured_only: bool = False
     generations: int = Field(default=1, ge=1, le=5)
     candidates_per_generation: int = Field(default=4, ge=1, le=8)
     policy: ForecastPolicy = Field(default_factory=ForecastPolicy)
@@ -145,6 +146,7 @@ class RSIRequest(BaseModel):
     question: str = Field(default="Does a research agent improve its successors on unseen aquaculture cycles?", min_length=5, max_length=2000)
     target: Literal["abw_g", "feed_given_kg", "biomass_kg", "survival_rate", "do_mg_l", "temperature_c"] = "abw_g"
     horizon: int = Field(default=7, ge=1, le=30)
+    measured_only: bool = False
     generations: int = Field(default=3, ge=1, le=5)
     candidates_per_generation: int = Field(default=3, ge=1, le=4)
     initial_agent: AgentGenome = Field(default_factory=AgentGenome)
