@@ -13,7 +13,6 @@ from .token_service import create_session_tokens
 from ...user.models.user_model import BetaAccessRequest, User
 from ...schemas.general_schema import DataErrorSchema, DataSuccessSchema
 
-from ...helpers.default_data_updater import ensure_default_data_for_user
 
 logger = logging.getLogger("teramina")
 
@@ -114,11 +113,6 @@ def signed_token_using_firebase(token):
                 picture=decoded_token["photoURL"],
             )
             user.save()
-
-        try:
-            ensure_default_data_for_user(str(user.id))
-        except Exception as exc:  # pylint: disable=broad-except
-            logger.warning("Default data seeding skipped for user %s: %s", user.email, exc)
 
         tokens = create_session_tokens(user)
 

@@ -1,6 +1,7 @@
 from unittest.mock import patch
 
 from teramina.authentication.services.google_authentication_service import signed_token_using_firebase
+from teramina.farm.models.farm_model import Farm
 from teramina.user.models.user_model import BetaAccessRequest, User
 
 
@@ -25,26 +26,23 @@ def test_firebase_login_without_seed_env_succeeds(monkeypatch):
     assert User.objects(email="new-user@teramina.io").first() is not None
 
 
-def test_existing_firebase_user_is_checked_for_default_data():
+def test_existing_firebase_user_signs_in_without_default_data_seeding():
     user = User(name="Existing Auth User", email="existing-auth-user@teramina.io").save()
 
-    with (
-        patch(
-            "teramina.authentication.services.google_authentication_service.decode_token",
-            return_value={
-                "email": user.email,
-                "displayName": user.name,
-                "photoURL": "",
-            },
-        ),
-        patch(
-            "teramina.authentication.services.google_authentication_service.ensure_default_data_for_user"
-        ) as ensure_default,
+    with patch(
+        "teramina.authentication.services.google_authentication_service.decode_token",
+        return_value={
+            "email": user.email,
+            "displayName": user.name,
+            "photoURL": "",
+        },
     ):
-        status, _ = signed_token_using_firebase("firebase-token")
+        status, payload = signed_token_using_firebase("firebase-token")
 
     assert status == 200
-    ensure_default.assert_called_once_with(str(user.id))
+    # Fresh platform: sign-in no longer seeds demo/default farm data.
+    assert not Farm.objects(user_id=str(user.id)).first()
+    assert payload.payload.get("token")
 
 
 def test_approved_beta_request_can_create_firebase_user():

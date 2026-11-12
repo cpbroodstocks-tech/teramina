@@ -3,7 +3,6 @@
   "private": true,
   "version": "0.0.0",
   "scripts": {
-    "prepare": "husky install",
     "dev": "vite",
     "build": "vite build",
     "bundle:check": "node scripts/check-bundle-budget.mjs",

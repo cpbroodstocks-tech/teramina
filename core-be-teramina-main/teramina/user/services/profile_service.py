@@ -8,7 +8,10 @@ from mongoengine.errors import DoesNotExist, InvalidQueryError, FieldDoesNotExis
 from ..schemas.profile_schema import UpdateProfileSchema
 from ...schemas.general_schema import DataErrorSchema, DataSuccessSchema
 from ..models.user_model import User
-from ...helpers.default_data_updater import ensure_default_data_for_user, sync_user_data_status
+from ...farm.models.farm_model import Farm
+from ...pond.models.pond_model import Pond
+from ...cycle.models.cycle_model import Cycle
+from ...cycle_data.models.cycle_data_model import CycleData
 
 
 class ProfileService:
@@ -77,10 +80,23 @@ class ProfileService:
         )
 
     def is_there_data_status(self, user_id):
-        """generate status existing data"""
+        """Report whether the user has any cycle data on record."""
         try:
-            ensure_default_data_for_user(user_id)
-            data = {"is_there_data": sync_user_data_status(user_id)}
+            farm_ids = [str(farm.id) for farm in Farm.objects(user_id=user_id).only("id")]
+            pond_ids = (
+                [str(pond.id) for pond in Pond.objects(farm_id__in=farm_ids).only("id")]
+                if farm_ids
+                else []
+            )
+            cycle_ids = (
+                [str(cycle.id) for cycle in Cycle.objects(pond_id__in=pond_ids).only("id")]
+                if pond_ids
+                else []
+            )
+            has_data = bool(
+                cycle_ids and CycleData.objects(cycle_id__in=cycle_ids).first()
+            )
+            data = {"is_there_data": has_data}
         except DoesNotExist as exception:
             return 400, DataErrorSchema(code=400, message=str(exception))
 

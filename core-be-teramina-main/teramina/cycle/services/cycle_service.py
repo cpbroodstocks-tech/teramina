@@ -13,18 +13,11 @@ from teramina.cycle_data.models.cycle_data_model import (
     ResultData,
     ForecastData,
 )
-from teramina.feeding.models.feed_realization_model import FeedRealization
-from teramina.feeding.models.feeding_recommendation_model import FeedingOverride, FeedingRecommendation
 from teramina.harvest.models.harvest_recommendation_model import HarvestRecommendation
 from teramina.harvest.models.harvest_record_model import HarvestRecord
 from teramina.harvest.models.harvest_scenario_model import HarvestScenario
 from teramina.cycle_data.models.cycle_model_params_model import CycleModelParams
 from teramina.cycle_data.models.upload_log_model import DataUploadLog
-from teramina.google_sheets.models.sheet_integration_model import SheetIntegration
-from teramina.google_sheets.models.sync_log_model import SheetSyncLog
-from teramina.pl_report.models.share_token_model import PLReportShareToken
-from teramina.summarize.models.insight_model import CycleInsightCache
-from teramina.benchmark.models.benchmark_model import CompletedCycleMetrics
 
 from teramina.cycle.schemas.cycle_schema import CreateCycleSchema, UpdateCycleSchema
 from teramina.schemas.general_schema import DataErrorSchema, DataSuccessSchema
@@ -41,18 +34,10 @@ class CycleService:
             ResultData,
             HarvestRecord,
             HarvestRecommendation,
-            FeedRealization,
             ForecastData,
-            FeedingRecommendation,
-            FeedingOverride,
             HarvestScenario,
             CycleModelParams,
             DataUploadLog,
-            SheetIntegration,
-            SheetSyncLog,
-            PLReportShareToken,
-            CycleInsightCache,
-            CompletedCycleMetrics,
         ]:
             data = cls.objects(cycle_id=cycle_id).first()
             if data:

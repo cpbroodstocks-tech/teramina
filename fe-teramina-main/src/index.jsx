@@ -9,8 +9,6 @@ import { theme } from "theme";
 import { queryClient } from "lib/queryClient";
 import { useFirebase } from "hooks/useFirebase";
 import ToastMessage from "components/toast-message";
-import ReactGA from "react-ga4"; // import react-ga
-import * as Sentry from "@sentry/react";
 
 import reportWebVitals from "./reportWebVitals";
 import Loader from "components/loader";
@@ -24,19 +22,6 @@ import "@fontsource/roboto/700.css";
 import "@fontsource/lato";
 
 import "locales/i18n";
-
-if (import.meta.env.VITE_GA_MEASUREMENT_ID) {
-  ReactGA.initialize(import.meta.env.VITE_GA_MEASUREMENT_ID);
-}
-
-if (import.meta.env.VITE_SENTRY_DSN) {
-  Sentry.init({
-    dsn: import.meta.env.VITE_SENTRY_DSN,
-    integrations: [Sentry.browserTracingIntegration()],
-    tracesSampleRate: 0.2,
-    environment: import.meta.env.MODE,
-  });
-}
 
 const ReactQueryDevtools = import.meta.env.DEV
   ? lazy(() =>
@@ -108,7 +93,4 @@ root.render(
   </QueryClientProvider>
 );
 
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
 reportWebVitals();

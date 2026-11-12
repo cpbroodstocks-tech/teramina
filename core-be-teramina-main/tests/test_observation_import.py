@@ -43,22 +43,8 @@ def import_file(tmp_path, imported_crop, extension, future_abw=2, separate_costs
                 pd.DataFrame({"pellets": [1] * 10}).to_excel(writer, sheet_name="cost_spending", index=False)
             frame.to_excel(writer, sheet_name="daily_data", index=False)
     module = "teramina.cycle_data.services.cycle_data_service"
-    def model_data(data):
-        result = data.copy()
-        result["category"] = "historical"
-        result["population"] = 90000 + future_abw
-        result["biomass_kg"] = result["abw"] * result["population"] / 1000
-        return result
-    def save_historical(cycle_id, data):
-        ResultData.objects(cycle_id=cycle_id).update_one(set__result_data=data.to_dict("records"), upsert=True)
-    with patch(f"{module}.CombinedDataGenerator") as generator, \
-         patch(f"{module}.waterquality_columns_checker", return_value=[]), \
-         patch(f"{module}.update_historical_data_result", side_effect=save_historical), \
-         patch(f"{module}.combine_with_df", side_effect=lambda cycle_id, df: df), \
-         patch(f"{module}.PineconeIndexing") as indexing, \
-         patch(f"{module}.update_forecast_combined_data_result"), patch(f"{module}.set_last_updated"):
-        generator.return_value.generate_data.side_effect = model_data
-        indexing.return_value.create_index.return_value = []
+    with patch(f"{module}.waterquality_columns_checker", return_value=[]), \
+         patch(f"{module}.set_last_updated"):
         code, result = CycleService().add_cycle_data(cid, str(path), uid, source_type=extension)
     assert code == 200, result.message
     return CycleData.objects(cycle_id=cid).first().result_data
@@ -87,7 +73,9 @@ def test_future_sample_cannot_change_earlier_operational_state(tmp_path, importe
         assert state["metrics"]["abw"]["observed_at"] == "2026-09-18"
         assert state["metrics"]["population"]["value"] is None
         assert state["metrics"]["biomass"]["value"] is None
-        assert any(issue["code"] == "unverified_derived_lineage" for issue in state["data_quality"])
+    # The fresh ingestion path no longer writes retrospective derived series;
+    # derived datasets live in the research module's frozen snapshots.
+    assert ResultData.objects(cycle_id=imported_crop[0]).first() is None
     assert states[0]["metrics"] == states[1]["metrics"]
 
 

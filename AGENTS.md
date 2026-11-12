@@ -57,7 +57,7 @@ Transform tasks into verifiable goals:
 
 ## Repository Structure
 
-Teramina is now a **personal aquaculture research platform**, built on its existing shrimp farming software, with two sub-projects. The project owner is the intended user and supplies operational data primarily through Excel and Google Sheets; external research is welcome. Follow `TERAMINA_RESEARCH_STRATEGY.md` for the active software-only mission and staged, evaluation-driven agent self-improvement. Farmer adoption, product–market fit, commercial validation and hardware integration are outside the current scope.
+Teramina is a personal, software-only aquaculture research platform, cut down on 2026-11-12 to the research substrate. The active direction is `METHOD_LEADER_PLAN.md`: a validated, self-improving, uncertainty-honest pond-modeling system, designed at sensor grain and operated today on manual daily records. Follow the plan's phased gates; commercial validation and hardware integration remain parked. Retired modules live in git history and tag `archive/pre-method-leader-2026-11-12`; restore from there only with a demonstrated need.
 
 - `fe-teramina-main/` — React 18 + Vite frontend
 - `core-be-teramina-main/` — Django + Django Ninja backend
@@ -74,28 +74,20 @@ Teramina is now a **personal aquaculture research platform**, built on its exist
 yarn install       # Install dependencies
 yarn dev           # Dev server with HMR
 yarn build         # Production build (outputs to dist/)
-yarn preview       # Preview production build on port 5173
 yarn lint          # ESLint check
 yarn lint:fix      # Auto-fix lint issues
 yarn typecheck     # TypeScript check
 yarn test          # Vitest test suite
 ```
 
-Pre-commit hooks (Husky) automatically run `lint:fix` then `lint` on staged files.
-
-### Lint rules (`.eslintrc.js`)
-- Double quotes, 2-space indent, 170-char max line length
-- No `console` statements
-- `react-hooks/exhaustive-deps` is disabled intentionally — do not add missing deps without understanding the reason
-
 ### Architecture
 
 ```
 src/
-├── features/       # Feature-owned pages, components, query hooks, schemas
-├── pages/          # Route-level shims and small shell pages
+├── features/       # Feature-owned pages, components, query hooks, schemas (research, auth, user)
+├── pages/          # Route-level shims (signin, signup, notfound, home)
 ├── components/     # Reusable presentational components
-├── hooks/          # Custom hooks (useDebounce, useFirebase, useLocalStorage, etc.)
+├── hooks/          # Custom hooks (useFirebase, useLocalStorage, etc.)
 ├── lib/            # Shared runtime libraries such as query client
 ├── store/          # Zustand stores
 ├── routes/         # Route definitions
@@ -108,17 +100,15 @@ src/
 
 **State management** uses TanStack Query for server state and Zustand for client state. Avoid reintroducing Context stores for data fetching or global UI state.
 
-**Path aliases** are configured in `vite.config.js` and `tsconfig.json`: `components`, `features`, `helper`, `hooks`, `lib`, `libraries`, `locales`, `pages`, `routes`, `store`, `theme`, and `widgets` (mapped to `features/dashboard`). Import through aliases when that matches existing local style.
+**Path aliases** are configured in `vite.config.js` and `tsconfig.json`: `components`, `features`, `helper`, `hooks`, `lib`, `libraries`, `locales`, `pages`, `routes`, `store`, `theme`.
 
-**Bundle splitting** in `vite.config.js` manually splits vendor chunks (MUI, Firebase, ECharts, etc.) to optimize loading.
-
-New frontend files should be TypeScript where practical. Existing `.js`/`.jsx` files do not need broad conversion unless the task already touches them.
+The frontend serves one primary surface today: the research workspace at `/dashboard/research`. The decision-twin surface from `METHOD_LEADER_PLAN.md` Phase 6 will be a new feature directory when its gates are reached.
 
 ---
 
 ## Backend (`core-be-teramina-main/`)
 
-**Stack:** Django 5.2, Django Ninja, Pydantic 2, MongoEngine/MongoDB, Celery + Redis, Pandas/NumPy, Google Sheets API, Firebase Admin SDK, Anthropic/OpenAI, Pinecone-compatible retrieval helpers, Sentry
+**Stack:** Django 5.2, Django Ninja, Pydantic 2, MongoEngine/MongoDB, Celery + Redis, Pandas/NumPy, Google Cloud Storage, Firebase Admin SDK, Sentry
 
 ### Commands
 
@@ -128,8 +118,7 @@ pip install --require-hashes -r requirements-dev.lock
 python manage.py runserver                 # Dev server
 python manage.py check                     # Django checks
 python manage.py check --deploy            # Production deployment checks
-python -m pytest -q                        # Backend test suite
-python3 manage.py runserver_plus --cert-file cert.pem --key-file key.pem  # Dev with HTTPS, when django-extensions supports it locally
+python -m pytest -q                        # Full kept test suite (see README for the focused list)
 ```
 
 API docs are available at `/api/docs` when running locally. Health checks are available at `/health/`.
@@ -147,27 +136,20 @@ All modules follow the same layered pattern:
 └── api.py          # Router registration
 ```
 
-Key modules:
+Kept modules:
 
 | Module | Responsibility |
-|--------|---------------|
-| `authentication/` | JWT-based auth via Firebase Admin SDK |
+|--------|----------------|
+| `authentication/`, `user/` | Firebase-based auth, session tokens, profile |
 | `farm/`, `pond/`, `cycle/` | Core domain entities |
-| `cycle_data/` | Time-series water & farm data per pond |
-| `harvest/`, `feeding/` | Harvest and feeding operations |
-| `formulas/` | Mathematical models: biomass, weight, SGR, population, cost, revenue |
-| `dashboard/`, `water_quality_dashboard/` | Aggregated metric views |
-| `benchmark/` | Cohort benchmarking and scheduled recomputation |
-| `google_sheets/` | Sheet template creation, preview, sync, logs, and feedback |
-| `research/` | Versioned Excel/Sheets inputs, leased experiments, forecast-policy search and recursive configurations and sandboxed MicroPython source evolution on synthetic benchmarks; see `RESEARCH_WORKSPACE.md` and `RSI_IMPLEMENTATION.md` and `CODE_RSI_DEVELOPMENT.md` |
-| `agent/` | Mnemon assistant, memory, alerts, tasks, timeline, and evals |
-| `pl_report/` | Cycle/farm/year profit-and-loss reports and share links |
-| `summarize/` | LangChain + OpenAI AI-generated farm insights |
-| `helpers/` | Shared utilities (data preprocessing, DB updater, report service, plots) |
-| `data_generator/` | Sample data generation for testing |
+| `cycle_data/` | Time-series water & farm data per pond, provenance and freshness |
+| `research/` | Versioned Excel/Sheets inputs, experiments, forecast-policy search, recursive configurations and sandboxed MicroPython source evolution on synthetic benchmarks |
+| `scientific_validation/` | Leakage-controlled backtesting baselines and completed-cycle exports |
+| `formulas/` | Growth/population/biomass/feed scenario calculators — **audit-only**: the farm-model audit (`FARM_MODEL_SIMULATION.md`) admits them only as conditional scenario generators, not pond biology |
+| `helpers/` | Shared utilities, data preprocessing, admission-audited management commands |
 
-**`formulas/harvest_optimization_formula.py`** implements Kalman filter–based state estimation for harvest optimization — the most mathematically complex part of the system.
+**Retired modules** (dashboards, Mnemon, feeding/harvest apps, google_sheets app, billing, advisory, benchmark, pl_report, summarize, water_quality_dashboard, data_generator beyond the kept utils) live in git history. Do not re-add them without a demonstrated need and a plan note.
 
-**Second Brain / Mnemon** starts from MongoEngine + MongoDB. Architecture experiments follow the research gate in `SECOND_BRAIN_ARCHITECTURE_DECISION.md`; external farmer-beta approval is no longer a prerequisite. Database/workflow migrations require a demonstrated research need, comparison and migration/rollback plan. Voice notes, offline daily log, native mobile and full graph visualization are not prerequisites for the active Excel/Google Sheets research workflow.
+`cycle_data/services/cycle_data_service.py` ingests validated raw rows with observation metadata only; derived series and forecasts are produced by the research module from frozen dataset versions.
 
 **Settings** (`teramina/settings.py`): MongoDB, Firebase Admin SDK, Google Cloud Storage, Redis/Celery, CORS/CSRF, Sentry, and production security settings are configured via environment variables. Do not relax production env validation without a deployment reason.
