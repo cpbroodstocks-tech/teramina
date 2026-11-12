@@ -16,6 +16,7 @@ from teramina.cycle_data.controllers.cycle_data_controller import (
 )
 
 from teramina.research.controllers import router as research_router
+from teramina.decision_twin.controllers import router as decision_twin_router
 
 api = NinjaAPI(
     title="Teramina Research API",
@@ -33,3 +34,4 @@ api.add_router("/cycle", cycle_router)
 api.add_router("/cycle-data", cycle_data_router)
 
 api.add_router("/research", research_router)
+api.add_router("/decision-twin", decision_twin_router)

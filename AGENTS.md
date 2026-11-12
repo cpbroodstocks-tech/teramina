@@ -144,6 +144,7 @@ Kept modules:
 | `farm/`, `pond/`, `cycle/` | Core domain entities |
 | `cycle_data/` | Time-series water & farm data per pond, provenance and freshness |
 | `research/` | Versioned Excel/Sheets inputs, experiments, forecast-policy search, recursive configurations and sandboxed MicroPython source evolution on synthetic benchmarks |
+| `decision_twin/` | Contract-v3 time-series ingestion (idempotent, history-preserving corrections), daily-fallback aggregation, synthetic sensor replay |
 | `scientific_validation/` | Leakage-controlled backtesting baselines and completed-cycle exports |
 | `formulas/` | Growth/population/biomass/feed scenario calculators — **audit-only**: the farm-model audit (`FARM_MODEL_SIMULATION.md`) admits them only as conditional scenario generators, not pond biology |
 | `helpers/` | Shared utilities, data preprocessing, admission-audited management commands |
