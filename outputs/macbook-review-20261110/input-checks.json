@@ -1,0 +1,27 @@
+[
+  {
+    "sheet": "A6",
+    "rows": 32,
+    "source_sha256": "4b418dd0efbabbceeb9d20f604a8c81bd910f9387cb16a15461c5fe2030c7e03",
+    "values_match_original": true,
+    "shared_days": [
+      1,
+      32
+    ],
+    "weight_change_g": "2.085005952"
+  },
+  {
+    "sheet": "A8",
+    "rows": 36,
+    "source_sha256": "e44bfe6bc20aeedb295342f5dc6b3d9eee9f0a24caab60321e1142d7cd46ca2f",
+    "values_match_original": true,
+    "shared_days": [
+      1,
+      32
+    ],
+    "weight_change_g": "2.168133333"
+  },
+  {
+    "A8_minus_A6_weight_change_g": "0.083127381"
+  }
+]

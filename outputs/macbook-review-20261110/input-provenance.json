@@ -1,0 +1,59 @@
+{
+  "workbook": "/Users/macbook/Documents/teramina/outputs/macbook-review-20261110/a6-a8-records.xlsx",
+  "sources": [
+    {
+      "sheet": "A6",
+      "path": "/Users/macbook/Documents/teramina/core-be-teramina-main/examples/data/A6 - cycle 3.0 - A6 (4).csv",
+      "sha256": "4b418dd0efbabbceeb9d20f604a8c81bd910f9387cb16a15461c5fe2030c7e03",
+      "rows": 32,
+      "cycle_id": "A6-cycle-3-2023",
+      "mapping": {
+        "sheet": "A6",
+        "header_row": 1,
+        "columns": {
+          "cycle_id": "U",
+          "doc": "B",
+          "abw_g": "C"
+        },
+        "measurement_statuses": {
+          "abw_g": "unknown"
+        },
+        "status_columns": {
+          "abw_g": "V"
+        },
+        "feed_basis": "unknown",
+        "decimal_separator": ".",
+        "timezone": "Asia/Jakarta",
+        "evidence_kind": "owner_observation"
+      },
+      "preparation": "Original CSV columns A:T and row positions preserved; numeric text converted to numeric cells, blanks retained. Columns U:W add the manifest cycle identifier, unknown weight status and source filename. Dates remain original text. Feed is not mapped because units and daily/cumulative meaning remain unconfirmed."
+    },
+    {
+      "sheet": "A8",
+      "path": "/Users/macbook/Documents/teramina/core-be-teramina-main/examples/data/_A8 - cycle 3.0.xlsx - A8.csv",
+      "sha256": "e44bfe6bc20aeedb295342f5dc6b3d9eee9f0a24caab60321e1142d7cd46ca2f",
+      "rows": 36,
+      "cycle_id": "A8-cycle-3-2023",
+      "mapping": {
+        "sheet": "A8",
+        "header_row": 1,
+        "columns": {
+          "cycle_id": "U",
+          "doc": "B",
+          "abw_g": "C"
+        },
+        "measurement_statuses": {
+          "abw_g": "unknown"
+        },
+        "status_columns": {
+          "abw_g": "V"
+        },
+        "feed_basis": "unknown",
+        "decimal_separator": ".",
+        "timezone": "Asia/Jakarta",
+        "evidence_kind": "owner_observation"
+      },
+      "preparation": "Original CSV columns A:T and row positions preserved; numeric text converted to numeric cells, blanks retained. Columns U:W add the manifest cycle identifier, unknown weight status and source filename. Dates remain original text. Feed is not mapped because units and daily/cumulative meaning remain unconfirmed."
+    }
+  ]
+}
