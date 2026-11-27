@@ -29,7 +29,7 @@ def generate_random_array(max_sum, max_length):
     # adjust the last value to ensure that the sum is exactly max_sum
     values[-1] += max_sum - np.sum(values)
     # shuffle the array to make it more random
-    values = np.random.shuffle(values)
+    np.random.shuffle(values)
     return values
 
 
