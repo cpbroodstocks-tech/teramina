@@ -1,0 +1,19 @@
+{
+  "request": {
+    "question": "Can agents improve their solving and successor code on synthetic research tasks?",
+    "seed_agent_id": null,
+    "initial_source": null,
+    "generations": 5,
+    "candidates_per_generation": 2,
+    "proposer": "ollama",
+    "seed": 17,
+    "max_seconds": 7200,
+    "max_output_tokens": 4096,
+    "max_total_tokens": 1000000,
+    "min_relative_gain": 0.02,
+    "max_task_regression": 0.05,
+    "plateau_generations": 2
+  },
+  "error": "Local proposal did not contain a JSON array of exactly the requested number of source strings; attempts=[{\"endpoint\": \"/api/chat\", \"format\": \"json_schema\", \"reasoning_chars\": 0, \"content_chars\": 5904, \"content_head\": \"{\\\"sources\\\": [\\\"\\\\nWINDOW = 10\\\\nSTEP = 3\\\\n\\\\ndef numeric(value, separator=\\\\\\\".\\\\\\\"):\\\\n    if isinstance(value, str):\\\\n        value = value.replace(separator, \\\\\\\".\\\\\\\")\\\\n    return float(value)\\\\n\\\\ndef forecast(task):\\\\n    history = sorted(task[\\\\\\\"history\\\\\\\"])[-10:]\\\\n    first_day, first = history[0]\\\\n    last_day, last = history[-1]\\\\n    mean_day = sum(row[0] for row in history) / len(history)\\\\n    mean_value\", \"proposal_attempt\": 1}, {\"endpoint\": \"/v1/chat/completions\", \"reasoning_chars\": 0, \"content_chars\": 4902, \"content_head\": \"```json {   \\\"sources\\\": [     \\\"WINDOW = 14\\\\nSTEP = 4\\\\ndef numeric(value, separator=\\\\\\\".\\\\\\\"):\\\\n    if isinstance(value, str):\\\\n        value = value.replace(separator, \\\\\\\".\\\\\\\")\\\\n    return float(value)\\\\ndef forecast(task):\\\\n    history = sorted(task[\\\\\\\"history\\\\\\\"])[-WINDOW:]\\\\n    first_day, first = history[0] if history else None\\\\n    last_day, last = history[-1] if history else 0\\\\n    if not history:\\\\n  \", \"proposal_attempt\": 2}]",
+  "model": "qwen3.5:4b"
+}

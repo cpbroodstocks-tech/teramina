@@ -1,0 +1,6884 @@
+{
+  "records": [
+    {
+      "record_id": "farmworld-20261130-00-2",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-00",
+      "cycle_id": "farmworld-20261130-00",
+      "doc": 2,
+      "observed_at": "2024-01-03",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A3",
+          "original": "2"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B3",
+          "measurement_status": "measured",
+          "original": "16.0"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C3",
+          "measurement_status": "measured",
+          "original": "2176.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D3",
+          "measurement_status": "measured",
+          "original": "40.9737"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E3",
+          "measurement_status": "measured",
+          "original": "85.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F3",
+          "measurement_status": "measured",
+          "original": "3.449"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G3",
+          "measurement_status": "measured",
+          "original": "21.8596"
+        }
+      },
+      "abw_g": 16.0,
+      "biomass_kg": 2176.0,
+      "feed_given_kg": 40.9737,
+      "survival_rate": 85.0,
+      "do_mg_l": 3.449,
+      "temperature_c": 21.8596
+    },
+    {
+      "record_id": "farmworld-20261130-00-3",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-00",
+      "cycle_id": "farmworld-20261130-00",
+      "doc": 3,
+      "observed_at": "2024-01-04",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A4",
+          "original": "3"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B4",
+          "measurement_status": "measured",
+          "original": "16.15"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C4",
+          "measurement_status": "measured",
+          "original": "2196.4"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D4",
+          "measurement_status": "measured",
+          "original": "42.7271"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E4",
+          "measurement_status": "measured",
+          "original": "85.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F4",
+          "measurement_status": "measured",
+          "original": "4.6814"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G4",
+          "measurement_status": "measured",
+          "original": "21.0092"
+        }
+      },
+      "abw_g": 16.15,
+      "biomass_kg": 2196.4,
+      "feed_given_kg": 42.7271,
+      "survival_rate": 85.0,
+      "do_mg_l": 4.6814,
+      "temperature_c": 21.0092
+    },
+    {
+      "record_id": "farmworld-20261130-00-4",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-00",
+      "cycle_id": "farmworld-20261130-00",
+      "doc": 4,
+      "observed_at": "2024-01-05",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A5",
+          "original": "4"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B5",
+          "measurement_status": "measured",
+          "original": "16.3"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C5",
+          "measurement_status": "measured",
+          "original": "2216.8"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D5",
+          "measurement_status": "measured",
+          "original": "38.5497"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E5",
+          "measurement_status": "measured",
+          "original": "85.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F5",
+          "measurement_status": "measured",
+          "original": "5.7772"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G5",
+          "measurement_status": "measured",
+          "original": "21.5582"
+        }
+      },
+      "abw_g": 16.3,
+      "biomass_kg": 2216.8,
+      "feed_given_kg": 38.5497,
+      "survival_rate": 85.0,
+      "do_mg_l": 5.7772,
+      "temperature_c": 21.5582
+    },
+    {
+      "record_id": "farmworld-20261130-00-5",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-00",
+      "cycle_id": "farmworld-20261130-00",
+      "doc": 5,
+      "observed_at": "2024-01-06",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A6",
+          "original": "5"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B6",
+          "measurement_status": "measured",
+          "original": "16.45"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C6",
+          "measurement_status": "measured",
+          "original": "2237.2"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D6",
+          "measurement_status": "measured",
+          "original": "33.9646"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E6",
+          "measurement_status": "measured",
+          "original": "85.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F6",
+          "measurement_status": "measured",
+          "original": "5.9113"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G6",
+          "measurement_status": "measured",
+          "original": "23.2497"
+        }
+      },
+      "abw_g": 16.45,
+      "biomass_kg": 2237.2,
+      "feed_given_kg": 33.9646,
+      "survival_rate": 85.0,
+      "do_mg_l": 5.9113,
+      "temperature_c": 23.2497
+    },
+    {
+      "record_id": "farmworld-20261130-00-6",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-00",
+      "cycle_id": "farmworld-20261130-00",
+      "doc": 6,
+      "observed_at": "2024-01-07",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A7",
+          "original": "6"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B7",
+          "measurement_status": "measured",
+          "original": "16.6"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C7",
+          "measurement_status": "measured",
+          "original": "2257.6"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D7",
+          "measurement_status": "measured",
+          "original": "51.1341"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E7",
+          "measurement_status": "measured",
+          "original": "85.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F7",
+          "measurement_status": "measured",
+          "original": "4.9826"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G7",
+          "measurement_status": "measured",
+          "original": "25.2923"
+        }
+      },
+      "abw_g": 16.6,
+      "biomass_kg": 2257.6,
+      "feed_given_kg": 51.1341,
+      "survival_rate": 85.0,
+      "do_mg_l": 4.9826,
+      "temperature_c": 25.2923
+    },
+    {
+      "record_id": "farmworld-20261130-00-7",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-00",
+      "cycle_id": "farmworld-20261130-00",
+      "doc": 7,
+      "observed_at": "2024-01-08",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A8",
+          "original": "7"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B8",
+          "measurement_status": "measured",
+          "original": "16.75"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C8",
+          "measurement_status": "measured",
+          "original": "2278.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D8",
+          "measurement_status": "measured",
+          "original": "59.9618"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E8",
+          "measurement_status": "measured",
+          "original": "85.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F8",
+          "measurement_status": "measured",
+          "original": "3.6905"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G8",
+          "measurement_status": "measured",
+          "original": "26.7303"
+        }
+      },
+      "abw_g": 16.75,
+      "biomass_kg": 2278.0,
+      "feed_given_kg": 59.9618,
+      "survival_rate": 85.0,
+      "do_mg_l": 3.6905,
+      "temperature_c": 26.7303
+    },
+    {
+      "record_id": "farmworld-20261130-00-8",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-00",
+      "cycle_id": "farmworld-20261130-00",
+      "doc": 8,
+      "observed_at": "2024-01-09",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A9",
+          "original": "8"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B9",
+          "measurement_status": "measured",
+          "original": "16.9"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C9",
+          "measurement_status": "measured",
+          "original": "2298.4"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D9",
+          "measurement_status": "measured",
+          "original": "40.5614"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E9",
+          "measurement_status": "measured",
+          "original": "85.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F9",
+          "measurement_status": "measured",
+          "original": "3.008"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G9",
+          "measurement_status": "measured",
+          "original": "26.8907"
+        }
+      },
+      "abw_g": 16.9,
+      "biomass_kg": 2298.4,
+      "feed_given_kg": 40.5614,
+      "survival_rate": 85.0,
+      "do_mg_l": 3.008,
+      "temperature_c": 26.8907
+    },
+    {
+      "record_id": "farmworld-20261130-00-9",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-00",
+      "cycle_id": "farmworld-20261130-00",
+      "doc": 9,
+      "observed_at": "2024-01-10",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A10",
+          "original": "9"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B10",
+          "measurement_status": "measured",
+          "original": "17.05"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C10",
+          "measurement_status": "measured",
+          "original": "1739.1"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D10",
+          "measurement_status": "measured",
+          "original": "39.4262"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E10",
+          "measurement_status": "measured",
+          "original": "63.75"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F10",
+          "measurement_status": "measured",
+          "original": "3.449"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G10",
+          "measurement_status": "measured",
+          "original": "25.6985"
+        }
+      },
+      "abw_g": 17.05,
+      "biomass_kg": 1739.1,
+      "feed_given_kg": 39.4262,
+      "survival_rate": 63.75,
+      "do_mg_l": 3.449,
+      "temperature_c": 25.6985
+    },
+    {
+      "record_id": "farmworld-20261130-00-10",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-00",
+      "cycle_id": "farmworld-20261130-00",
+      "doc": 10,
+      "observed_at": "2024-01-11",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A11",
+          "original": "10"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B11",
+          "measurement_status": "measured",
+          "original": "17.2"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C11",
+          "measurement_status": "measured",
+          "original": "1754.4"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D11",
+          "measurement_status": "measured",
+          "original": "26.3516"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E11",
+          "measurement_status": "measured",
+          "original": "63.75"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F11",
+          "measurement_status": "measured",
+          "original": "4.6814"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G11",
+          "measurement_status": "measured",
+          "original": "23.7116"
+        }
+      },
+      "abw_g": 17.2,
+      "biomass_kg": 1754.4,
+      "feed_given_kg": 26.3516,
+      "survival_rate": 63.75,
+      "do_mg_l": 4.6814,
+      "temperature_c": 23.7116
+    },
+    {
+      "record_id": "farmworld-20261130-00-11",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-00",
+      "cycle_id": "farmworld-20261130-00",
+      "doc": 11,
+      "observed_at": "2024-01-12",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A12",
+          "original": "11"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B12",
+          "measurement_status": "measured",
+          "original": "17.35"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C12",
+          "measurement_status": "measured",
+          "original": "1769.7"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D12",
+          "measurement_status": "measured",
+          "original": "29.0693"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E12",
+          "measurement_status": "measured",
+          "original": "63.75"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F12",
+          "measurement_status": "measured",
+          "original": "5.7772"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G12",
+          "measurement_status": "measured",
+          "original": "21.8596"
+        }
+      },
+      "abw_g": 17.35,
+      "biomass_kg": 1769.7,
+      "feed_given_kg": 29.0693,
+      "survival_rate": 63.75,
+      "do_mg_l": 5.7772,
+      "temperature_c": 21.8596
+    },
+    {
+      "record_id": "farmworld-20261130-00-12",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-00",
+      "cycle_id": "farmworld-20261130-00",
+      "doc": 12,
+      "observed_at": "2024-01-13",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A13",
+          "original": "12"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B13",
+          "measurement_status": "measured",
+          "original": "17.5"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C13",
+          "measurement_status": "measured",
+          "original": "1785.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D13",
+          "measurement_status": "measured",
+          "original": "34.1"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E13",
+          "measurement_status": "measured",
+          "original": "63.75"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F13",
+          "measurement_status": "measured",
+          "original": "5.9113"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G13",
+          "measurement_status": "measured",
+          "original": "21.0092"
+        }
+      },
+      "abw_g": 17.5,
+      "biomass_kg": 1785.0,
+      "feed_given_kg": 34.1,
+      "survival_rate": 63.75,
+      "do_mg_l": 5.9113,
+      "temperature_c": 21.0092
+    },
+    {
+      "record_id": "farmworld-20261130-00-13",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-00",
+      "cycle_id": "farmworld-20261130-00",
+      "doc": 13,
+      "observed_at": "2024-01-14",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A14",
+          "original": "13"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B14",
+          "measurement_status": "measured",
+          "original": "17.65"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C14",
+          "measurement_status": "measured",
+          "original": "1800.3"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D14",
+          "measurement_status": "measured",
+          "original": "34.337"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E14",
+          "measurement_status": "measured",
+          "original": "63.75"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F14",
+          "measurement_status": "measured",
+          "original": "4.9826"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G14",
+          "measurement_status": "measured",
+          "original": "21.5582"
+        }
+      },
+      "abw_g": 17.65,
+      "biomass_kg": 1800.3,
+      "feed_given_kg": 34.337,
+      "survival_rate": 63.75,
+      "do_mg_l": 4.9826,
+      "temperature_c": 21.5582
+    },
+    {
+      "record_id": "farmworld-20261130-00-14",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-00",
+      "cycle_id": "farmworld-20261130-00",
+      "doc": 14,
+      "observed_at": "2024-01-15",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A15",
+          "original": "14"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B15",
+          "measurement_status": "measured",
+          "original": "17.8"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C15",
+          "measurement_status": "measured",
+          "original": "1815.6"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D15",
+          "measurement_status": "measured",
+          "original": "30.9891"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E15",
+          "measurement_status": "measured",
+          "original": "63.75"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F15",
+          "measurement_status": "measured",
+          "original": "3.6905"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G15",
+          "measurement_status": "measured",
+          "original": "23.2497"
+        }
+      },
+      "abw_g": 17.8,
+      "biomass_kg": 1815.6,
+      "feed_given_kg": 30.9891,
+      "survival_rate": 63.75,
+      "do_mg_l": 3.6905,
+      "temperature_c": 23.2497
+    },
+    {
+      "record_id": "farmworld-20261130-00-15",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-00",
+      "cycle_id": "farmworld-20261130-00",
+      "doc": 15,
+      "observed_at": "2024-01-16",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A16",
+          "original": "15"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B16",
+          "measurement_status": "measured",
+          "original": "17.95"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C16",
+          "measurement_status": "measured",
+          "original": "1830.9"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D16",
+          "measurement_status": "measured",
+          "original": "24.8977"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E16",
+          "measurement_status": "measured",
+          "original": "63.75"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F16",
+          "measurement_status": "measured",
+          "original": "3.008"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G16",
+          "measurement_status": "measured",
+          "original": "25.2923"
+        }
+      },
+      "abw_g": 17.95,
+      "biomass_kg": 1830.9,
+      "feed_given_kg": 24.8977,
+      "survival_rate": 63.75,
+      "do_mg_l": 3.008,
+      "temperature_c": 25.2923
+    },
+    {
+      "record_id": "farmworld-20261130-00-16",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-00",
+      "cycle_id": "farmworld-20261130-00",
+      "doc": 16,
+      "observed_at": "2024-01-17",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A17",
+          "original": "16"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B17",
+          "measurement_status": "measured",
+          "original": "18.1"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C17",
+          "measurement_status": "measured",
+          "original": "1846.2"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D17",
+          "measurement_status": "measured",
+          "original": "39.4243"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E17",
+          "measurement_status": "measured",
+          "original": "63.75"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F17",
+          "measurement_status": "measured",
+          "original": "3.449"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G17",
+          "measurement_status": "measured",
+          "original": "26.7303"
+        }
+      },
+      "abw_g": 18.1,
+      "biomass_kg": 1846.2,
+      "feed_given_kg": 39.4243,
+      "survival_rate": 63.75,
+      "do_mg_l": 3.449,
+      "temperature_c": 26.7303
+    },
+    {
+      "record_id": "farmworld-20261130-01-2",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-01",
+      "cycle_id": "farmworld-20261130-01",
+      "doc": 2,
+      "observed_at": "2024-01-03",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A3",
+          "original": "2"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B3",
+          "measurement_status": "measured",
+          "original": "10.0"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C3",
+          "measurement_status": "measured",
+          "original": "720.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D3",
+          "measurement_status": "measured",
+          "original": "15.2511"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E3",
+          "measurement_status": "measured",
+          "original": "90.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F3",
+          "measurement_status": "measured",
+          "original": "5.9955"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G3",
+          "measurement_status": "measured",
+          "original": "23.7669"
+        }
+      },
+      "abw_g": 10.0,
+      "biomass_kg": 720.0,
+      "feed_given_kg": 15.2511,
+      "survival_rate": 90.0,
+      "do_mg_l": 5.9955,
+      "temperature_c": 23.7669
+    },
+    {
+      "record_id": "farmworld-20261130-01-3",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-01",
+      "cycle_id": "farmworld-20261130-01",
+      "doc": 3,
+      "observed_at": "2024-01-04",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A4",
+          "original": "3"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B4",
+          "measurement_status": "measured",
+          "original": "10.15"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C4",
+          "measurement_status": "measured",
+          "original": "730.8"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D4",
+          "measurement_status": "measured",
+          "original": "17.9684"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E4",
+          "measurement_status": "measured",
+          "original": "90.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F4",
+          "measurement_status": "measured",
+          "original": "5.5235"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G4",
+          "measurement_status": "measured",
+          "original": "25.744"
+        }
+      },
+      "abw_g": 10.15,
+      "biomass_kg": 730.8,
+      "feed_given_kg": 17.9684,
+      "survival_rate": 90.0,
+      "do_mg_l": 5.5235,
+      "temperature_c": 25.744
+    },
+    {
+      "record_id": "farmworld-20261130-01-4",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-01",
+      "cycle_id": "farmworld-20261130-01",
+      "doc": 4,
+      "observed_at": "2024-01-05",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A5",
+          "original": "4"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B5",
+          "measurement_status": "measured",
+          "original": "10.3"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C5",
+          "measurement_status": "measured",
+          "original": "741.6"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D5",
+          "measurement_status": "measured",
+          "original": "19.0052"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E5",
+          "measurement_status": "measured",
+          "original": "90.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F5",
+          "measurement_status": "measured",
+          "original": "4.2808"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G5",
+          "measurement_status": "measured",
+          "original": "26.905"
+        }
+      },
+      "abw_g": 10.3,
+      "biomass_kg": 741.6,
+      "feed_given_kg": 19.0052,
+      "survival_rate": 90.0,
+      "do_mg_l": 4.2808,
+      "temperature_c": 26.905
+    },
+    {
+      "record_id": "farmworld-20261130-01-5",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-01",
+      "cycle_id": "farmworld-20261130-01",
+      "doc": 5,
+      "observed_at": "2024-01-06",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A6",
+          "original": "5"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B6",
+          "measurement_status": "measured",
+          "original": "10.45"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C6",
+          "measurement_status": "measured",
+          "original": "752.4"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D6",
+          "measurement_status": "measured",
+          "original": "18.3545"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E6",
+          "measurement_status": "measured",
+          "original": "90.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F6",
+          "measurement_status": "measured",
+          "original": "3.2032"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G6",
+          "measurement_status": "measured",
+          "original": "26.7068"
+        }
+      },
+      "abw_g": 10.45,
+      "biomass_kg": 752.4,
+      "feed_given_kg": 18.3545,
+      "survival_rate": 90.0,
+      "do_mg_l": 3.2032,
+      "temperature_c": 26.7068
+    },
+    {
+      "record_id": "farmworld-20261130-01-6",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-01",
+      "cycle_id": "farmworld-20261130-01",
+      "doc": 6,
+      "observed_at": "2024-01-07",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A7",
+          "original": "6"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B7",
+          "measurement_status": "measured",
+          "original": "10.6"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C7",
+          "measurement_status": "measured",
+          "original": "763.2"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D7",
+          "measurement_status": "measured",
+          "original": "17.1304"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E7",
+          "measurement_status": "measured",
+          "original": "90.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F7",
+          "measurement_status": "measured",
+          "original": "3.1021"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G7",
+          "measurement_status": "measured",
+          "original": "25.242"
+        }
+      },
+      "abw_g": 10.6,
+      "biomass_kg": 763.2,
+      "feed_given_kg": 17.1304,
+      "survival_rate": 90.0,
+      "do_mg_l": 3.1021,
+      "temperature_c": 25.242
+    },
+    {
+      "record_id": "farmworld-20261130-01-7",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-01",
+      "cycle_id": "farmworld-20261130-01",
+      "doc": 7,
+      "observed_at": "2024-01-08",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A8",
+          "original": "7"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B8",
+          "measurement_status": "measured",
+          "original": "10.75"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C8",
+          "measurement_status": "measured",
+          "original": "774.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D8",
+          "measurement_status": "measured",
+          "original": "15.903"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E8",
+          "measurement_status": "measured",
+          "original": "90.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F8",
+          "measurement_status": "measured",
+          "original": "4.0536"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G8",
+          "measurement_status": "measured",
+          "original": "23.1961"
+        }
+      },
+      "abw_g": 10.75,
+      "biomass_kg": 774.0,
+      "feed_given_kg": 15.903,
+      "survival_rate": 90.0,
+      "do_mg_l": 4.0536,
+      "temperature_c": 23.1961
+    },
+    {
+      "record_id": "farmworld-20261130-01-8",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-01",
+      "cycle_id": "farmworld-20261130-01",
+      "doc": 8,
+      "observed_at": "2024-01-09",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A9",
+          "original": "8"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B9",
+          "measurement_status": "measured",
+          "original": "10.9"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C9",
+          "measurement_status": "measured",
+          "original": "784.8"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D9",
+          "measurement_status": "measured",
+          "original": "13.6779"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E9",
+          "measurement_status": "measured",
+          "original": "90.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F9",
+          "measurement_status": "measured",
+          "original": "5.3413"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G9",
+          "measurement_status": "measured",
+          "original": "21.5263"
+        }
+      },
+      "abw_g": 10.9,
+      "biomass_kg": 784.8,
+      "feed_given_kg": 13.6779,
+      "survival_rate": 90.0,
+      "do_mg_l": 5.3413,
+      "temperature_c": 21.5263
+    },
+    {
+      "record_id": "farmworld-20261130-01-9",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-01",
+      "cycle_id": "farmworld-20261130-01",
+      "doc": 9,
+      "observed_at": "2024-01-10",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A10",
+          "original": "9"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B10",
+          "measurement_status": "measured",
+          "original": "11.05"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C10",
+          "measurement_status": "measured",
+          "original": "596.7"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D10",
+          "measurement_status": "measured",
+          "original": "10.8437"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E10",
+          "measurement_status": "measured",
+          "original": "67.5"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F10",
+          "measurement_status": "measured",
+          "original": "5.9955"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G10",
+          "measurement_status": "measured",
+          "original": "21.014"
+        }
+      },
+      "abw_g": 11.05,
+      "biomass_kg": 596.7,
+      "feed_given_kg": 10.8437,
+      "survival_rate": 67.5,
+      "do_mg_l": 5.9955,
+      "temperature_c": 21.014
+    },
+    {
+      "record_id": "farmworld-20261130-01-10",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-01",
+      "cycle_id": "farmworld-20261130-01",
+      "doc": 10,
+      "observed_at": "2024-01-11",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A11",
+          "original": "10"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B11",
+          "measurement_status": "measured",
+          "original": "11.2"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C11",
+          "measurement_status": "measured",
+          "original": "604.8"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D11",
+          "measurement_status": "measured",
+          "original": "13.0056"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E11",
+          "measurement_status": "measured",
+          "original": "67.5"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F11",
+          "measurement_status": "measured",
+          "original": "5.5235"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G11",
+          "measurement_status": "measured",
+          "original": "21.8989"
+        }
+      },
+      "abw_g": 11.2,
+      "biomass_kg": 604.8,
+      "feed_given_kg": 13.0056,
+      "survival_rate": 67.5,
+      "do_mg_l": 5.5235,
+      "temperature_c": 21.8989
+    },
+    {
+      "record_id": "farmworld-20261130-01-11",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-01",
+      "cycle_id": "farmworld-20261130-01",
+      "doc": 11,
+      "observed_at": "2024-01-12",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A12",
+          "original": "11"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B12",
+          "measurement_status": "measured",
+          "original": "11.35"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C12",
+          "measurement_status": "measured",
+          "original": "612.9"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D12",
+          "measurement_status": "measured",
+          "original": "13.2855"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E12",
+          "measurement_status": "measured",
+          "original": "67.5"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F12",
+          "measurement_status": "measured",
+          "original": "4.2808"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G12",
+          "measurement_status": "measured",
+          "original": "23.7669"
+        }
+      },
+      "abw_g": 11.35,
+      "biomass_kg": 612.9,
+      "feed_given_kg": 13.2855,
+      "survival_rate": 67.5,
+      "do_mg_l": 4.2808,
+      "temperature_c": 23.7669
+    },
+    {
+      "record_id": "farmworld-20261130-01-12",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-01",
+      "cycle_id": "farmworld-20261130-01",
+      "doc": 12,
+      "observed_at": "2024-01-13",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A13",
+          "original": "12"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B13",
+          "measurement_status": "measured",
+          "original": "11.5"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C13",
+          "measurement_status": "measured",
+          "original": "621.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D13",
+          "measurement_status": "measured",
+          "original": "13.704"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E13",
+          "measurement_status": "measured",
+          "original": "67.5"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F13",
+          "measurement_status": "measured",
+          "original": "3.2032"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G13",
+          "measurement_status": "measured",
+          "original": "25.744"
+        }
+      },
+      "abw_g": 11.5,
+      "biomass_kg": 621.0,
+      "feed_given_kg": 13.704,
+      "survival_rate": 67.5,
+      "do_mg_l": 3.2032,
+      "temperature_c": 25.744
+    },
+    {
+      "record_id": "farmworld-20261130-01-13",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-01",
+      "cycle_id": "farmworld-20261130-01",
+      "doc": 13,
+      "observed_at": "2024-01-14",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A14",
+          "original": "13"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B14",
+          "measurement_status": "measured",
+          "original": "11.65"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C14",
+          "measurement_status": "measured",
+          "original": "629.1"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D14",
+          "measurement_status": "measured",
+          "original": "10.8204"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E14",
+          "measurement_status": "measured",
+          "original": "67.5"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F14",
+          "measurement_status": "measured",
+          "original": "3.1021"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G14",
+          "measurement_status": "measured",
+          "original": "26.905"
+        }
+      },
+      "abw_g": 11.65,
+      "biomass_kg": 629.1,
+      "feed_given_kg": 10.8204,
+      "survival_rate": 67.5,
+      "do_mg_l": 3.1021,
+      "temperature_c": 26.905
+    },
+    {
+      "record_id": "farmworld-20261130-01-14",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-01",
+      "cycle_id": "farmworld-20261130-01",
+      "doc": 14,
+      "observed_at": "2024-01-15",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A15",
+          "original": "14"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B15",
+          "measurement_status": "measured",
+          "original": "11.8"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C15",
+          "measurement_status": "measured",
+          "original": "637.2"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D15",
+          "measurement_status": "measured",
+          "original": "15.5265"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E15",
+          "measurement_status": "measured",
+          "original": "67.5"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F15",
+          "measurement_status": "measured",
+          "original": "4.0536"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G15",
+          "measurement_status": "measured",
+          "original": "26.7068"
+        }
+      },
+      "abw_g": 11.8,
+      "biomass_kg": 637.2,
+      "feed_given_kg": 15.5265,
+      "survival_rate": 67.5,
+      "do_mg_l": 4.0536,
+      "temperature_c": 26.7068
+    },
+    {
+      "record_id": "farmworld-20261130-01-15",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-01",
+      "cycle_id": "farmworld-20261130-01",
+      "doc": 15,
+      "observed_at": "2024-01-16",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A16",
+          "original": "15"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B16",
+          "measurement_status": "measured",
+          "original": "11.95"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C16",
+          "measurement_status": "measured",
+          "original": "645.3"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D16",
+          "measurement_status": "measured",
+          "original": "18.692"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E16",
+          "measurement_status": "measured",
+          "original": "67.5"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F16",
+          "measurement_status": "measured",
+          "original": "5.3413"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G16",
+          "measurement_status": "measured",
+          "original": "25.242"
+        }
+      },
+      "abw_g": 11.95,
+      "biomass_kg": 645.3,
+      "feed_given_kg": 18.692,
+      "survival_rate": 67.5,
+      "do_mg_l": 5.3413,
+      "temperature_c": 25.242
+    },
+    {
+      "record_id": "farmworld-20261130-01-16",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-01",
+      "cycle_id": "farmworld-20261130-01",
+      "doc": 16,
+      "observed_at": "2024-01-17",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A17",
+          "original": "16"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B17",
+          "measurement_status": "measured",
+          "original": "12.1"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C17",
+          "measurement_status": "measured",
+          "original": "653.4"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D17",
+          "measurement_status": "measured",
+          "original": "13.8194"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E17",
+          "measurement_status": "measured",
+          "original": "67.5"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F17",
+          "measurement_status": "measured",
+          "original": "5.9955"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G17",
+          "measurement_status": "measured",
+          "original": "23.1961"
+        }
+      },
+      "abw_g": 12.1,
+      "biomass_kg": 653.4,
+      "feed_given_kg": 13.8194,
+      "survival_rate": 67.5,
+      "do_mg_l": 5.9955,
+      "temperature_c": 23.1961
+    },
+    {
+      "record_id": "farmworld-20261130-02-2",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-02",
+      "cycle_id": "farmworld-20261130-02",
+      "doc": 2,
+      "observed_at": "2024-01-03",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A3",
+          "original": "2"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B3",
+          "measurement_status": "measured",
+          "original": "12.0"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C3",
+          "measurement_status": "measured",
+          "original": "720.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D3",
+          "measurement_status": "measured",
+          "original": "16.4366"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E3",
+          "measurement_status": "measured",
+          "original": "75.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F3",
+          "measurement_status": "measured",
+          "original": "4.5122"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G3",
+          "measurement_status": "measured",
+          "original": "26.9999"
+        }
+      },
+      "abw_g": 12.0,
+      "biomass_kg": 720.0,
+      "feed_given_kg": 16.4366,
+      "survival_rate": 75.0,
+      "do_mg_l": 4.5122,
+      "temperature_c": 26.9999
+    },
+    {
+      "record_id": "farmworld-20261130-02-3",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-02",
+      "cycle_id": "farmworld-20261130-02",
+      "doc": 3,
+      "observed_at": "2024-01-04",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A4",
+          "original": "3"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B4",
+          "measurement_status": "measured",
+          "original": "12.15"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C4",
+          "measurement_status": "measured",
+          "original": "729.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D4",
+          "measurement_status": "measured",
+          "original": "16.5194"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E4",
+          "measurement_status": "measured",
+          "original": "75.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F4",
+          "measurement_status": "measured",
+          "original": "3.3349"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G4",
+          "measurement_status": "measured",
+          "original": "26.3138"
+        }
+      },
+      "abw_g": 12.15,
+      "biomass_kg": 729.0,
+      "feed_given_kg": 16.5194,
+      "survival_rate": 75.0,
+      "do_mg_l": 3.3349,
+      "temperature_c": 26.3138
+    },
+    {
+      "record_id": "farmworld-20261130-02-4",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-02",
+      "cycle_id": "farmworld-20261130-02",
+      "doc": 4,
+      "observed_at": "2024-01-05",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A5",
+          "original": "4"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B5",
+          "measurement_status": "measured",
+          "original": "12.3"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C5",
+          "measurement_status": "measured",
+          "original": "738.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D5",
+          "measurement_status": "measured",
+          "original": "14.7588"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E5",
+          "measurement_status": "measured",
+          "original": "75.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F5",
+          "measurement_status": "measured",
+          "original": "3.0349"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G5",
+          "measurement_status": "measured",
+          "original": "24.545"
+        }
+      },
+      "abw_g": 12.3,
+      "biomass_kg": 738.0,
+      "feed_given_kg": 14.7588,
+      "survival_rate": 75.0,
+      "do_mg_l": 3.0349,
+      "temperature_c": 24.545
+    },
+    {
+      "record_id": "farmworld-20261130-02-5",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-02",
+      "cycle_id": "farmworld-20261130-02",
+      "doc": 5,
+      "observed_at": "2024-01-06",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A6",
+          "original": "5"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B6",
+          "measurement_status": "measured",
+          "original": "12.45"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C6",
+          "measurement_status": "measured",
+          "original": "747.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D6",
+          "measurement_status": "measured",
+          "original": "15.6148"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E6",
+          "measurement_status": "measured",
+          "original": "75.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F6",
+          "measurement_status": "measured",
+          "original": "3.8382"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G6",
+          "measurement_status": "measured",
+          "original": "22.5212"
+        }
+      },
+      "abw_g": 12.45,
+      "biomass_kg": 747.0,
+      "feed_given_kg": 15.6148,
+      "survival_rate": 75.0,
+      "do_mg_l": 3.8382,
+      "temperature_c": 22.5212
+    },
+    {
+      "record_id": "farmworld-20261130-02-6",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-02",
+      "cycle_id": "farmworld-20261130-02",
+      "doc": 6,
+      "observed_at": "2024-01-07",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A7",
+          "original": "6"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B7",
+          "measurement_status": "measured",
+          "original": "12.6"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C7",
+          "measurement_status": "measured",
+          "original": "756.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D7",
+          "measurement_status": "measured",
+          "original": "13.8165"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E7",
+          "measurement_status": "measured",
+          "original": "75.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F7",
+          "measurement_status": "measured",
+          "original": "5.1398"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G7",
+          "measurement_status": "measured",
+          "original": "21.1894"
+        }
+      },
+      "abw_g": 12.6,
+      "biomass_kg": 756.0,
+      "feed_given_kg": 13.8165,
+      "survival_rate": 75.0,
+      "do_mg_l": 5.1398,
+      "temperature_c": 21.1894
+    },
+    {
+      "record_id": "farmworld-20261130-02-7",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-02",
+      "cycle_id": "farmworld-20261130-02",
+      "doc": 7,
+      "observed_at": "2024-01-08",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A8",
+          "original": "7"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B8",
+          "measurement_status": "measured",
+          "original": "12.75"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C8",
+          "measurement_status": "measured",
+          "original": "765.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D8",
+          "measurement_status": "measured",
+          "original": "12.4381"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E8",
+          "measurement_status": "measured",
+          "original": "75.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F8",
+          "measurement_status": "measured",
+          "original": "5.9596"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G8",
+          "measurement_status": "measured",
+          "original": "21.1727"
+        }
+      },
+      "abw_g": 12.75,
+      "biomass_kg": 765.0,
+      "feed_given_kg": 12.4381,
+      "survival_rate": 75.0,
+      "do_mg_l": 5.9596,
+      "temperature_c": 21.1727
+    },
+    {
+      "record_id": "farmworld-20261130-02-8",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-02",
+      "cycle_id": "farmworld-20261130-02",
+      "doc": 8,
+      "observed_at": "2024-01-09",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A9",
+          "original": "8"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B9",
+          "measurement_status": "measured",
+          "original": "12.9"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C9",
+          "measurement_status": "measured",
+          "original": "774.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D9",
+          "measurement_status": "measured",
+          "original": "14.0077"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E9",
+          "measurement_status": "measured",
+          "original": "75.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F9",
+          "measurement_status": "measured",
+          "original": "5.6803"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G9",
+          "measurement_status": "measured",
+          "original": "22.4789"
+        }
+      },
+      "abw_g": 12.9,
+      "biomass_kg": 774.0,
+      "feed_given_kg": 14.0077,
+      "survival_rate": 75.0,
+      "do_mg_l": 5.6803,
+      "temperature_c": 22.4789
+    },
+    {
+      "record_id": "farmworld-20261130-02-9",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-02",
+      "cycle_id": "farmworld-20261130-02",
+      "doc": 9,
+      "observed_at": "2024-01-10",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A10",
+          "original": "9"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B10",
+          "measurement_status": "measured",
+          "original": "13.05"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C10",
+          "measurement_status": "measured",
+          "original": "783.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D10",
+          "measurement_status": "measured",
+          "original": "22.2192"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E10",
+          "measurement_status": "measured",
+          "original": "75.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F10",
+          "measurement_status": "measured",
+          "original": "4.5122"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G10",
+          "measurement_status": "measured",
+          "original": "24.4968"
+        }
+      },
+      "abw_g": 13.05,
+      "biomass_kg": 783.0,
+      "feed_given_kg": 22.2192,
+      "survival_rate": 75.0,
+      "do_mg_l": 4.5122,
+      "temperature_c": 24.4968
+    },
+    {
+      "record_id": "farmworld-20261130-02-10",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-02",
+      "cycle_id": "farmworld-20261130-02",
+      "doc": 10,
+      "observed_at": "2024-01-11",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A11",
+          "original": "10"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B11",
+          "measurement_status": "measured",
+          "original": "13.2"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C11",
+          "measurement_status": "measured",
+          "original": "792.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D11",
+          "measurement_status": "measured",
+          "original": "19.9236"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E11",
+          "measurement_status": "measured",
+          "original": "75.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F11",
+          "measurement_status": "measured",
+          "original": "3.3349"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G11",
+          "measurement_status": "measured",
+          "original": "26.2823"
+        }
+      },
+      "abw_g": 13.2,
+      "biomass_kg": 792.0,
+      "feed_given_kg": 19.9236,
+      "survival_rate": 75.0,
+      "do_mg_l": 3.3349,
+      "temperature_c": 26.2823
+    },
+    {
+      "record_id": "farmworld-20261130-02-11",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-02",
+      "cycle_id": "farmworld-20261130-02",
+      "doc": 11,
+      "observed_at": "2024-01-12",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A12",
+          "original": "11"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B12",
+          "measurement_status": "measured",
+          "original": "13.35"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C12",
+          "measurement_status": "measured",
+          "original": "801.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D12",
+          "measurement_status": "measured",
+          "original": "13.6662"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E12",
+          "measurement_status": "measured",
+          "original": "75.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F12",
+          "measurement_status": "measured",
+          "original": "3.0349"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G12",
+          "measurement_status": "measured",
+          "original": "26.9999"
+        }
+      },
+      "abw_g": 13.35,
+      "biomass_kg": 801.0,
+      "feed_given_kg": 13.6662,
+      "survival_rate": 75.0,
+      "do_mg_l": 3.0349,
+      "temperature_c": 26.9999
+    },
+    {
+      "record_id": "farmworld-20261130-02-12",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-02",
+      "cycle_id": "farmworld-20261130-02",
+      "doc": 12,
+      "observed_at": "2024-01-13",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A13",
+          "original": "12"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B13",
+          "measurement_status": "measured",
+          "original": "13.5"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C13",
+          "measurement_status": "measured",
+          "original": "810.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D13",
+          "measurement_status": "measured",
+          "original": "17.8142"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E13",
+          "measurement_status": "measured",
+          "original": "75.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F13",
+          "measurement_status": "measured",
+          "original": "3.8382"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G13",
+          "measurement_status": "measured",
+          "original": "26.3138"
+        }
+      },
+      "abw_g": 13.5,
+      "biomass_kg": 810.0,
+      "feed_given_kg": 17.8142,
+      "survival_rate": 75.0,
+      "do_mg_l": 3.8382,
+      "temperature_c": 26.3138
+    },
+    {
+      "record_id": "farmworld-20261130-02-13",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-02",
+      "cycle_id": "farmworld-20261130-02",
+      "doc": 13,
+      "observed_at": "2024-01-14",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A14",
+          "original": "13"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B14",
+          "measurement_status": "measured",
+          "original": "13.65"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C14",
+          "measurement_status": "measured",
+          "original": "819.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D14",
+          "measurement_status": "measured",
+          "original": "20.0724"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E14",
+          "measurement_status": "measured",
+          "original": "75.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F14",
+          "measurement_status": "measured",
+          "original": "5.1398"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G14",
+          "measurement_status": "measured",
+          "original": "24.545"
+        }
+      },
+      "abw_g": 13.65,
+      "biomass_kg": 819.0,
+      "feed_given_kg": 20.0724,
+      "survival_rate": 75.0,
+      "do_mg_l": 5.1398,
+      "temperature_c": 24.545
+    },
+    {
+      "record_id": "farmworld-20261130-02-14",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-02",
+      "cycle_id": "farmworld-20261130-02",
+      "doc": 14,
+      "observed_at": "2024-01-15",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A15",
+          "original": "14"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B15",
+          "measurement_status": "measured",
+          "original": "13.8"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C15",
+          "measurement_status": "measured",
+          "original": "828.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D15",
+          "measurement_status": "measured",
+          "original": "16.7914"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E15",
+          "measurement_status": "measured",
+          "original": "75.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F15",
+          "measurement_status": "measured",
+          "original": "5.9596"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G15",
+          "measurement_status": "measured",
+          "original": "22.5212"
+        }
+      },
+      "abw_g": 13.8,
+      "biomass_kg": 828.0,
+      "feed_given_kg": 16.7914,
+      "survival_rate": 75.0,
+      "do_mg_l": 5.9596,
+      "temperature_c": 22.5212
+    },
+    {
+      "record_id": "farmworld-20261130-02-15",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-02",
+      "cycle_id": "farmworld-20261130-02",
+      "doc": 15,
+      "observed_at": "2024-01-16",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A16",
+          "original": "15"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B16",
+          "measurement_status": "measured",
+          "original": "13.95"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C16",
+          "measurement_status": "measured",
+          "original": "837.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D16",
+          "measurement_status": "measured",
+          "original": "16.9214"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E16",
+          "measurement_status": "measured",
+          "original": "75.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F16",
+          "measurement_status": "measured",
+          "original": "5.6803"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G16",
+          "measurement_status": "measured",
+          "original": "21.1894"
+        }
+      },
+      "abw_g": 13.95,
+      "biomass_kg": 837.0,
+      "feed_given_kg": 16.9214,
+      "survival_rate": 75.0,
+      "do_mg_l": 5.6803,
+      "temperature_c": 21.1894
+    },
+    {
+      "record_id": "farmworld-20261130-02-16",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-02",
+      "cycle_id": "farmworld-20261130-02",
+      "doc": 16,
+      "observed_at": "2024-01-17",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A17",
+          "original": "16"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B17",
+          "measurement_status": "measured",
+          "original": "14.1"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C17",
+          "measurement_status": "measured",
+          "original": "846.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D17",
+          "measurement_status": "measured",
+          "original": "14.9838"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E17",
+          "measurement_status": "measured",
+          "original": "75.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F17",
+          "measurement_status": "measured",
+          "original": "4.5122"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G17",
+          "measurement_status": "measured",
+          "original": "21.1727"
+        }
+      },
+      "abw_g": 14.1,
+      "biomass_kg": 846.0,
+      "feed_given_kg": 14.9838,
+      "survival_rate": 75.0,
+      "do_mg_l": 4.5122,
+      "temperature_c": 21.1727
+    },
+    {
+      "record_id": "farmworld-20261130-03-2",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-03",
+      "cycle_id": "farmworld-20261130-03",
+      "doc": 2,
+      "observed_at": "2024-01-03",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A3",
+          "original": "2"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B3",
+          "measurement_status": "measured",
+          "original": "5.0"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C3",
+          "measurement_status": "measured",
+          "original": "450.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D3",
+          "measurement_status": "measured",
+          "original": "13.2377"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E3",
+          "measurement_status": "measured",
+          "original": "90.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F3",
+          "measurement_status": "measured",
+          "original": "3.2678"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G3",
+          "measurement_status": "measured",
+          "original": "25.7106"
+        }
+      },
+      "abw_g": 5.0,
+      "biomass_kg": 450.0,
+      "feed_given_kg": 13.2377,
+      "survival_rate": 90.0,
+      "do_mg_l": 3.2678,
+      "temperature_c": 25.7106
+    },
+    {
+      "record_id": "farmworld-20261130-03-3",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-03",
+      "cycle_id": "farmworld-20261130-03",
+      "doc": 3,
+      "observed_at": "2024-01-04",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A4",
+          "original": "3"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B4",
+          "measurement_status": "measured",
+          "original": "5.15"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C4",
+          "measurement_status": "measured",
+          "original": "456.1429"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D4",
+          "measurement_status": "measured",
+          "original": "10.2132"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E4",
+          "measurement_status": "measured",
+          "original": "88.5714"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F4",
+          "measurement_status": "measured",
+          "original": "3.063"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G4",
+          "measurement_status": "measured",
+          "original": "23.7263"
+        }
+      },
+      "abw_g": 5.15,
+      "biomass_kg": 456.1429,
+      "feed_given_kg": 10.2132,
+      "survival_rate": 88.5714,
+      "do_mg_l": 3.063,
+      "temperature_c": 23.7263
+    },
+    {
+      "record_id": "farmworld-20261130-03-4",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-03",
+      "cycle_id": "farmworld-20261130-03",
+      "doc": 4,
+      "observed_at": "2024-01-05",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A5",
+          "original": "4"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B5",
+          "measurement_status": "measured",
+          "original": "5.3"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C5",
+          "measurement_status": "measured",
+          "original": "461.8571"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D5",
+          "measurement_status": "measured",
+          "original": "14.378"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E5",
+          "measurement_status": "measured",
+          "original": "87.1429"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F5",
+          "measurement_status": "measured",
+          "original": "3.9403"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G5",
+          "measurement_status": "measured",
+          "original": "21.87"
+        }
+      },
+      "abw_g": 5.3,
+      "biomass_kg": 461.8571,
+      "feed_given_kg": 14.378,
+      "survival_rate": 87.1429,
+      "do_mg_l": 3.9403,
+      "temperature_c": 21.87
+    },
+    {
+      "record_id": "farmworld-20261130-03-5",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-03",
+      "cycle_id": "farmworld-20261130-03",
+      "doc": 5,
+      "observed_at": "2024-01-06",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A6",
+          "original": "5"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B6",
+          "measurement_status": "measured",
+          "original": "5.45"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C6",
+          "measurement_status": "measured",
+          "original": "467.1429"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D6",
+          "measurement_status": "measured",
+          "original": "13.1457"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E6",
+          "measurement_status": "measured",
+          "original": "85.7143"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F6",
+          "measurement_status": "measured",
+          "original": "5.2391"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G6",
+          "measurement_status": "measured",
+          "original": "21.0104"
+        }
+      },
+      "abw_g": 5.45,
+      "biomass_kg": 467.1429,
+      "feed_given_kg": 13.1457,
+      "survival_rate": 85.7143,
+      "do_mg_l": 5.2391,
+      "temperature_c": 21.0104
+    },
+    {
+      "record_id": "farmworld-20261130-03-6",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-03",
+      "cycle_id": "farmworld-20261130-03",
+      "doc": 6,
+      "observed_at": "2024-01-07",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A7",
+          "original": "6"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B7",
+          "measurement_status": "measured",
+          "original": "5.6"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C7",
+          "measurement_status": "measured",
+          "original": "472.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D7",
+          "measurement_status": "measured",
+          "original": "11.2816"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E7",
+          "measurement_status": "measured",
+          "original": "84.2857"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F7",
+          "measurement_status": "measured",
+          "original": "5.9813"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G7",
+          "measurement_status": "measured",
+          "original": "21.5496"
+        }
+      },
+      "abw_g": 5.6,
+      "biomass_kg": 472.0,
+      "feed_given_kg": 11.2816,
+      "survival_rate": 84.2857,
+      "do_mg_l": 5.9813,
+      "temperature_c": 21.5496
+    },
+    {
+      "record_id": "farmworld-20261130-03-7",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-03",
+      "cycle_id": "farmworld-20261130-03",
+      "doc": 7,
+      "observed_at": "2024-01-08",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A8",
+          "original": "7"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B8",
+          "measurement_status": "measured",
+          "original": "5.75"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C8",
+          "measurement_status": "measured",
+          "original": "476.4286"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D8",
+          "measurement_status": "measured",
+          "original": "11.936"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E8",
+          "measurement_status": "measured",
+          "original": "82.8571"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F8",
+          "measurement_status": "measured",
+          "original": "5.6081"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G8",
+          "measurement_status": "measured",
+          "original": "23.2354"
+        }
+      },
+      "abw_g": 5.75,
+      "biomass_kg": 476.4286,
+      "feed_given_kg": 11.936,
+      "survival_rate": 82.8571,
+      "do_mg_l": 5.6081,
+      "temperature_c": 23.2354
+    },
+    {
+      "record_id": "farmworld-20261130-03-8",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-03",
+      "cycle_id": "farmworld-20261130-03",
+      "doc": 8,
+      "observed_at": "2024-01-09",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A9",
+          "original": "8"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B9",
+          "measurement_status": "measured",
+          "original": "5.9"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C9",
+          "measurement_status": "measured",
+          "original": "480.4286"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D9",
+          "measurement_status": "measured",
+          "original": "18.5341"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E9",
+          "measurement_status": "measured",
+          "original": "81.4286"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F9",
+          "measurement_status": "measured",
+          "original": "4.4004"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G9",
+          "measurement_status": "measured",
+          "original": "25.279"
+        }
+      },
+      "abw_g": 5.9,
+      "biomass_kg": 480.4286,
+      "feed_given_kg": 18.5341,
+      "survival_rate": 81.4286,
+      "do_mg_l": 4.4004,
+      "temperature_c": 25.279
+    },
+    {
+      "record_id": "farmworld-20261130-03-9",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-03",
+      "cycle_id": "farmworld-20261130-03",
+      "doc": 9,
+      "observed_at": "2024-01-10",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A10",
+          "original": "9"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B10",
+          "measurement_status": "measured",
+          "original": "6.05"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C10",
+          "measurement_status": "measured",
+          "original": "484.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D10",
+          "measurement_status": "measured",
+          "original": "15.64"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E10",
+          "measurement_status": "measured",
+          "original": "80.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F10",
+          "measurement_status": "measured",
+          "original": "3.2678"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G10",
+          "measurement_status": "measured",
+          "original": "26.7241"
+        }
+      },
+      "abw_g": 6.05,
+      "biomass_kg": 484.0,
+      "feed_given_kg": 15.64,
+      "survival_rate": 80.0,
+      "do_mg_l": 3.2678,
+      "temperature_c": 26.7241
+    },
+    {
+      "record_id": "farmworld-20261130-03-10",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-03",
+      "cycle_id": "farmworld-20261130-03",
+      "doc": 10,
+      "observed_at": "2024-01-11",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A11",
+          "original": "10"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B11",
+          "measurement_status": "measured",
+          "original": "6.2"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C11",
+          "measurement_status": "measured",
+          "original": "487.1429"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D11",
+          "measurement_status": "measured",
+          "original": "11.9706"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E11",
+          "measurement_status": "measured",
+          "original": "78.5714"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F11",
+          "measurement_status": "measured",
+          "original": "3.063"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G11",
+          "measurement_status": "measured",
+          "original": "26.8946"
+        }
+      },
+      "abw_g": 6.2,
+      "biomass_kg": 487.1429,
+      "feed_given_kg": 11.9706,
+      "survival_rate": 78.5714,
+      "do_mg_l": 3.063,
+      "temperature_c": 26.8946
+    },
+    {
+      "record_id": "farmworld-20261130-03-11",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-03",
+      "cycle_id": "farmworld-20261130-03",
+      "doc": 11,
+      "observed_at": "2024-01-12",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A12",
+          "original": "11"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B12",
+          "measurement_status": "measured",
+          "original": "6.35"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C12",
+          "measurement_status": "measured",
+          "original": "489.8571"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D12",
+          "measurement_status": "measured",
+          "original": "14.4644"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E12",
+          "measurement_status": "measured",
+          "original": "77.1429"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F12",
+          "measurement_status": "measured",
+          "original": "3.9403"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G12",
+          "measurement_status": "measured",
+          "original": "25.7106"
+        }
+      },
+      "abw_g": 6.35,
+      "biomass_kg": 489.8571,
+      "feed_given_kg": 14.4644,
+      "survival_rate": 77.1429,
+      "do_mg_l": 3.9403,
+      "temperature_c": 25.7106
+    },
+    {
+      "record_id": "farmworld-20261130-03-12",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-03",
+      "cycle_id": "farmworld-20261130-03",
+      "doc": 12,
+      "observed_at": "2024-01-13",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A13",
+          "original": "12"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B13",
+          "measurement_status": "measured",
+          "original": "6.5"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C13",
+          "measurement_status": "measured",
+          "original": "492.1429"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D13",
+          "measurement_status": "measured",
+          "original": "11.5869"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E13",
+          "measurement_status": "measured",
+          "original": "75.7143"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F13",
+          "measurement_status": "measured",
+          "original": "5.2391"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G13",
+          "measurement_status": "measured",
+          "original": "23.7263"
+        }
+      },
+      "abw_g": 6.5,
+      "biomass_kg": 492.1429,
+      "feed_given_kg": 11.5869,
+      "survival_rate": 75.7143,
+      "do_mg_l": 5.2391,
+      "temperature_c": 23.7263
+    },
+    {
+      "record_id": "farmworld-20261130-03-13",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-03",
+      "cycle_id": "farmworld-20261130-03",
+      "doc": 13,
+      "observed_at": "2024-01-14",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A14",
+          "original": "13"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B14",
+          "measurement_status": "measured",
+          "original": "6.65"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C14",
+          "measurement_status": "measured",
+          "original": "494.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D14",
+          "measurement_status": "measured",
+          "original": "13.6786"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E14",
+          "measurement_status": "measured",
+          "original": "74.2857"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F14",
+          "measurement_status": "measured",
+          "original": "5.9813"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G14",
+          "measurement_status": "measured",
+          "original": "21.87"
+        }
+      },
+      "abw_g": 6.65,
+      "biomass_kg": 494.0,
+      "feed_given_kg": 13.6786,
+      "survival_rate": 74.2857,
+      "do_mg_l": 5.9813,
+      "temperature_c": 21.87
+    },
+    {
+      "record_id": "farmworld-20261130-03-14",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-03",
+      "cycle_id": "farmworld-20261130-03",
+      "doc": 14,
+      "observed_at": "2024-01-15",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A15",
+          "original": "14"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B15",
+          "measurement_status": "measured",
+          "original": "6.8"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C15",
+          "measurement_status": "measured",
+          "original": "495.4286"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D15",
+          "measurement_status": "measured",
+          "original": "13.5529"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E15",
+          "measurement_status": "measured",
+          "original": "72.8571"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F15",
+          "measurement_status": "measured",
+          "original": "5.6081"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G15",
+          "measurement_status": "measured",
+          "original": "21.0104"
+        }
+      },
+      "abw_g": 6.8,
+      "biomass_kg": 495.4286,
+      "feed_given_kg": 13.5529,
+      "survival_rate": 72.8571,
+      "do_mg_l": 5.6081,
+      "temperature_c": 21.0104
+    },
+    {
+      "record_id": "farmworld-20261130-03-15",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-03",
+      "cycle_id": "farmworld-20261130-03",
+      "doc": 15,
+      "observed_at": "2024-01-16",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A16",
+          "original": "15"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B16",
+          "measurement_status": "measured",
+          "original": "6.95"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C16",
+          "measurement_status": "measured",
+          "original": "496.4286"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D16",
+          "measurement_status": "measured",
+          "original": "12.2598"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E16",
+          "measurement_status": "measured",
+          "original": "71.4286"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F16",
+          "measurement_status": "measured",
+          "original": "4.4004"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G16",
+          "measurement_status": "measured",
+          "original": "21.5496"
+        }
+      },
+      "abw_g": 6.95,
+      "biomass_kg": 496.4286,
+      "feed_given_kg": 12.2598,
+      "survival_rate": 71.4286,
+      "do_mg_l": 4.4004,
+      "temperature_c": 21.5496
+    },
+    {
+      "record_id": "farmworld-20261130-03-16",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-03",
+      "cycle_id": "farmworld-20261130-03",
+      "doc": 16,
+      "observed_at": "2024-01-17",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A17",
+          "original": "16"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B17",
+          "measurement_status": "measured",
+          "original": "7.1"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C17",
+          "measurement_status": "measured",
+          "original": "497.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D17",
+          "measurement_status": "measured",
+          "original": "8.8548"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E17",
+          "measurement_status": "measured",
+          "original": "70.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F17",
+          "measurement_status": "measured",
+          "original": "3.2678"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G17",
+          "measurement_status": "measured",
+          "original": "23.2354"
+        }
+      },
+      "abw_g": 7.1,
+      "biomass_kg": 497.0,
+      "feed_given_kg": 8.8548,
+      "survival_rate": 70.0,
+      "do_mg_l": 3.2678,
+      "temperature_c": 23.2354
+    },
+    {
+      "record_id": "farmworld-20261130-04-2",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-04",
+      "cycle_id": "farmworld-20261130-04",
+      "doc": 2,
+      "observed_at": "2024-01-03",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A3",
+          "original": "2"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B3",
+          "measurement_status": "measured",
+          "original": "12.0"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C3",
+          "measurement_status": "measured",
+          "original": "1020.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D3",
+          "measurement_status": "measured",
+          "original": "21.6439"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E3",
+          "measurement_status": "measured",
+          "original": "85.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F3",
+          "measurement_status": "measured",
+          "original": "4.5578"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G3",
+          "measurement_status": "measured",
+          "original": "21.0022"
+        }
+      },
+      "abw_g": 12.0,
+      "biomass_kg": 1020.0,
+      "feed_given_kg": 21.6439,
+      "survival_rate": 85.0,
+      "do_mg_l": 4.5578,
+      "temperature_c": 21.0022
+    },
+    {
+      "record_id": "farmworld-20261130-04-3",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-04",
+      "cycle_id": "farmworld-20261130-04",
+      "doc": 3,
+      "observed_at": "2024-01-04",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A4",
+          "original": "3"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B4",
+          "measurement_status": "measured",
+          "original": "12.15"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C4",
+          "measurement_status": "measured",
+          "original": "1032.75"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D4",
+          "measurement_status": "measured",
+          "original": "20.8202"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E4",
+          "measurement_status": "measured",
+          "original": "85.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F4",
+          "measurement_status": "measured",
+          "original": "5.7079"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G4",
+          "measurement_status": "measured",
+          "original": "21.7779"
+        }
+      },
+      "abw_g": 12.15,
+      "biomass_kg": 1032.75,
+      "feed_given_kg": 20.8202,
+      "survival_rate": 85.0,
+      "do_mg_l": 5.7079,
+      "temperature_c": 21.7779
+    },
+    {
+      "record_id": "farmworld-20261130-04-4",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-04",
+      "cycle_id": "farmworld-20261130-04",
+      "doc": 4,
+      "observed_at": "2024-01-05",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A5",
+          "original": "4"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B5",
+          "measurement_status": "measured",
+          "original": "12.3"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C5",
+          "measurement_status": "measured",
+          "original": "1045.5"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D5",
+          "measurement_status": "measured",
+          "original": "17.6841"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E5",
+          "measurement_status": "measured",
+          "original": "85.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F5",
+          "measurement_status": "measured",
+          "original": "5.9484"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G5",
+          "measurement_status": "measured",
+          "original": "23.5933"
+        }
+      },
+      "abw_g": 12.3,
+      "biomass_kg": 1045.5,
+      "feed_given_kg": 17.6841,
+      "survival_rate": 85.0,
+      "do_mg_l": 5.9484,
+      "temperature_c": 23.5933
+    },
+    {
+      "record_id": "farmworld-20261130-04-5",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-04",
+      "cycle_id": "farmworld-20261130-04",
+      "doc": 5,
+      "observed_at": "2024-01-06",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A6",
+          "original": "5"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B6",
+          "measurement_status": "measured",
+          "original": "12.45"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C6",
+          "measurement_status": "measured",
+          "original": "1058.25"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D6",
+          "measurement_status": "measured",
+          "original": "24.7848"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E6",
+          "measurement_status": "measured",
+          "original": "85.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F6",
+          "measurement_status": "measured",
+          "original": "5.0983"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G6",
+          "measurement_status": "measured",
+          "original": "25.599"
+        }
+      },
+      "abw_g": 12.45,
+      "biomass_kg": 1058.25,
+      "feed_given_kg": 24.7848,
+      "survival_rate": 85.0,
+      "do_mg_l": 5.0983,
+      "temperature_c": 25.599
+    },
+    {
+      "record_id": "farmworld-20261130-04-6",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-04",
+      "cycle_id": "farmworld-20261130-04",
+      "doc": 6,
+      "observed_at": "2024-01-07",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A7",
+          "original": "6"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B7",
+          "measurement_status": "measured",
+          "original": "12.6"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C7",
+          "measurement_status": "measured",
+          "original": "1071.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D7",
+          "measurement_status": "measured",
+          "original": "29.6861"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E7",
+          "measurement_status": "measured",
+          "original": "85.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F7",
+          "measurement_status": "measured",
+          "original": "3.7976"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G7",
+          "measurement_status": "measured",
+          "original": "26.8565"
+        }
+      },
+      "abw_g": 12.6,
+      "biomass_kg": 1071.0,
+      "feed_given_kg": 29.6861,
+      "survival_rate": 85.0,
+      "do_mg_l": 3.7976,
+      "temperature_c": 26.8565
+    },
+    {
+      "record_id": "farmworld-20261130-04-7",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-04",
+      "cycle_id": "farmworld-20261130-04",
+      "doc": 7,
+      "observed_at": "2024-01-08",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A8",
+          "original": "7"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B8",
+          "measurement_status": "measured",
+          "original": "12.75"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C8",
+          "measurement_status": "measured",
+          "original": "1083.75"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D8",
+          "measurement_status": "measured",
+          "original": "21.1934"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E8",
+          "measurement_status": "measured",
+          "original": "85.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F8",
+          "measurement_status": "measured",
+          "original": "3.0258"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G8",
+          "measurement_status": "measured",
+          "original": "26.7775"
+        }
+      },
+      "abw_g": 12.75,
+      "biomass_kg": 1083.75,
+      "feed_given_kg": 21.1934,
+      "survival_rate": 85.0,
+      "do_mg_l": 3.0258,
+      "temperature_c": 26.7775
+    },
+    {
+      "record_id": "farmworld-20261130-04-8",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-04",
+      "cycle_id": "farmworld-20261130-04",
+      "doc": 8,
+      "observed_at": "2024-01-09",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A9",
+          "original": "8"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B9",
+          "measurement_status": "measured",
+          "original": "12.9"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C9",
+          "measurement_status": "measured",
+          "original": "1096.5"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D9",
+          "measurement_status": "measured",
+          "original": "27.1506"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E9",
+          "measurement_status": "measured",
+          "original": "85.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F9",
+          "measurement_status": "measured",
+          "original": "3.3642"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G9",
+          "measurement_status": "measured",
+          "original": "25.3988"
+        }
+      },
+      "abw_g": 12.9,
+      "biomass_kg": 1096.5,
+      "feed_given_kg": 27.1506,
+      "survival_rate": 85.0,
+      "do_mg_l": 3.3642,
+      "temperature_c": 25.3988
+    },
+    {
+      "record_id": "farmworld-20261130-04-9",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-04",
+      "cycle_id": "farmworld-20261130-04",
+      "doc": 9,
+      "observed_at": "2024-01-10",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A10",
+          "original": "9"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B10",
+          "measurement_status": "measured",
+          "original": "13.05"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C10",
+          "measurement_status": "measured",
+          "original": "1109.25"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D10",
+          "measurement_status": "measured",
+          "original": "18.3966"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E10",
+          "measurement_status": "measured",
+          "original": "85.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F10",
+          "measurement_status": "measured",
+          "original": "4.5578"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G10",
+          "measurement_status": "measured",
+          "original": "23.3656"
+        }
+      },
+      "abw_g": 13.05,
+      "biomass_kg": 1109.25,
+      "feed_given_kg": 18.3966,
+      "survival_rate": 85.0,
+      "do_mg_l": 4.5578,
+      "temperature_c": 23.3656
+    },
+    {
+      "record_id": "farmworld-20261130-04-10",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-04",
+      "cycle_id": "farmworld-20261130-04",
+      "doc": 10,
+      "observed_at": "2024-01-11",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A11",
+          "original": "10"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B11",
+          "measurement_status": "measured",
+          "original": "13.2"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C11",
+          "measurement_status": "measured",
+          "original": "1122.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D11",
+          "measurement_status": "measured",
+          "original": "18.7108"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E11",
+          "measurement_status": "measured",
+          "original": "85.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F11",
+          "measurement_status": "measured",
+          "original": "5.7079"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G11",
+          "measurement_status": "measured",
+          "original": "21.6293"
+        }
+      },
+      "abw_g": 13.2,
+      "biomass_kg": 1122.0,
+      "feed_given_kg": 18.7108,
+      "survival_rate": 85.0,
+      "do_mg_l": 5.7079,
+      "temperature_c": 21.6293
+    },
+    {
+      "record_id": "farmworld-20261130-04-11",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-04",
+      "cycle_id": "farmworld-20261130-04",
+      "doc": 11,
+      "observed_at": "2024-01-12",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A12",
+          "original": "11"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B12",
+          "measurement_status": "measured",
+          "original": "13.35"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C12",
+          "measurement_status": "measured",
+          "original": "1134.75"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D12",
+          "measurement_status": "measured",
+          "original": "22.4221"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E12",
+          "measurement_status": "measured",
+          "original": "85.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F12",
+          "measurement_status": "measured",
+          "original": "5.9484"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G12",
+          "measurement_status": "measured",
+          "original": "21.0022"
+        }
+      },
+      "abw_g": 13.35,
+      "biomass_kg": 1134.75,
+      "feed_given_kg": 22.4221,
+      "survival_rate": 85.0,
+      "do_mg_l": 5.9484,
+      "temperature_c": 21.0022
+    },
+    {
+      "record_id": "farmworld-20261130-04-12",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-04",
+      "cycle_id": "farmworld-20261130-04",
+      "doc": 12,
+      "observed_at": "2024-01-13",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A13",
+          "original": "12"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B13",
+          "measurement_status": "measured",
+          "original": "13.5"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C13",
+          "measurement_status": "measured",
+          "original": "1147.5"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D13",
+          "measurement_status": "measured",
+          "original": "23.3983"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E13",
+          "measurement_status": "measured",
+          "original": "85.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F13",
+          "measurement_status": "measured",
+          "original": "5.0983"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G13",
+          "measurement_status": "measured",
+          "original": "21.7779"
+        }
+      },
+      "abw_g": 13.5,
+      "biomass_kg": 1147.5,
+      "feed_given_kg": 23.3983,
+      "survival_rate": 85.0,
+      "do_mg_l": 5.0983,
+      "temperature_c": 21.7779
+    },
+    {
+      "record_id": "farmworld-20261130-04-13",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-04",
+      "cycle_id": "farmworld-20261130-04",
+      "doc": 13,
+      "observed_at": "2024-01-14",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A14",
+          "original": "13"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B14",
+          "measurement_status": "measured",
+          "original": "13.65"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C14",
+          "measurement_status": "measured",
+          "original": "1160.25"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D14",
+          "measurement_status": "measured",
+          "original": "22.5294"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E14",
+          "measurement_status": "measured",
+          "original": "85.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F14",
+          "measurement_status": "measured",
+          "original": "3.7976"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G14",
+          "measurement_status": "measured",
+          "original": "23.5933"
+        }
+      },
+      "abw_g": 13.65,
+      "biomass_kg": 1160.25,
+      "feed_given_kg": 22.5294,
+      "survival_rate": 85.0,
+      "do_mg_l": 3.7976,
+      "temperature_c": 23.5933
+    },
+    {
+      "record_id": "farmworld-20261130-04-14",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-04",
+      "cycle_id": "farmworld-20261130-04",
+      "doc": 14,
+      "observed_at": "2024-01-15",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A15",
+          "original": "14"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B15",
+          "measurement_status": "measured",
+          "original": "13.8"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C15",
+          "measurement_status": "measured",
+          "original": "1173.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D15",
+          "measurement_status": "measured",
+          "original": "18.0524"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E15",
+          "measurement_status": "measured",
+          "original": "85.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F15",
+          "measurement_status": "measured",
+          "original": "3.0258"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G15",
+          "measurement_status": "measured",
+          "original": "25.599"
+        }
+      },
+      "abw_g": 13.8,
+      "biomass_kg": 1173.0,
+      "feed_given_kg": 18.0524,
+      "survival_rate": 85.0,
+      "do_mg_l": 3.0258,
+      "temperature_c": 25.599
+    },
+    {
+      "record_id": "farmworld-20261130-04-15",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-04",
+      "cycle_id": "farmworld-20261130-04",
+      "doc": 15,
+      "observed_at": "2024-01-16",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A16",
+          "original": "15"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B16",
+          "measurement_status": "measured",
+          "original": "13.95"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C16",
+          "measurement_status": "measured",
+          "original": "1185.75"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D16",
+          "measurement_status": "measured",
+          "original": "24.3547"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E16",
+          "measurement_status": "measured",
+          "original": "85.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F16",
+          "measurement_status": "measured",
+          "original": "3.3642"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G16",
+          "measurement_status": "measured",
+          "original": "26.8565"
+        }
+      },
+      "abw_g": 13.95,
+      "biomass_kg": 1185.75,
+      "feed_given_kg": 24.3547,
+      "survival_rate": 85.0,
+      "do_mg_l": 3.3642,
+      "temperature_c": 26.8565
+    },
+    {
+      "record_id": "farmworld-20261130-04-16",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-04",
+      "cycle_id": "farmworld-20261130-04",
+      "doc": 16,
+      "observed_at": "2024-01-17",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A17",
+          "original": "16"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B17",
+          "measurement_status": "measured",
+          "original": "14.1"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C17",
+          "measurement_status": "measured",
+          "original": "1198.5"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D17",
+          "measurement_status": "measured",
+          "original": "32.0951"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E17",
+          "measurement_status": "measured",
+          "original": "85.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F17",
+          "measurement_status": "measured",
+          "original": "4.5578"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G17",
+          "measurement_status": "measured",
+          "original": "26.7775"
+        }
+      },
+      "abw_g": 14.1,
+      "biomass_kg": 1198.5,
+      "feed_given_kg": 32.0951,
+      "survival_rate": 85.0,
+      "do_mg_l": 4.5578,
+      "temperature_c": 26.7775
+    },
+    {
+      "record_id": "farmworld-20261130-05-2",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-05",
+      "cycle_id": "farmworld-20261130-05",
+      "doc": 2,
+      "observed_at": "2024-01-03",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A3",
+          "original": "2"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B3",
+          "measurement_status": "measured",
+          "original": "5.0"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C3",
+          "measurement_status": "measured",
+          "original": "375.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D3",
+          "measurement_status": "measured",
+          "original": "11.982"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E3",
+          "measurement_status": "measured",
+          "original": "75.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F3",
+          "measurement_status": "measured",
+          "original": "4.2457"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G3",
+          "measurement_status": "measured",
+          "original": "21.0434"
+        }
+      },
+      "abw_g": 5.0,
+      "biomass_kg": 375.0,
+      "feed_given_kg": 11.982,
+      "survival_rate": 75.0,
+      "do_mg_l": 4.2457,
+      "temperature_c": 21.0434
+    },
+    {
+      "record_id": "farmworld-20261130-05-3",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-05",
+      "cycle_id": "farmworld-20261130-05",
+      "doc": 3,
+      "observed_at": "2024-01-04",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A4",
+          "original": "3"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B4",
+          "measurement_status": "measured",
+          "original": "5.15"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C4",
+          "measurement_status": "measured",
+          "original": "386.25"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D4",
+          "measurement_status": "measured",
+          "original": "12.1788"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E4",
+          "measurement_status": "measured",
+          "original": "75.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F4",
+          "measurement_status": "measured",
+          "original": "5.4972"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G4",
+          "measurement_status": "measured",
+          "original": "21.4082"
+        }
+      },
+      "abw_g": 5.15,
+      "biomass_kg": 386.25,
+      "feed_given_kg": 12.1788,
+      "survival_rate": 75.0,
+      "do_mg_l": 5.4972,
+      "temperature_c": 21.4082
+    },
+    {
+      "record_id": "farmworld-20261130-05-4",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-05",
+      "cycle_id": "farmworld-20261130-05",
+      "doc": 4,
+      "observed_at": "2024-01-05",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A5",
+          "original": "4"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B5",
+          "measurement_status": "measured",
+          "original": "5.3"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C5",
+          "measurement_status": "measured",
+          "original": "397.5"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D5",
+          "measurement_status": "measured",
+          "original": "12.3758"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E5",
+          "measurement_status": "measured",
+          "original": "75.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F5",
+          "measurement_status": "measured",
+          "original": "5.9978"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G5",
+          "measurement_status": "measured",
+          "original": "22.9858"
+        }
+      },
+      "abw_g": 5.3,
+      "biomass_kg": 397.5,
+      "feed_given_kg": 12.3758,
+      "survival_rate": 75.0,
+      "do_mg_l": 5.9978,
+      "temperature_c": 22.9858
+    },
+    {
+      "record_id": "farmworld-20261130-05-5",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-05",
+      "cycle_id": "farmworld-20261130-05",
+      "doc": 5,
+      "observed_at": "2024-01-06",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A6",
+          "original": "5"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B6",
+          "measurement_status": "measured",
+          "original": "5.45"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C6",
+          "measurement_status": "measured",
+          "original": "408.75"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D6",
+          "measurement_status": "measured",
+          "original": "16.3401"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E6",
+          "measurement_status": "measured",
+          "original": "75.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F6",
+          "measurement_status": "measured",
+          "original": "5.3705"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G6",
+          "measurement_status": "measured",
+          "original": "25.0379"
+        }
+      },
+      "abw_g": 5.45,
+      "biomass_kg": 408.75,
+      "feed_given_kg": 16.3401,
+      "survival_rate": 75.0,
+      "do_mg_l": 5.3705,
+      "temperature_c": 25.0379
+    },
+    {
+      "record_id": "farmworld-20261130-05-6",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-05",
+      "cycle_id": "farmworld-20261130-05",
+      "doc": 6,
+      "observed_at": "2024-01-07",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A7",
+          "original": "6"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B7",
+          "measurement_status": "measured",
+          "original": "5.6"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C7",
+          "measurement_status": "measured",
+          "original": "420.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D7",
+          "measurement_status": "measured",
+          "original": "16.5992"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E7",
+          "measurement_status": "measured",
+          "original": "75.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F7",
+          "measurement_status": "measured",
+          "original": "4.0877"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G7",
+          "measurement_status": "measured",
+          "original": "26.6043"
+        }
+      },
+      "abw_g": 5.6,
+      "biomass_kg": 420.0,
+      "feed_given_kg": 16.5992,
+      "survival_rate": 75.0,
+      "do_mg_l": 4.0877,
+      "temperature_c": 26.6043
+    },
+    {
+      "record_id": "farmworld-20261130-05-7",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-05",
+      "cycle_id": "farmworld-20261130-05",
+      "doc": 7,
+      "observed_at": "2024-01-08",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A8",
+          "original": "7"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B8",
+          "measurement_status": "measured",
+          "original": "5.75"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C8",
+          "measurement_status": "measured",
+          "original": "431.25"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D8",
+          "measurement_status": "measured",
+          "original": "16.8469"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E8",
+          "measurement_status": "measured",
+          "original": "75.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F8",
+          "measurement_status": "measured",
+          "original": "3.1154"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G8",
+          "measurement_status": "measured",
+          "original": "26.9522"
+        }
+      },
+      "abw_g": 5.75,
+      "biomass_kg": 431.25,
+      "feed_given_kg": 16.8469,
+      "survival_rate": 75.0,
+      "do_mg_l": 3.1154,
+      "temperature_c": 26.9522
+    },
+    {
+      "record_id": "farmworld-20261130-05-8",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-05",
+      "cycle_id": "farmworld-20261130-05",
+      "doc": 8,
+      "observed_at": "2024-01-09",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A9",
+          "original": "8"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B9",
+          "measurement_status": "measured",
+          "original": "5.9"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C9",
+          "measurement_status": "measured",
+          "original": "442.5"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D9",
+          "measurement_status": "measured",
+          "original": "17.0783"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E9",
+          "measurement_status": "measured",
+          "original": "75.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F9",
+          "measurement_status": "measured",
+          "original": "3.1857"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G9",
+          "measurement_status": "measured",
+          "original": "25.9187"
+        }
+      },
+      "abw_g": 5.9,
+      "biomass_kg": 442.5,
+      "feed_given_kg": 17.0783,
+      "survival_rate": 75.0,
+      "do_mg_l": 3.1857,
+      "temperature_c": 25.9187
+    },
+    {
+      "record_id": "farmworld-20261130-05-9",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-05",
+      "cycle_id": "farmworld-20261130-05",
+      "doc": 9,
+      "observed_at": "2024-01-10",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A10",
+          "original": "9"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B10",
+          "measurement_status": "measured",
+          "original": "6.05"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C10",
+          "measurement_status": "measured",
+          "original": "453.75"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D10",
+          "measurement_status": "measured",
+          "original": "13.1542"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E10",
+          "measurement_status": "measured",
+          "original": "75.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F10",
+          "measurement_status": "measured",
+          "original": "4.2457"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G10",
+          "measurement_status": "measured",
+          "original": "23.9874"
+        }
+      },
+      "abw_g": 6.05,
+      "biomass_kg": 453.75,
+      "feed_given_kg": 13.1542,
+      "survival_rate": 75.0,
+      "do_mg_l": 4.2457,
+      "temperature_c": 23.9874
+    },
+    {
+      "record_id": "farmworld-20261130-05-10",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-05",
+      "cycle_id": "farmworld-20261130-05",
+      "doc": 10,
+      "observed_at": "2024-01-11",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A11",
+          "original": "10"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B11",
+          "measurement_status": "measured",
+          "original": "6.2"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C11",
+          "measurement_status": "measured",
+          "original": "465.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D11",
+          "measurement_status": "measured",
+          "original": "13.3423"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E11",
+          "measurement_status": "measured",
+          "original": "75.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F11",
+          "measurement_status": "measured",
+          "original": "5.4972"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G11",
+          "measurement_status": "measured",
+          "original": "22.062"
+        }
+      },
+      "abw_g": 6.2,
+      "biomass_kg": 465.0,
+      "feed_given_kg": 13.3423,
+      "survival_rate": 75.0,
+      "do_mg_l": 5.4972,
+      "temperature_c": 22.062
+    },
+    {
+      "record_id": "farmworld-20261130-05-11",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-05",
+      "cycle_id": "farmworld-20261130-05",
+      "doc": 11,
+      "observed_at": "2024-01-12",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A12",
+          "original": "11"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B12",
+          "measurement_status": "measured",
+          "original": "6.35"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C12",
+          "measurement_status": "measured",
+          "original": "476.25"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D12",
+          "measurement_status": "measured",
+          "original": "13.4761"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E12",
+          "measurement_status": "measured",
+          "original": "75.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F12",
+          "measurement_status": "measured",
+          "original": "5.9978"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G12",
+          "measurement_status": "measured",
+          "original": "21.0434"
+        }
+      },
+      "abw_g": 6.35,
+      "biomass_kg": 476.25,
+      "feed_given_kg": 13.4761,
+      "survival_rate": 75.0,
+      "do_mg_l": 5.9978,
+      "temperature_c": 21.0434
+    },
+    {
+      "record_id": "farmworld-20261130-05-12",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-05",
+      "cycle_id": "farmworld-20261130-05",
+      "doc": 12,
+      "observed_at": "2024-01-13",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A13",
+          "original": "12"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B13",
+          "measurement_status": "measured",
+          "original": "6.5"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C13",
+          "measurement_status": "measured",
+          "original": "487.5"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D13",
+          "measurement_status": "measured",
+          "original": "13.6384"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E13",
+          "measurement_status": "measured",
+          "original": "75.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F13",
+          "measurement_status": "measured",
+          "original": "5.3705"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G13",
+          "measurement_status": "measured",
+          "original": "21.4082"
+        }
+      },
+      "abw_g": 6.5,
+      "biomass_kg": 487.5,
+      "feed_given_kg": 13.6384,
+      "survival_rate": 75.0,
+      "do_mg_l": 5.3705,
+      "temperature_c": 21.4082
+    },
+    {
+      "record_id": "farmworld-20261130-05-13",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-05",
+      "cycle_id": "farmworld-20261130-05",
+      "doc": 13,
+      "observed_at": "2024-01-14",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A14",
+          "original": "13"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B14",
+          "measurement_status": "measured",
+          "original": "6.65"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C14",
+          "measurement_status": "measured",
+          "original": "498.75"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D14",
+          "measurement_status": "measured",
+          "original": "13.785"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E14",
+          "measurement_status": "measured",
+          "original": "75.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F14",
+          "measurement_status": "measured",
+          "original": "4.0877"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G14",
+          "measurement_status": "measured",
+          "original": "22.9858"
+        }
+      },
+      "abw_g": 6.65,
+      "biomass_kg": 498.75,
+      "feed_given_kg": 13.785,
+      "survival_rate": 75.0,
+      "do_mg_l": 4.0877,
+      "temperature_c": 22.9858
+    },
+    {
+      "record_id": "farmworld-20261130-05-14",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-05",
+      "cycle_id": "farmworld-20261130-05",
+      "doc": 14,
+      "observed_at": "2024-01-15",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A15",
+          "original": "14"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B15",
+          "measurement_status": "measured",
+          "original": "6.8"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C15",
+          "measurement_status": "measured",
+          "original": "510.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D15",
+          "measurement_status": "measured",
+          "original": "18.5724"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E15",
+          "measurement_status": "measured",
+          "original": "75.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F15",
+          "measurement_status": "measured",
+          "original": "3.1154"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G15",
+          "measurement_status": "measured",
+          "original": "25.0379"
+        }
+      },
+      "abw_g": 6.8,
+      "biomass_kg": 510.0,
+      "feed_given_kg": 18.5724,
+      "survival_rate": 75.0,
+      "do_mg_l": 3.1154,
+      "temperature_c": 25.0379
+    },
+    {
+      "record_id": "farmworld-20261130-05-15",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-05",
+      "cycle_id": "farmworld-20261130-05",
+      "doc": 15,
+      "observed_at": "2024-01-16",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A16",
+          "original": "15"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B16",
+          "measurement_status": "measured",
+          "original": "6.95"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C16",
+          "measurement_status": "measured",
+          "original": "521.25"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D16",
+          "measurement_status": "measured",
+          "original": "18.7692"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E16",
+          "measurement_status": "measured",
+          "original": "75.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F16",
+          "measurement_status": "measured",
+          "original": "3.1857"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G16",
+          "measurement_status": "measured",
+          "original": "26.6043"
+        }
+      },
+      "abw_g": 6.95,
+      "biomass_kg": 521.25,
+      "feed_given_kg": 18.7692,
+      "survival_rate": 75.0,
+      "do_mg_l": 3.1857,
+      "temperature_c": 26.6043
+    },
+    {
+      "record_id": "farmworld-20261130-05-16",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-05",
+      "cycle_id": "farmworld-20261130-05",
+      "doc": 16,
+      "observed_at": "2024-01-17",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A17",
+          "original": "16"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B17",
+          "measurement_status": "measured",
+          "original": "7.1"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C17",
+          "measurement_status": "measured",
+          "original": "532.5"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D17",
+          "measurement_status": "measured",
+          "original": "19.0198"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E17",
+          "measurement_status": "measured",
+          "original": "75.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F17",
+          "measurement_status": "measured",
+          "original": "4.2457"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G17",
+          "measurement_status": "measured",
+          "original": "26.9522"
+        }
+      },
+      "abw_g": 7.1,
+      "biomass_kg": 532.5,
+      "feed_given_kg": 19.0198,
+      "survival_rate": 75.0,
+      "do_mg_l": 4.2457,
+      "temperature_c": 26.9522
+    },
+    {
+      "record_id": "farmworld-20261130-06-2",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-06",
+      "cycle_id": "farmworld-20261130-06",
+      "doc": 2,
+      "observed_at": "2024-01-03",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A3",
+          "original": "2"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B3",
+          "measurement_status": "measured",
+          "original": "10.0"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C3",
+          "measurement_status": "measured",
+          "original": "600.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D3",
+          "measurement_status": "measured",
+          "original": "13.9882"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E3",
+          "measurement_status": "measured",
+          "original": "75.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F3",
+          "measurement_status": "measured",
+          "original": "3.3473"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G3",
+          "measurement_status": "measured",
+          "original": "25.9197"
+        }
+      },
+      "abw_g": 10.0,
+      "biomass_kg": 600.0,
+      "feed_given_kg": 13.9882,
+      "survival_rate": 75.0,
+      "do_mg_l": 3.3473,
+      "temperature_c": 25.9197
+    },
+    {
+      "record_id": "farmworld-20261130-06-3",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-06",
+      "cycle_id": "farmworld-20261130-06",
+      "doc": 3,
+      "observed_at": "2024-01-04",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A4",
+          "original": "3"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B4",
+          "measurement_status": "measured",
+          "original": "10.15"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C4",
+          "measurement_status": "measured",
+          "original": "609.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D4",
+          "measurement_status": "measured",
+          "original": "9.4186"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E4",
+          "measurement_status": "measured",
+          "original": "75.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F4",
+          "measurement_status": "measured",
+          "original": "3.0309"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G4",
+          "measurement_status": "measured",
+          "original": "23.9888"
+        }
+      },
+      "abw_g": 10.15,
+      "biomass_kg": 609.0,
+      "feed_given_kg": 9.4186,
+      "survival_rate": 75.0,
+      "do_mg_l": 3.0309,
+      "temperature_c": 23.9888
+    },
+    {
+      "record_id": "farmworld-20261130-06-4",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-06",
+      "cycle_id": "farmworld-20261130-06",
+      "doc": 4,
+      "observed_at": "2024-01-05",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A5",
+          "original": "4"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B5",
+          "measurement_status": "measured",
+          "original": "10.3"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C5",
+          "measurement_status": "measured",
+          "original": "618.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D5",
+          "measurement_status": "measured",
+          "original": "13.9336"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E5",
+          "measurement_status": "measured",
+          "original": "75.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F5",
+          "measurement_status": "measured",
+          "original": "3.8207"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G5",
+          "measurement_status": "measured",
+          "original": "22.063"
+        }
+      },
+      "abw_g": 10.3,
+      "biomass_kg": 618.0,
+      "feed_given_kg": 13.9336,
+      "survival_rate": 75.0,
+      "do_mg_l": 3.8207,
+      "temperature_c": 22.063
+    },
+    {
+      "record_id": "farmworld-20261130-06-5",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-06",
+      "cycle_id": "farmworld-20261130-06",
+      "doc": 5,
+      "observed_at": "2024-01-06",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A6",
+          "original": "5"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B6",
+          "measurement_status": "measured",
+          "original": "10.45"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C6",
+          "measurement_status": "measured",
+          "original": "627.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D6",
+          "measurement_status": "measured",
+          "original": "13.0371"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E6",
+          "measurement_status": "measured",
+          "original": "75.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F6",
+          "measurement_status": "measured",
+          "original": "5.122"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G6",
+          "measurement_status": "measured",
+          "original": "21.0436"
+        }
+      },
+      "abw_g": 10.45,
+      "biomass_kg": 627.0,
+      "feed_given_kg": 13.0371,
+      "survival_rate": 75.0,
+      "do_mg_l": 5.122,
+      "temperature_c": 21.0436
+    },
+    {
+      "record_id": "farmworld-20261130-06-6",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-06",
+      "cycle_id": "farmworld-20261130-06",
+      "doc": 6,
+      "observed_at": "2024-01-07",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A7",
+          "original": "6"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B7",
+          "measurement_status": "measured",
+          "original": "10.6"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C7",
+          "measurement_status": "measured",
+          "original": "636.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D7",
+          "measurement_status": "measured",
+          "original": "11.2162"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E7",
+          "measurement_status": "measured",
+          "original": "75.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F7",
+          "measurement_status": "measured",
+          "original": "5.955"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G7",
+          "measurement_status": "measured",
+          "original": "21.4076"
+        }
+      },
+      "abw_g": 10.6,
+      "biomass_kg": 636.0,
+      "feed_given_kg": 11.2162,
+      "survival_rate": 75.0,
+      "do_mg_l": 5.955,
+      "temperature_c": 21.4076
+    },
+    {
+      "record_id": "farmworld-20261130-06-7",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-06",
+      "cycle_id": "farmworld-20261130-06",
+      "doc": 7,
+      "observed_at": "2024-01-08",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A8",
+          "original": "7"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B8",
+          "measurement_status": "measured",
+          "original": "10.75"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C8",
+          "measurement_status": "measured",
+          "original": "645.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D8",
+          "measurement_status": "measured",
+          "original": "11.8541"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E8",
+          "measurement_status": "measured",
+          "original": "75.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F8",
+          "measurement_status": "measured",
+          "original": "5.6923"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G8",
+          "measurement_status": "measured",
+          "original": "22.9845"
+        }
+      },
+      "abw_g": 10.75,
+      "biomass_kg": 645.0,
+      "feed_given_kg": 11.8541,
+      "survival_rate": 75.0,
+      "do_mg_l": 5.6923,
+      "temperature_c": 22.9845
+    },
+    {
+      "record_id": "farmworld-20261130-06-8",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-06",
+      "cycle_id": "farmworld-20261130-06",
+      "doc": 8,
+      "observed_at": "2024-01-09",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A9",
+          "original": "8"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B9",
+          "measurement_status": "measured",
+          "original": "10.9"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C9",
+          "measurement_status": "measured",
+          "original": "654.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D9",
+          "measurement_status": "measured",
+          "original": "19.5772"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E9",
+          "measurement_status": "measured",
+          "original": "75.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F9",
+          "measurement_status": "measured",
+          "original": "4.5318"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G9",
+          "measurement_status": "measured",
+          "original": "25.0366"
+        }
+      },
+      "abw_g": 10.9,
+      "biomass_kg": 654.0,
+      "feed_given_kg": 19.5772,
+      "survival_rate": 75.0,
+      "do_mg_l": 4.5318,
+      "temperature_c": 25.0366
+    },
+    {
+      "record_id": "farmworld-20261130-06-9",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-06",
+      "cycle_id": "farmworld-20261130-06",
+      "doc": 9,
+      "observed_at": "2024-01-10",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A10",
+          "original": "9"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B10",
+          "measurement_status": "measured",
+          "original": "11.05"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C10",
+          "measurement_status": "measured",
+          "original": "663.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D10",
+          "measurement_status": "measured",
+          "original": "17.9028"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E10",
+          "measurement_status": "measured",
+          "original": "75.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F10",
+          "measurement_status": "measured",
+          "original": "3.3473"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G10",
+          "measurement_status": "measured",
+          "original": "26.6037"
+        }
+      },
+      "abw_g": 11.05,
+      "biomass_kg": 663.0,
+      "feed_given_kg": 17.9028,
+      "survival_rate": 75.0,
+      "do_mg_l": 3.3473,
+      "temperature_c": 26.6037
+    },
+    {
+      "record_id": "farmworld-20261130-06-10",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-06",
+      "cycle_id": "farmworld-20261130-06",
+      "doc": 10,
+      "observed_at": "2024-01-11",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A11",
+          "original": "10"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B11",
+          "measurement_status": "measured",
+          "original": "11.2"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C11",
+          "measurement_status": "measured",
+          "original": "672.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D11",
+          "measurement_status": "measured",
+          "original": "12.8146"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E11",
+          "measurement_status": "measured",
+          "original": "75.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F11",
+          "measurement_status": "measured",
+          "original": "3.0309"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G11",
+          "measurement_status": "measured",
+          "original": "26.9525"
+        }
+      },
+      "abw_g": 11.2,
+      "biomass_kg": 672.0,
+      "feed_given_kg": 12.8146,
+      "survival_rate": 75.0,
+      "do_mg_l": 3.0309,
+      "temperature_c": 26.9525
+    },
+    {
+      "record_id": "farmworld-20261130-06-11",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-06",
+      "cycle_id": "farmworld-20261130-06",
+      "doc": 11,
+      "observed_at": "2024-01-12",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A12",
+          "original": "11"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B12",
+          "measurement_status": "measured",
+          "original": "11.35"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C12",
+          "measurement_status": "measured",
+          "original": "681.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D12",
+          "measurement_status": "measured",
+          "original": "16.0765"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E12",
+          "measurement_status": "measured",
+          "original": "75.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F12",
+          "measurement_status": "measured",
+          "original": "3.8207"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G12",
+          "measurement_status": "measured",
+          "original": "25.9197"
+        }
+      },
+      "abw_g": 11.35,
+      "biomass_kg": 681.0,
+      "feed_given_kg": 16.0765,
+      "survival_rate": 75.0,
+      "do_mg_l": 3.8207,
+      "temperature_c": 25.9197
+    },
+    {
+      "record_id": "farmworld-20261130-06-12",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-06",
+      "cycle_id": "farmworld-20261130-06",
+      "doc": 12,
+      "observed_at": "2024-01-13",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A13",
+          "original": "12"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B13",
+          "measurement_status": "measured",
+          "original": "11.5"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C13",
+          "measurement_status": "measured",
+          "original": "690.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D13",
+          "measurement_status": "measured",
+          "original": "12.3487"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E13",
+          "measurement_status": "measured",
+          "original": "75.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F13",
+          "measurement_status": "measured",
+          "original": "5.122"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G13",
+          "measurement_status": "measured",
+          "original": "23.9888"
+        }
+      },
+      "abw_g": 11.5,
+      "biomass_kg": 690.0,
+      "feed_given_kg": 12.3487,
+      "survival_rate": 75.0,
+      "do_mg_l": 5.122,
+      "temperature_c": 23.9888
+    },
+    {
+      "record_id": "farmworld-20261130-06-13",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-06",
+      "cycle_id": "farmworld-20261130-06",
+      "doc": 13,
+      "observed_at": "2024-01-14",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A14",
+          "original": "13"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B14",
+          "measurement_status": "measured",
+          "original": "11.65"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C14",
+          "measurement_status": "measured",
+          "original": "699.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D14",
+          "measurement_status": "measured",
+          "original": "14.8381"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E14",
+          "measurement_status": "measured",
+          "original": "75.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F14",
+          "measurement_status": "measured",
+          "original": "5.955"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G14",
+          "measurement_status": "measured",
+          "original": "22.063"
+        }
+      },
+      "abw_g": 11.65,
+      "biomass_kg": 699.0,
+      "feed_given_kg": 14.8381,
+      "survival_rate": 75.0,
+      "do_mg_l": 5.955,
+      "temperature_c": 22.063
+    },
+    {
+      "record_id": "farmworld-20261130-06-14",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-06",
+      "cycle_id": "farmworld-20261130-06",
+      "doc": 14,
+      "observed_at": "2024-01-15",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A15",
+          "original": "14"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B15",
+          "measurement_status": "measured",
+          "original": "11.8"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C15",
+          "measurement_status": "measured",
+          "original": "708.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D15",
+          "measurement_status": "measured",
+          "original": "15.1195"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E15",
+          "measurement_status": "measured",
+          "original": "75.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F15",
+          "measurement_status": "measured",
+          "original": "5.6923"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G15",
+          "measurement_status": "measured",
+          "original": "21.0436"
+        }
+      },
+      "abw_g": 11.8,
+      "biomass_kg": 708.0,
+      "feed_given_kg": 15.1195,
+      "survival_rate": 75.0,
+      "do_mg_l": 5.6923,
+      "temperature_c": 21.0436
+    },
+    {
+      "record_id": "farmworld-20261130-06-15",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-06",
+      "cycle_id": "farmworld-20261130-06",
+      "doc": 15,
+      "observed_at": "2024-01-16",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A16",
+          "original": "15"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B16",
+          "measurement_status": "measured",
+          "original": "11.95"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C16",
+          "measurement_status": "measured",
+          "original": "717.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D16",
+          "measurement_status": "measured",
+          "original": "14.1332"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E16",
+          "measurement_status": "measured",
+          "original": "75.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F16",
+          "measurement_status": "measured",
+          "original": "4.5318"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G16",
+          "measurement_status": "measured",
+          "original": "21.4076"
+        }
+      },
+      "abw_g": 11.95,
+      "biomass_kg": 717.0,
+      "feed_given_kg": 14.1332,
+      "survival_rate": 75.0,
+      "do_mg_l": 4.5318,
+      "temperature_c": 21.4076
+    },
+    {
+      "record_id": "farmworld-20261130-06-16",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-06",
+      "cycle_id": "farmworld-20261130-06",
+      "doc": 16,
+      "observed_at": "2024-01-17",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A17",
+          "original": "16"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B17",
+          "measurement_status": "measured",
+          "original": "12.1"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C17",
+          "measurement_status": "measured",
+          "original": "726.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D17",
+          "measurement_status": "measured",
+          "original": "10.9038"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E17",
+          "measurement_status": "measured",
+          "original": "75.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F17",
+          "measurement_status": "measured",
+          "original": "3.3473"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G17",
+          "measurement_status": "measured",
+          "original": "22.9845"
+        }
+      },
+      "abw_g": 12.1,
+      "biomass_kg": 726.0,
+      "feed_given_kg": 10.9038,
+      "survival_rate": 75.0,
+      "do_mg_l": 3.3473,
+      "temperature_c": 22.9845
+    },
+    {
+      "record_id": "farmworld-20261130-07-2",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-07",
+      "cycle_id": "farmworld-20261130-07",
+      "doc": 2,
+      "observed_at": "2024-01-03",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A3",
+          "original": "2"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B3",
+          "measurement_status": "measured",
+          "original": "5.0"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C3",
+          "measurement_status": "measured",
+          "original": "425.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D3",
+          "measurement_status": "measured",
+          "original": "14.0247"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E3",
+          "measurement_status": "measured",
+          "original": "85.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F3",
+          "measurement_status": "measured",
+          "original": "3.8221"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G3",
+          "measurement_status": "measured",
+          "original": "26.6762"
+        }
+      },
+      "abw_g": 5.0,
+      "biomass_kg": 425.0,
+      "feed_given_kg": 14.0247,
+      "survival_rate": 85.0,
+      "do_mg_l": 3.8221,
+      "temperature_c": 26.6762
+    },
+    {
+      "record_id": "farmworld-20261130-07-3",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-07",
+      "cycle_id": "farmworld-20261130-07",
+      "doc": 3,
+      "observed_at": "2024-01-04",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A4",
+          "original": "3"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B4",
+          "measurement_status": "measured",
+          "original": "5.15"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C4",
+          "measurement_status": "measured",
+          "original": "437.75"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D4",
+          "measurement_status": "measured",
+          "original": "11.5724"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E4",
+          "measurement_status": "measured",
+          "original": "85.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F4",
+          "measurement_status": "measured",
+          "original": "3.0312"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G4",
+          "measurement_status": "measured",
+          "original": "25.1786"
+        }
+      },
+      "abw_g": 5.15,
+      "biomass_kg": 437.75,
+      "feed_given_kg": 11.5724,
+      "survival_rate": 85.0,
+      "do_mg_l": 3.0312,
+      "temperature_c": 25.1786
+    },
+    {
+      "record_id": "farmworld-20261130-07-4",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-07",
+      "cycle_id": "farmworld-20261130-07",
+      "doc": 4,
+      "observed_at": "2024-01-05",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A5",
+          "original": "4"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B5",
+          "measurement_status": "measured",
+          "original": "5.3"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C5",
+          "measurement_status": "measured",
+          "original": "450.5"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D5",
+          "measurement_status": "measured",
+          "original": "12.599"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E5",
+          "measurement_status": "measured",
+          "original": "85.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F5",
+          "measurement_status": "measured",
+          "original": "3.3463"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G5",
+          "measurement_status": "measured",
+          "original": "23.1296"
+        }
+      },
+      "abw_g": 5.3,
+      "biomass_kg": 450.5,
+      "feed_given_kg": 12.599,
+      "survival_rate": 85.0,
+      "do_mg_l": 3.3463,
+      "temperature_c": 23.1296
+    },
+    {
+      "record_id": "farmworld-20261130-07-5",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-07",
+      "cycle_id": "farmworld-20261130-07",
+      "doc": 5,
+      "observed_at": "2024-01-06",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A6",
+          "original": "5"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B6",
+          "measurement_status": "measured",
+          "original": "5.45"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C6",
+          "measurement_status": "measured",
+          "original": "463.25"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D6",
+          "measurement_status": "measured",
+          "original": "13.944"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E6",
+          "measurement_status": "measured",
+          "original": "85.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F6",
+          "measurement_status": "measured",
+          "original": "4.5302"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G6",
+          "measurement_status": "measured",
+          "original": "21.4878"
+        }
+      },
+      "abw_g": 5.45,
+      "biomass_kg": 463.25,
+      "feed_given_kg": 13.944,
+      "survival_rate": 85.0,
+      "do_mg_l": 4.5302,
+      "temperature_c": 21.4878
+    },
+    {
+      "record_id": "farmworld-20261130-07-6",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-07",
+      "cycle_id": "farmworld-20261130-07",
+      "doc": 6,
+      "observed_at": "2024-01-07",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A7",
+          "original": "6"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B7",
+          "measurement_status": "measured",
+          "original": "5.6"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C7",
+          "measurement_status": "measured",
+          "original": "476.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D7",
+          "measurement_status": "measured",
+          "original": "11.8496"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E7",
+          "measurement_status": "measured",
+          "original": "85.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F7",
+          "measurement_status": "measured",
+          "original": "5.6913"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G7",
+          "measurement_status": "measured",
+          "original": "21.0215"
+        }
+      },
+      "abw_g": 5.6,
+      "biomass_kg": 476.0,
+      "feed_given_kg": 11.8496,
+      "survival_rate": 85.0,
+      "do_mg_l": 5.6913,
+      "temperature_c": 21.0215
+    },
+    {
+      "record_id": "farmworld-20261130-07-7",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-07",
+      "cycle_id": "farmworld-20261130-07",
+      "doc": 7,
+      "observed_at": "2024-01-08",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A8",
+          "original": "7"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B8",
+          "measurement_status": "measured",
+          "original": "5.75"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C8",
+          "measurement_status": "measured",
+          "original": "488.75"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D8",
+          "measurement_status": "measured",
+          "original": "11.607"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E8",
+          "measurement_status": "measured",
+          "original": "85.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F8",
+          "measurement_status": "measured",
+          "original": "5.9554"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G8",
+          "measurement_status": "measured",
+          "original": "21.9489"
+        }
+      },
+      "abw_g": 5.75,
+      "biomass_kg": 488.75,
+      "feed_given_kg": 11.607,
+      "survival_rate": 85.0,
+      "do_mg_l": 5.9554,
+      "temperature_c": 21.9489
+    },
+    {
+      "record_id": "farmworld-20261130-07-8",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-07",
+      "cycle_id": "farmworld-20261130-07",
+      "doc": 8,
+      "observed_at": "2024-01-09",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A9",
+          "original": "8"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B9",
+          "measurement_status": "measured",
+          "original": "5.9"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C9",
+          "measurement_status": "measured",
+          "original": "501.5"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D9",
+          "measurement_status": "measured",
+          "original": "13.8321"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E9",
+          "measurement_status": "measured",
+          "original": "85.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F9",
+          "measurement_status": "measured",
+          "original": "5.1235"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G9",
+          "measurement_status": "measured",
+          "original": "23.836"
+        }
+      },
+      "abw_g": 5.9,
+      "biomass_kg": 501.5,
+      "feed_given_kg": 13.8321,
+      "survival_rate": 85.0,
+      "do_mg_l": 5.1235,
+      "temperature_c": 23.836
+    },
+    {
+      "record_id": "farmworld-20261130-07-9",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-07",
+      "cycle_id": "farmworld-20261130-07",
+      "doc": 9,
+      "observed_at": "2024-01-10",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A10",
+          "original": "9"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B10",
+          "measurement_status": "measured",
+          "original": "6.05"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C10",
+          "measurement_status": "measured",
+          "original": "385.6875"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D10",
+          "measurement_status": "measured",
+          "original": "14.7287"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E10",
+          "measurement_status": "measured",
+          "original": "63.75"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F10",
+          "measurement_status": "measured",
+          "original": "3.8221"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G10",
+          "measurement_status": "measured",
+          "original": "25.7999"
+        }
+      },
+      "abw_g": 6.05,
+      "biomass_kg": 385.6875,
+      "feed_given_kg": 14.7287,
+      "survival_rate": 63.75,
+      "do_mg_l": 3.8221,
+      "temperature_c": 25.7999
+    },
+    {
+      "record_id": "farmworld-20261130-07-10",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-07",
+      "cycle_id": "farmworld-20261130-07",
+      "doc": 10,
+      "observed_at": "2024-01-11",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A11",
+          "original": "10"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B11",
+          "measurement_status": "measured",
+          "original": "6.2"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C11",
+          "measurement_status": "measured",
+          "original": "395.25"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D11",
+          "measurement_status": "measured",
+          "original": "10.0742"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E11",
+          "measurement_status": "measured",
+          "original": "63.75"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F11",
+          "measurement_status": "measured",
+          "original": "3.0312"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G11",
+          "measurement_status": "measured",
+          "original": "26.9215"
+        }
+      },
+      "abw_g": 6.2,
+      "biomass_kg": 395.25,
+      "feed_given_kg": 10.0742,
+      "survival_rate": 63.75,
+      "do_mg_l": 3.0312,
+      "temperature_c": 26.9215
+    },
+    {
+      "record_id": "farmworld-20261130-07-11",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-07",
+      "cycle_id": "farmworld-20261130-07",
+      "doc": 11,
+      "observed_at": "2024-01-12",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A12",
+          "original": "11"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B12",
+          "measurement_status": "measured",
+          "original": "6.35"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C12",
+          "measurement_status": "measured",
+          "original": "404.8125"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D12",
+          "measurement_status": "measured",
+          "original": "11.1981"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E12",
+          "measurement_status": "measured",
+          "original": "63.75"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F12",
+          "measurement_status": "measured",
+          "original": "3.3463"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G12",
+          "measurement_status": "measured",
+          "original": "26.6762"
+        }
+      },
+      "abw_g": 6.35,
+      "biomass_kg": 404.8125,
+      "feed_given_kg": 11.1981,
+      "survival_rate": 63.75,
+      "do_mg_l": 3.3463,
+      "temperature_c": 26.6762
+    },
+    {
+      "record_id": "farmworld-20261130-07-12",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-07",
+      "cycle_id": "farmworld-20261130-07",
+      "doc": 12,
+      "observed_at": "2024-01-13",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A13",
+          "original": "12"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B13",
+          "measurement_status": "measured",
+          "original": "6.5"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C13",
+          "measurement_status": "measured",
+          "original": "414.375"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D13",
+          "measurement_status": "measured",
+          "original": "12.2432"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E13",
+          "measurement_status": "measured",
+          "original": "63.75"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F13",
+          "measurement_status": "measured",
+          "original": "4.5302"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G13",
+          "measurement_status": "measured",
+          "original": "25.1786"
+        }
+      },
+      "abw_g": 6.5,
+      "biomass_kg": 414.375,
+      "feed_given_kg": 12.2432,
+      "survival_rate": 63.75,
+      "do_mg_l": 4.5302,
+      "temperature_c": 25.1786
+    },
+    {
+      "record_id": "farmworld-20261130-07-13",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-07",
+      "cycle_id": "farmworld-20261130-07",
+      "doc": 13,
+      "observed_at": "2024-01-14",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A14",
+          "original": "13"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B14",
+          "measurement_status": "measured",
+          "original": "6.65"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C14",
+          "measurement_status": "measured",
+          "original": "423.9375"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D14",
+          "measurement_status": "measured",
+          "original": "11.0212"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E14",
+          "measurement_status": "measured",
+          "original": "63.75"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F14",
+          "measurement_status": "measured",
+          "original": "5.6913"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G14",
+          "measurement_status": "measured",
+          "original": "23.1296"
+        }
+      },
+      "abw_g": 6.65,
+      "biomass_kg": 423.9375,
+      "feed_given_kg": 11.0212,
+      "survival_rate": 63.75,
+      "do_mg_l": 5.6913,
+      "temperature_c": 23.1296
+    },
+    {
+      "record_id": "farmworld-20261130-07-14",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-07",
+      "cycle_id": "farmworld-20261130-07",
+      "doc": 14,
+      "observed_at": "2024-01-15",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A15",
+          "original": "14"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B15",
+          "measurement_status": "measured",
+          "original": "6.8"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C15",
+          "measurement_status": "measured",
+          "original": "433.5"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D15",
+          "measurement_status": "measured",
+          "original": "11.8511"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E15",
+          "measurement_status": "measured",
+          "original": "63.75"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F15",
+          "measurement_status": "measured",
+          "original": "5.9554"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G15",
+          "measurement_status": "measured",
+          "original": "21.4878"
+        }
+      },
+      "abw_g": 6.8,
+      "biomass_kg": 433.5,
+      "feed_given_kg": 11.8511,
+      "survival_rate": 63.75,
+      "do_mg_l": 5.9554,
+      "temperature_c": 21.4878
+    },
+    {
+      "record_id": "farmworld-20261130-07-15",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-07",
+      "cycle_id": "farmworld-20261130-07",
+      "doc": 15,
+      "observed_at": "2024-01-16",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A16",
+          "original": "15"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B16",
+          "measurement_status": "measured",
+          "original": "6.95"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C16",
+          "measurement_status": "measured",
+          "original": "443.0625"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D16",
+          "measurement_status": "measured",
+          "original": "11.726"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E16",
+          "measurement_status": "measured",
+          "original": "63.75"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F16",
+          "measurement_status": "measured",
+          "original": "5.1235"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G16",
+          "measurement_status": "measured",
+          "original": "21.0215"
+        }
+      },
+      "abw_g": 6.95,
+      "biomass_kg": 443.0625,
+      "feed_given_kg": 11.726,
+      "survival_rate": 63.75,
+      "do_mg_l": 5.1235,
+      "temperature_c": 21.0215
+    },
+    {
+      "record_id": "farmworld-20261130-07-16",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-07",
+      "cycle_id": "farmworld-20261130-07",
+      "doc": 16,
+      "observed_at": "2024-01-17",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A17",
+          "original": "16"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B17",
+          "measurement_status": "measured",
+          "original": "7.1"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C17",
+          "measurement_status": "measured",
+          "original": "452.625"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D17",
+          "measurement_status": "measured",
+          "original": "9.9626"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E17",
+          "measurement_status": "measured",
+          "original": "63.75"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F17",
+          "measurement_status": "measured",
+          "original": "3.8221"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G17",
+          "measurement_status": "measured",
+          "original": "21.9489"
+        }
+      },
+      "abw_g": 7.1,
+      "biomass_kg": 452.625,
+      "feed_given_kg": 9.9626,
+      "survival_rate": 63.75,
+      "do_mg_l": 3.8221,
+      "temperature_c": 21.9489
+    },
+    {
+      "record_id": "farmworld-20261130-08-2",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-08",
+      "cycle_id": "farmworld-20261130-08",
+      "doc": 2,
+      "observed_at": "2024-01-03",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A3",
+          "original": "2"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B3",
+          "measurement_status": "measured",
+          "original": "16.0"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C3",
+          "measurement_status": "measured",
+          "original": "1728.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D3",
+          "measurement_status": "measured",
+          "original": "29.9743"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E3",
+          "measurement_status": "measured",
+          "original": "90.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F3",
+          "measurement_status": "measured",
+          "original": "3.3349"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G3",
+          "measurement_status": "measured",
+          "original": "22.1105"
+        }
+      },
+      "abw_g": 16.0,
+      "biomass_kg": 1728.0,
+      "feed_given_kg": 29.9743,
+      "survival_rate": 90.0,
+      "do_mg_l": 3.3349,
+      "temperature_c": 22.1105
+    },
+    {
+      "record_id": "farmworld-20261130-08-3",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-08",
+      "cycle_id": "farmworld-20261130-08",
+      "doc": 3,
+      "observed_at": "2024-01-04",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A4",
+          "original": "3"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B4",
+          "measurement_status": "measured",
+          "original": "16.15"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C4",
+          "measurement_status": "measured",
+          "original": "1744.2"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D4",
+          "measurement_status": "measured",
+          "original": "33.9442"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E4",
+          "measurement_status": "measured",
+          "original": "90.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F4",
+          "measurement_status": "measured",
+          "original": "4.5122"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G4",
+          "measurement_status": "measured",
+          "original": "21.0547"
+        }
+      },
+      "abw_g": 16.15,
+      "biomass_kg": 1744.2,
+      "feed_given_kg": 33.9442,
+      "survival_rate": 90.0,
+      "do_mg_l": 4.5122,
+      "temperature_c": 21.0547
+    },
+    {
+      "record_id": "farmworld-20261130-08-4",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-08",
+      "cycle_id": "farmworld-20261130-08",
+      "doc": 4,
+      "observed_at": "2024-01-05",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A5",
+          "original": "4"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B5",
+          "measurement_status": "measured",
+          "original": "16.3"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C5",
+          "measurement_status": "measured",
+          "original": "1760.4"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D5",
+          "measurement_status": "measured",
+          "original": "31.1282"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E5",
+          "measurement_status": "measured",
+          "original": "90.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F5",
+          "measurement_status": "measured",
+          "original": "5.6803"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G5",
+          "measurement_status": "measured",
+          "original": "21.3771"
+        }
+      },
+      "abw_g": 16.3,
+      "biomass_kg": 1760.4,
+      "feed_given_kg": 31.1282,
+      "survival_rate": 90.0,
+      "do_mg_l": 5.6803,
+      "temperature_c": 21.3771
+    },
+    {
+      "record_id": "farmworld-20261130-08-5",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-08",
+      "cycle_id": "farmworld-20261130-08",
+      "doc": 5,
+      "observed_at": "2024-01-06",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A6",
+          "original": "5"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B6",
+          "measurement_status": "measured",
+          "original": "16.45"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C6",
+          "measurement_status": "measured",
+          "original": "1776.6"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D6",
+          "measurement_status": "measured",
+          "original": "27.0939"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E6",
+          "measurement_status": "measured",
+          "original": "90.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F6",
+          "measurement_status": "measured",
+          "original": "5.9596"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G6",
+          "measurement_status": "measured",
+          "original": "22.9267"
+        }
+      },
+      "abw_g": 16.45,
+      "biomass_kg": 1776.6,
+      "feed_given_kg": 27.0939,
+      "survival_rate": 90.0,
+      "do_mg_l": 5.9596,
+      "temperature_c": 22.9267
+    },
+    {
+      "record_id": "farmworld-20261130-08-6",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-08",
+      "cycle_id": "farmworld-20261130-08",
+      "doc": 6,
+      "observed_at": "2024-01-07",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A7",
+          "original": "6"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B7",
+          "measurement_status": "measured",
+          "original": "16.6"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C7",
+          "measurement_status": "measured",
+          "original": "1792.8"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D7",
+          "measurement_status": "measured",
+          "original": "39.9578"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E7",
+          "measurement_status": "measured",
+          "original": "90.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F7",
+          "measurement_status": "measured",
+          "original": "5.1398"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G7",
+          "measurement_status": "measured",
+          "original": "24.9785"
+        }
+      },
+      "abw_g": 16.6,
+      "biomass_kg": 1792.8,
+      "feed_given_kg": 39.9578,
+      "survival_rate": 90.0,
+      "do_mg_l": 5.1398,
+      "temperature_c": 24.9785
+    },
+    {
+      "record_id": "farmworld-20261130-08-7",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-08",
+      "cycle_id": "farmworld-20261130-08",
+      "doc": 7,
+      "observed_at": "2024-01-08",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A8",
+          "original": "7"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B8",
+          "measurement_status": "measured",
+          "original": "16.75"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C8",
+          "measurement_status": "measured",
+          "original": "1809.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D8",
+          "measurement_status": "measured",
+          "original": "47.6411"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E8",
+          "measurement_status": "measured",
+          "original": "90.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F8",
+          "measurement_status": "measured",
+          "original": "3.8382"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G8",
+          "measurement_status": "measured",
+          "original": "26.5725"
+        }
+      },
+      "abw_g": 16.75,
+      "biomass_kg": 1809.0,
+      "feed_given_kg": 47.6411,
+      "survival_rate": 90.0,
+      "do_mg_l": 3.8382,
+      "temperature_c": 26.5725
+    },
+    {
+      "record_id": "farmworld-20261130-08-8",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-08",
+      "cycle_id": "farmworld-20261130-08",
+      "doc": 8,
+      "observed_at": "2024-01-09",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A9",
+          "original": "8"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B9",
+          "measurement_status": "measured",
+          "original": "16.9"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C9",
+          "measurement_status": "measured",
+          "original": "1825.2"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D9",
+          "measurement_status": "measured",
+          "original": "33.059"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E9",
+          "measurement_status": "measured",
+          "original": "90.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F9",
+          "measurement_status": "measured",
+          "original": "3.0349"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G9",
+          "measurement_status": "measured",
+          "original": "26.9628"
+        }
+      },
+      "abw_g": 16.9,
+      "biomass_kg": 1825.2,
+      "feed_given_kg": 33.059,
+      "survival_rate": 90.0,
+      "do_mg_l": 3.0349,
+      "temperature_c": 26.9628
+    },
+    {
+      "record_id": "farmworld-20261130-08-9",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-08",
+      "cycle_id": "farmworld-20261130-08",
+      "doc": 9,
+      "observed_at": "2024-01-10",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A10",
+          "original": "9"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B10",
+          "measurement_status": "measured",
+          "original": "17.05"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C10",
+          "measurement_status": "measured",
+          "original": "1841.4"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D10",
+          "measurement_status": "measured",
+          "original": "39.1004"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E10",
+          "measurement_status": "measured",
+          "original": "90.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F10",
+          "measurement_status": "measured",
+          "original": "3.3349"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G10",
+          "measurement_status": "measured",
+          "original": "25.9667"
+        }
+      },
+      "abw_g": 17.05,
+      "biomass_kg": 1841.4,
+      "feed_given_kg": 39.1004,
+      "survival_rate": 90.0,
+      "do_mg_l": 3.3349,
+      "temperature_c": 25.9667
+    },
+    {
+      "record_id": "farmworld-20261130-08-10",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-08",
+      "cycle_id": "farmworld-20261130-08",
+      "doc": 10,
+      "observed_at": "2024-01-11",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A11",
+          "original": "10"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B11",
+          "measurement_status": "measured",
+          "original": "17.2"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C11",
+          "measurement_status": "measured",
+          "original": "1857.6"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D11",
+          "measurement_status": "measured",
+          "original": "38.1849"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E11",
+          "measurement_status": "measured",
+          "original": "90.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F11",
+          "measurement_status": "measured",
+          "original": "4.5122"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G11",
+          "measurement_status": "measured",
+          "original": "24.0504"
+        }
+      },
+      "abw_g": 17.2,
+      "biomass_kg": 1857.6,
+      "feed_given_kg": 38.1849,
+      "survival_rate": 90.0,
+      "do_mg_l": 4.5122,
+      "temperature_c": 24.0504
+    },
+    {
+      "record_id": "farmworld-20261130-08-11",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-08",
+      "cycle_id": "farmworld-20261130-08",
+      "doc": 11,
+      "observed_at": "2024-01-12",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A12",
+          "original": "11"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B12",
+          "measurement_status": "measured",
+          "original": "17.35"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C12",
+          "measurement_status": "measured",
+          "original": "1873.8"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D12",
+          "measurement_status": "measured",
+          "original": "30.2737"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E12",
+          "measurement_status": "measured",
+          "original": "90.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F12",
+          "measurement_status": "measured",
+          "original": "5.6803"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G12",
+          "measurement_status": "measured",
+          "original": "22.1105"
+        }
+      },
+      "abw_g": 17.35,
+      "biomass_kg": 1873.8,
+      "feed_given_kg": 30.2737,
+      "survival_rate": 90.0,
+      "do_mg_l": 5.6803,
+      "temperature_c": 22.1105
+    },
+    {
+      "record_id": "farmworld-20261130-08-12",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-08",
+      "cycle_id": "farmworld-20261130-08",
+      "doc": 12,
+      "observed_at": "2024-01-13",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A13",
+          "original": "12"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B13",
+          "measurement_status": "measured",
+          "original": "17.5"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C13",
+          "measurement_status": "measured",
+          "original": "1890.0"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D13",
+          "measurement_status": "measured",
+          "original": "36.1018"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E13",
+          "measurement_status": "measured",
+          "original": "90.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F13",
+          "measurement_status": "measured",
+          "original": "5.9596"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G13",
+          "measurement_status": "measured",
+          "original": "21.0547"
+        }
+      },
+      "abw_g": 17.5,
+      "biomass_kg": 1890.0,
+      "feed_given_kg": 36.1018,
+      "survival_rate": 90.0,
+      "do_mg_l": 5.9596,
+      "temperature_c": 21.0547
+    },
+    {
+      "record_id": "farmworld-20261130-08-13",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-08",
+      "cycle_id": "farmworld-20261130-08",
+      "doc": 13,
+      "observed_at": "2024-01-14",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A14",
+          "original": "13"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B14",
+          "measurement_status": "measured",
+          "original": "17.65"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C14",
+          "measurement_status": "measured",
+          "original": "1906.2"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D14",
+          "measurement_status": "measured",
+          "original": "36.355"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E14",
+          "measurement_status": "measured",
+          "original": "90.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F14",
+          "measurement_status": "measured",
+          "original": "5.1398"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G14",
+          "measurement_status": "measured",
+          "original": "21.3771"
+        }
+      },
+      "abw_g": 17.65,
+      "biomass_kg": 1906.2,
+      "feed_given_kg": 36.355,
+      "survival_rate": 90.0,
+      "do_mg_l": 5.1398,
+      "temperature_c": 21.3771
+    },
+    {
+      "record_id": "farmworld-20261130-08-14",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-08",
+      "cycle_id": "farmworld-20261130-08",
+      "doc": 14,
+      "observed_at": "2024-01-15",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A15",
+          "original": "14"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B15",
+          "measurement_status": "measured",
+          "original": "17.8"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C15",
+          "measurement_status": "measured",
+          "original": "1922.4"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D15",
+          "measurement_status": "measured",
+          "original": "33.3459"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E15",
+          "measurement_status": "measured",
+          "original": "90.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F15",
+          "measurement_status": "measured",
+          "original": "3.8382"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G15",
+          "measurement_status": "measured",
+          "original": "22.9267"
+        }
+      },
+      "abw_g": 17.8,
+      "biomass_kg": 1922.4,
+      "feed_given_kg": 33.3459,
+      "survival_rate": 90.0,
+      "do_mg_l": 3.8382,
+      "temperature_c": 22.9267
+    },
+    {
+      "record_id": "farmworld-20261130-08-15",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-08",
+      "cycle_id": "farmworld-20261130-08",
+      "doc": 15,
+      "observed_at": "2024-01-16",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A16",
+          "original": "15"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B16",
+          "measurement_status": "measured",
+          "original": "17.95"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C16",
+          "measurement_status": "measured",
+          "original": "1938.6"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D16",
+          "measurement_status": "measured",
+          "original": "27.1632"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E16",
+          "measurement_status": "measured",
+          "original": "90.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F16",
+          "measurement_status": "measured",
+          "original": "3.0349"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G16",
+          "measurement_status": "measured",
+          "original": "24.9785"
+        }
+      },
+      "abw_g": 17.95,
+      "biomass_kg": 1938.6,
+      "feed_given_kg": 27.1632,
+      "survival_rate": 90.0,
+      "do_mg_l": 3.0349,
+      "temperature_c": 24.9785
+    },
+    {
+      "record_id": "farmworld-20261130-08-16",
+      "farm_id": "farm-model-worlds",
+      "pond_id": "pond-08",
+      "cycle_id": "farmworld-20261130-08",
+      "doc": 16,
+      "observed_at": "2024-01-17",
+      "cells": {
+        "doc": {
+          "cell": "'Worlds'!A17",
+          "original": "16"
+        },
+        "abw_g": {
+          "cell": "'Worlds'!B17",
+          "measurement_status": "measured",
+          "original": "18.1"
+        },
+        "biomass_kg": {
+          "cell": "'Worlds'!C17",
+          "measurement_status": "measured",
+          "original": "1954.8"
+        },
+        "feed_given_kg": {
+          "cell": "'Worlds'!D17",
+          "measurement_status": "measured",
+          "original": "37.881"
+        },
+        "survival_rate": {
+          "cell": "'Worlds'!E17",
+          "measurement_status": "measured",
+          "original": "90.0"
+        },
+        "do_mg_l": {
+          "cell": "'Worlds'!F17",
+          "measurement_status": "measured",
+          "original": "3.3349"
+        },
+        "temperature_c": {
+          "cell": "'Worlds'!G17",
+          "measurement_status": "measured",
+          "original": "26.5725"
+        }
+      },
+      "abw_g": 18.1,
+      "biomass_kg": 1954.8,
+      "feed_given_kg": 37.881,
+      "survival_rate": 90.0,
+      "do_mg_l": 3.3349,
+      "temperature_c": 26.5725
+    }
+  ],
+  "manifest": {
+    "version": "farm-world-records-v1",
+    "seed": 20261130,
+    "cycles": 9,
+    "evidence_kind": "synthetic_existing_model",
+    "limitations": [
+      "Existing farm code is a conditional scenario generator, not a calibrated pond simulator",
+      "Constant 0.15 g/day growth and prescribed survival; no causal feed-to-growth feedback",
+      "Fifteen-day cycles bound the usable forecast horizon; horizon 1 keeps every per-cycle split at three or more examples"
+    ],
+    "worlds": [
+      {
+        "cycle_id": "farmworld-20261130-00",
+        "mechanism": "partial_harvest",
+        "protein": 40,
+        "context": {
+          "initial_weight_g": 16.0,
+          "stocking_count": 160000,
+          "survival_fraction": 0.85
+        },
+        "phase": 3.936015,
+        "world_seed": 9394670130227174921,
+        "evidence_kind": "synthetic_existing_model"
+      },
+      {
+        "cycle_id": "farmworld-20261130-01",
+        "mechanism": "partial_harvest",
+        "protein": 32,
+        "context": {
+          "initial_weight_g": 10.0,
+          "stocking_count": 80000,
+          "survival_fraction": 0.9
+        },
+        "phase": 6.205418,
+        "world_seed": 15131444248631480162,
+        "evidence_kind": "synthetic_existing_model"
+      },
+      {
+        "cycle_id": "farmworld-20261130-02",
+        "mechanism": "water_adjusted",
+        "protein": 36,
+        "context": {
+          "initial_weight_g": 12.0,
+          "stocking_count": 80000,
+          "survival_fraction": 0.75
+        },
+        "phase": 1.562645,
+        "world_seed": 3375172968246901856,
+        "evidence_kind": "synthetic_existing_model"
+      },
+      {
+        "cycle_id": "farmworld-20261130-03",
+        "mechanism": "declining_survival",
+        "protein": 32,
+        "context": {
+          "initial_weight_g": 5.0,
+          "stocking_count": 100000,
+          "survival_fraction": 0.9
+        },
+        "phase": 2.534828,
+        "world_seed": 3766114809502549532,
+        "evidence_kind": "synthetic_existing_model"
+      },
+      {
+        "cycle_id": "farmworld-20261130-04",
+        "mechanism": "water_adjusted",
+        "protein": 32,
+        "context": {
+          "initial_weight_g": 12.0,
+          "stocking_count": 100000,
+          "survival_fraction": 0.85
+        },
+        "phase": 4.750927,
+        "world_seed": 12931204969880612331,
+        "evidence_kind": "synthetic_existing_model"
+      },
+      {
+        "cycle_id": "farmworld-20261130-05",
+        "mechanism": "temperature",
+        "protein": 36,
+        "context": {
+          "initial_weight_g": 5.0,
+          "stocking_count": 100000,
+          "survival_fraction": 0.75
+        },
+        "phase": 4.542052,
+        "world_seed": 13213907909434121955,
+        "evidence_kind": "synthetic_existing_model"
+      },
+      {
+        "cycle_id": "farmworld-20261130-06",
+        "mechanism": "water_adjusted",
+        "protein": 36,
+        "context": {
+          "initial_weight_g": 10.0,
+          "stocking_count": 80000,
+          "survival_fraction": 0.75
+        },
+        "phase": 2.447204,
+        "world_seed": 6768633626434175100,
+        "evidence_kind": "synthetic_existing_model"
+      },
+      {
+        "cycle_id": "farmworld-20261130-07",
+        "mechanism": "partial_harvest",
+        "protein": 32,
+        "context": {
+          "initial_weight_g": 5.0,
+          "stocking_count": 100000,
+          "survival_fraction": 0.85
+        },
+        "phase": 2.039702,
+        "world_seed": 1927458043706617411,
+        "evidence_kind": "synthetic_existing_model"
+      },
+      {
+        "cycle_id": "farmworld-20261130-08",
+        "mechanism": "water_adjusted",
+        "protein": 36,
+        "context": {
+          "initial_weight_g": 16.0,
+          "stocking_count": 120000,
+          "survival_fraction": 0.9
+        },
+        "phase": 3.822919,
+        "world_seed": 16871632194505728543,
+        "evidence_kind": "synthetic_existing_model"
+      }
+    ]
+  }
+}

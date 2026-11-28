@@ -1,0 +1,2 @@
+{"kind": "rsi_generation", "arm": "recursive", "generation": 0, "champion_id": "7aa30ca87714d392350f2645afc3e16edf762bfe85b7e4ff9c566478e00736a2"}
+{"kind": "rsi_provider_reservation", "call_id": "5b4e9bc7-0eef-4e8f-8a9c-5f294c64e0ee", "reserved_tokens": 4937, "input_estimate": "characters_over_four", "provider": "ollama", "arm": "recursive", "generation": 0}

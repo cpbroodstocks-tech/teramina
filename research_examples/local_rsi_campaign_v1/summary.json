@@ -1,0 +1,276 @@
+{
+  "campaign": "/Users/macbook/Documents/teramina/research_examples/local_rsi_campaign_v1",
+  "runs": [
+    {
+      "run": "cpf-4b-tuned_seed17",
+      "proposer": "ollama",
+      "model": "cpf-4b-tuned:14ffe0095413b156",
+      "seed": 17,
+      "status": "completed",
+      "generations": 2,
+      "stop_reason": "plateau",
+      "final_losses": {
+        "seed": 0.002908,
+        "recursive": 0.002908,
+        "frozen_proposer": 0.002908,
+        "random_search": 0.00281
+      },
+      "beats_seed": false,
+      "beats_controls": false,
+      "recursion_advantage_observed": false,
+      "accepted_candidates": {
+        "recursive": 0,
+        "frozen_proposer": 0,
+        "random_search": 1
+      },
+      "elapsed_seconds": 285.8,
+      "provider_calls": 9
+    },
+    {
+      "run": "cpf-4b-tuned_seed42",
+      "proposer": "ollama",
+      "model": "cpf-4b-tuned:14ffe0095413b156",
+      "seed": 42,
+      "status": "completed",
+      "generations": 4,
+      "stop_reason": "plateau",
+      "final_losses": {
+        "seed": 0.00267,
+        "recursive": 0.002366,
+        "frozen_proposer": 0.002494,
+        "random_search": 0.001686
+      },
+      "beats_seed": true,
+      "beats_controls": false,
+      "recursion_advantage_observed": false,
+      "accepted_candidates": {
+        "recursive": 1,
+        "frozen_proposer": 1,
+        "random_search": 2
+      },
+      "elapsed_seconds": 272.0,
+      "provider_calls": 16
+    },
+    {
+      "run": "deterministic_seed17",
+      "proposer": "deterministic",
+      "model": null,
+      "seed": 17,
+      "status": "completed",
+      "generations": 3,
+      "stop_reason": "plateau",
+      "final_losses": {
+        "seed": 0.002908,
+        "recursive": 0.002974,
+        "frozen_proposer": 0.002974,
+        "random_search": 0.00281
+      },
+      "beats_seed": false,
+      "beats_controls": false,
+      "recursion_advantage_observed": false,
+      "accepted_candidates": {
+        "recursive": 1,
+        "frozen_proposer": 1,
+        "random_search": 1
+      },
+      "elapsed_seconds": 7.0,
+      "provider_calls": 0
+    },
+    {
+      "run": "deterministic_seed42",
+      "proposer": "deterministic",
+      "model": null,
+      "seed": 42,
+      "status": "completed",
+      "generations": 4,
+      "stop_reason": "plateau",
+      "final_losses": {
+        "seed": 0.00267,
+        "recursive": 0.002128,
+        "frozen_proposer": 0.002366,
+        "random_search": 0.001686
+      },
+      "beats_seed": true,
+      "beats_controls": false,
+      "recursion_advantage_observed": false,
+      "accepted_candidates": {
+        "recursive": 2,
+        "frozen_proposer": 1,
+        "random_search": 2
+      },
+      "elapsed_seconds": 8.6,
+      "provider_calls": 0
+    },
+    {
+      "run": "qwen3.5-4b_seed17.attempt1",
+      "proposer": "ollama",
+      "seed": 17,
+      "status": "error",
+      "error": "Local proposal did not contain a JSON array of exactly the requested number of source strings; attempts=[{\"endpoint\": \"/api/chat\", \"format\": \"json_schema\", \"reasoning_chars\": 0, \"content_chars\": 5904,"
+    },
+    {
+      "run": "qwen3.5-4b_seed17",
+      "proposer": "ollama",
+      "model": "qwen3.5:4b",
+      "seed": 17,
+      "status": "completed",
+      "generations": 2,
+      "stop_reason": "plateau",
+      "final_losses": {
+        "seed": 0.002908,
+        "recursive": 0.002908,
+        "frozen_proposer": 0.002908,
+        "random_search": 0.00281
+      },
+      "beats_seed": false,
+      "beats_controls": false,
+      "recursion_advantage_observed": false,
+      "accepted_candidates": {
+        "recursive": 0,
+        "frozen_proposer": 0,
+        "random_search": 1
+      },
+      "elapsed_seconds": 76.5,
+      "provider_calls": 8
+    },
+    {
+      "run": "qwen3.5-4b_seed42",
+      "proposer": "ollama",
+      "model": "qwen3.5:4b",
+      "seed": 42,
+      "status": "completed",
+      "generations": 2,
+      "stop_reason": "plateau",
+      "final_losses": {
+        "seed": 0.00267,
+        "recursive": 0.00267,
+        "frozen_proposer": 0.00267,
+        "random_search": 0.001686
+      },
+      "beats_seed": false,
+      "beats_controls": false,
+      "recursion_advantage_observed": false,
+      "accepted_candidates": {
+        "recursive": 0,
+        "frozen_proposer": 0,
+        "random_search": 2
+      },
+      "elapsed_seconds": 213.9,
+      "provider_calls": 8
+    },
+    {
+      "run": "teramina-4b-parent_seed17.attempt1",
+      "proposer": "ollama",
+      "seed": 17,
+      "status": "error",
+      "error": "Local proposal did not contain a JSON array of exactly the requested number of source strings; attempts=[{\"endpoint\": \"/v1/chat/completions\", \"reasoning_chars\": 0, \"content_chars\": 4988}]"
+    },
+    {
+      "run": "teramina-4b-parent_seed17",
+      "proposer": "ollama",
+      "model": "teramina-4b-parent:5fb9acd024686638",
+      "seed": 17,
+      "status": "completed",
+      "generations": 2,
+      "stop_reason": "plateau",
+      "final_losses": {
+        "seed": 0.002908,
+        "recursive": 0.002908,
+        "frozen_proposer": 0.002817,
+        "random_search": 0.00281
+      },
+      "beats_seed": false,
+      "beats_controls": false,
+      "recursion_advantage_observed": false,
+      "accepted_candidates": {
+        "recursive": 0,
+        "frozen_proposer": 1,
+        "random_search": 1
+      },
+      "elapsed_seconds": 193.2,
+      "provider_calls": 9
+    },
+    {
+      "run": "teramina-4b-parent_seed42",
+      "proposer": "ollama",
+      "model": "teramina-4b-parent:5fb9acd024686638",
+      "seed": 42,
+      "status": "completed",
+      "generations": 2,
+      "stop_reason": "plateau",
+      "final_losses": {
+        "seed": 0.00267,
+        "recursive": 0.00267,
+        "frozen_proposer": 0.00267,
+        "random_search": 0.001686
+      },
+      "beats_seed": false,
+      "beats_controls": false,
+      "recursion_advantage_observed": false,
+      "accepted_candidates": {
+        "recursive": 0,
+        "frozen_proposer": 0,
+        "random_search": 2
+      },
+      "elapsed_seconds": 115.8,
+      "provider_calls": 8
+    },
+    {
+      "run": "teramina-4b-tuned_seed17.attempt1",
+      "proposer": "ollama",
+      "seed": 17,
+      "status": "error",
+      "error": "Local proposal did not contain a JSON array of exactly the requested number of source strings; attempts=[{\"endpoint\": \"/v1/chat/completions\", \"reasoning_chars\": 0, \"content_chars\": 2559}]"
+    },
+    {
+      "run": "teramina-4b-tuned_seed17",
+      "proposer": "ollama",
+      "model": "teramina-4b-tuned:7be19198ee1da8ac",
+      "seed": 17,
+      "status": "completed",
+      "generations": 2,
+      "stop_reason": "plateau",
+      "final_losses": {
+        "seed": 0.002908,
+        "recursive": 0.002908,
+        "frozen_proposer": 0.002908,
+        "random_search": 0.00281
+      },
+      "beats_seed": false,
+      "beats_controls": false,
+      "recursion_advantage_observed": false,
+      "accepted_candidates": {
+        "recursive": 0,
+        "frozen_proposer": 0,
+        "random_search": 1
+      },
+      "elapsed_seconds": 142.4,
+      "provider_calls": 8
+    },
+    {
+      "run": "teramina-4b-tuned_seed42",
+      "proposer": "ollama",
+      "model": "teramina-4b-tuned:7be19198ee1da8ac",
+      "seed": 42,
+      "status": "completed",
+      "generations": 2,
+      "stop_reason": "plateau",
+      "final_losses": {
+        "seed": 0.00267,
+        "recursive": 0.00267,
+        "frozen_proposer": 0.00267,
+        "random_search": 0.001686
+      },
+      "beats_seed": false,
+      "beats_controls": false,
+      "recursion_advantage_observed": false,
+      "accepted_candidates": {
+        "recursive": 0,
+        "frozen_proposer": 0,
+        "random_search": 2
+      },
+      "elapsed_seconds": 101.1,
+      "provider_calls": 8
+    }
+  ]
+}

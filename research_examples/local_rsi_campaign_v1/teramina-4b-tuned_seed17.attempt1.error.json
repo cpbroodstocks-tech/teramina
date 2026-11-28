@@ -1,0 +1,19 @@
+{
+  "request": {
+    "question": "Can agents improve their solving and successor code on synthetic research tasks?",
+    "seed_agent_id": null,
+    "initial_source": null,
+    "generations": 5,
+    "candidates_per_generation": 2,
+    "proposer": "ollama",
+    "seed": 17,
+    "max_seconds": 7200,
+    "max_output_tokens": 4096,
+    "max_total_tokens": 1000000,
+    "min_relative_gain": 0.02,
+    "max_task_regression": 0.05,
+    "plateau_generations": 2
+  },
+  "error": "Local proposal did not contain a JSON array of exactly the requested number of source strings; attempts=[{\"endpoint\": \"/v1/chat/completions\", \"reasoning_chars\": 0, \"content_chars\": 2559}]",
+  "model": "teramina-4b-tuned:7be19198ee1da8ac"
+}

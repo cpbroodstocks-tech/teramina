@@ -150,11 +150,11 @@ class RSIRequest(BaseModel):
     generations: int = Field(default=3, ge=1, le=5)
     candidates_per_generation: int = Field(default=3, ge=1, le=4)
     initial_agent: AgentGenome = Field(default_factory=AgentGenome)
-    proposer: Literal["deterministic", "anthropic"] = "deterministic"
+    proposer: Literal["deterministic", "anthropic", "ollama"] = "deterministic"
     seed: int = Field(default=17, ge=0, le=2147483647)
-    max_seconds: int = Field(default=120, ge=10, le=300)
+    max_seconds: int = Field(default=120, ge=10, le=7200)
     max_output_tokens: int = Field(default=2048, ge=512, le=4096)
-    max_total_tokens: int = Field(default=32000, ge=1024, le=100000)
+    max_total_tokens: int = Field(default=32000, ge=1024, le=2000000)
     min_relative_gain: float = Field(default=0.02, ge=0, le=1, allow_inf_nan=False)
     max_task_regression: float = Field(default=0.05, ge=0, le=1, allow_inf_nan=False)
     plateau_generations: int = Field(default=2, ge=1, le=5)
@@ -167,11 +167,11 @@ class CodeRSIRequest(BaseModel):
     initial_source: str | None = Field(default=None, max_length=16000)
     generations: int = Field(default=3, ge=1, le=5)
     candidates_per_generation: int = Field(default=2, ge=1, le=3)
-    proposer: Literal["deterministic", "anthropic"] = "deterministic"
+    proposer: Literal["deterministic", "anthropic", "ollama"] = "deterministic"
     seed: int = Field(default=17, ge=0, le=2147483647)
-    max_seconds: int = Field(default=180, ge=10, le=300)
+    max_seconds: int = Field(default=180, ge=10, le=7200)
     max_output_tokens: int = Field(default=4096, ge=1024, le=8192)
-    max_total_tokens: int = Field(default=32000, ge=1024, le=100000)
+    max_total_tokens: int = Field(default=32000, ge=1024, le=2000000)
     min_relative_gain: float = Field(default=0.02, ge=0, le=1, allow_inf_nan=False)
     max_task_regression: float = Field(default=0.05, ge=0, le=1, allow_inf_nan=False)
     plateau_generations: int = Field(default=2, ge=1, le=5)

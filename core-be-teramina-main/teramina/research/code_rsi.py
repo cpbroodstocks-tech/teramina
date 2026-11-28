@@ -12,10 +12,11 @@ from .code_benchmark import BENCHMARK_VERSION, FAMILIES, benchmark_suite, grade
 from .code_sandbox import FUEL_PER_CALL, run_agent, sandbox_provenance, validate_source
 from .code_seed import SEED_SOURCE
 from .inputs import fingerprint
+from .local_proposer import local_codes
 from .rsi import ARMS, acceptance, charged_tokens
 from .schemas import CodeRSIRequest
 
-PROTECTED_FILES = ("code_rsi.py", "code_benchmark.py", "code_sandbox.py", "code_seed.py", "_wasm_worker.py", "schemas.py", "rsi.py", "inputs.py")
+PROTECTED_FILES = ("code_rsi.py", "code_benchmark.py", "code_sandbox.py", "code_seed.py", "_wasm_worker.py", "schemas.py", "rsi.py", "inputs.py", "local_proposer.py")
 PROTECTED_SOURCES = {name: Path(__file__).with_name(name).read_text() for name in PROTECTED_FILES}
 PROTECTED_HASHES = {name: hashlib.sha256(source.encode()).hexdigest() for name, source in PROTECTED_SOURCES.items()}
 
@@ -117,6 +118,14 @@ def run_code_rsi(request: CodeRSIRequest, checkpoint=lambda event: None, *, fres
             if arm != "random_search" and request.proposer == "anthropic":
                 children = ai_codes(parent, proposal, feedback, request.candidates_per_generation, model, request,
                     request.max_total_tokens - charged_tokens(ledger), min(45, request.max_seconds - (time.monotonic() - started)), record_usage)
+                totals[arm]["proposal_calls"] += 1
+                if charged_tokens(ledger) > request.max_total_tokens:
+                    raise ValueError("Code RSI exceeded its token budget")
+            elif arm != "random_search" and request.proposer == "ollama":
+                if not model:
+                    raise ValueError("Ollama proposer requires a local model name")
+                children = local_codes(parent, proposal, feedback, request.candidates_per_generation, model, request,
+                    request.max_total_tokens - charged_tokens(ledger), min(600, request.max_seconds - (time.monotonic() - started)), record_usage)
                 totals[arm]["proposal_calls"] += 1
                 if charged_tokens(ledger) > request.max_total_tokens:
                     raise ValueError("Code RSI exceeded its token budget")

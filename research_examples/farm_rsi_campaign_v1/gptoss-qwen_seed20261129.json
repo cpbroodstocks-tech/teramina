@@ -1,0 +1,3678 @@
+{
+  "request": {
+    "snapshot_id": "synthetic-farm-model-worlds-20261129",
+    "seed_agent_id": null,
+    "question": "Does a research agent improve its successors on unseen aquaculture cycles?",
+    "target": "feed_given_kg",
+    "horizon": 1,
+    "measured_only": false,
+    "generations": 5,
+    "candidates_per_generation": 3,
+    "initial_agent": {
+      "portfolio": [
+        {
+          "method": "persistence",
+          "window": 7,
+          "damping": 1.0
+        },
+        {
+          "method": "trailing_trend",
+          "window": 7,
+          "damping": 1.0
+        },
+        {
+          "method": "damped_trend",
+          "window": 7,
+          "damping": 0.5
+        },
+        {
+          "method": "trailing_trend",
+          "window": 14,
+          "damping": 1.0
+        }
+      ],
+      "window_step": 3,
+      "damping_step": 0.25,
+      "proposal_style": "balanced",
+      "proposal_instruction": "Improve forecast-tool selection and your successor search using development feedback."
+    },
+    "proposer": "ollama",
+    "seed": 20261129,
+    "max_seconds": 7200,
+    "max_output_tokens": 2048,
+    "max_total_tokens": 2000000,
+    "min_relative_gain": 0.02,
+    "max_task_regression": 0.05,
+    "plateau_generations": 2
+  },
+  "models": {
+    "recursive": "gpt-oss:20b",
+    "frozen_proposer": "qwen3.5:4b"
+  },
+  "records_manifest": {
+    "version": "farm-world-records-v1",
+    "seed": 20261129,
+    "cycles": 9,
+    "evidence_kind": "synthetic_existing_model",
+    "limitations": [
+      "Existing farm code is a conditional scenario generator, not a calibrated pond simulator",
+      "Constant 0.15 g/day growth and prescribed survival; no causal feed-to-growth feedback",
+      "Fifteen-day cycles bound the usable forecast horizon; horizon 1 keeps every per-cycle split at three or more examples"
+    ],
+    "worlds": [
+      {
+        "cycle_id": "farmworld-20261129-00",
+        "mechanism": "temperature",
+        "protein": 36,
+        "context": {
+          "initial_weight_g": 12.0,
+          "stocking_count": 160000,
+          "survival_fraction": 0.75
+        },
+        "phase": 5.885347,
+        "world_seed": 8478756915424688354,
+        "evidence_kind": "synthetic_existing_model"
+      },
+      {
+        "cycle_id": "farmworld-20261129-01",
+        "mechanism": "declining_survival",
+        "protein": 32,
+        "context": {
+          "initial_weight_g": 5.0,
+          "stocking_count": 80000,
+          "survival_fraction": 0.8
+        },
+        "phase": 4.070982,
+        "world_seed": 1194968366749883146,
+        "evidence_kind": "synthetic_existing_model"
+      },
+      {
+        "cycle_id": "farmworld-20261129-02",
+        "mechanism": "water_adjusted",
+        "protein": 32,
+        "context": {
+          "initial_weight_g": 16.0,
+          "stocking_count": 100000,
+          "survival_fraction": 0.75
+        },
+        "phase": 1.033185,
+        "world_seed": 8823018868366683506,
+        "evidence_kind": "synthetic_existing_model"
+      },
+      {
+        "cycle_id": "farmworld-20261129-03",
+        "mechanism": "water_adjusted",
+        "protein": 36,
+        "context": {
+          "initial_weight_g": 12.0,
+          "stocking_count": 160000,
+          "survival_fraction": 0.75
+        },
+        "phase": 4.480573,
+        "world_seed": 637209538364559335,
+        "evidence_kind": "synthetic_existing_model"
+      },
+      {
+        "cycle_id": "farmworld-20261129-04",
+        "mechanism": "dpi",
+        "protein": 40,
+        "context": {
+          "initial_weight_g": 10.0,
+          "stocking_count": 100000,
+          "survival_fraction": 0.75
+        },
+        "phase": 4.70883,
+        "world_seed": 13006070303713069027,
+        "evidence_kind": "synthetic_existing_model"
+      },
+      {
+        "cycle_id": "farmworld-20261129-05",
+        "mechanism": "temperature",
+        "protein": 36,
+        "context": {
+          "initial_weight_g": 5.0,
+          "stocking_count": 80000,
+          "survival_fraction": 0.8
+        },
+        "phase": 2.23636,
+        "world_seed": 16074434488443852812,
+        "evidence_kind": "synthetic_existing_model"
+      },
+      {
+        "cycle_id": "farmworld-20261129-06",
+        "mechanism": "water_adjusted",
+        "protein": 36,
+        "context": {
+          "initial_weight_g": 16.0,
+          "stocking_count": 120000,
+          "survival_fraction": 0.9
+        },
+        "phase": 4.541087,
+        "world_seed": 17299029348034215820,
+        "evidence_kind": "synthetic_existing_model"
+      },
+      {
+        "cycle_id": "farmworld-20261129-07",
+        "mechanism": "declining_survival",
+        "protein": 32,
+        "context": {
+          "initial_weight_g": 5.0,
+          "stocking_count": 100000,
+          "survival_fraction": 0.8
+        },
+        "phase": 2.68837,
+        "world_seed": 13257230109738409902,
+        "evidence_kind": "synthetic_existing_model"
+      },
+      {
+        "cycle_id": "farmworld-20261129-08",
+        "mechanism": "temperature",
+        "protein": 32,
+        "context": {
+          "initial_weight_g": 12.0,
+          "stocking_count": 120000,
+          "survival_fraction": 0.85
+        },
+        "phase": 1.936172,
+        "world_seed": 12677333880982751219,
+        "evidence_kind": "synthetic_existing_model"
+      }
+    ]
+  },
+  "result": {
+    "scope": "recursive_agent_configuration",
+    "engine_version": "aquaculture-agent-rsi-v2",
+    "claim": "Bounded agent-configuration recursion on aquaculture forecasting tasks; empirical gains require fresh independent trials",
+    "evaluation_evidence": {
+      "mode": "recorded_series",
+      "target_status_counts": {
+        "development": {
+          "measured": 9
+        },
+        "selection": {
+          "measured": 9
+        },
+        "test": {
+          "measured": 9
+        }
+      },
+      "history_status_counts": {
+        "development": {
+          "measured": 117
+        },
+        "selection": {
+          "measured": 117
+        },
+        "test": {
+          "measured": 117
+        }
+      },
+      "biological_validation": false,
+      "warning": "Scores describe agreement with the recorded series, including any estimated, interpolated, calculated or unknown values. They do not establish accuracy against independent biological measurements."
+    },
+    "initial_agent": {
+      "id": "2da148950dc28c776f0552f1bb560428fcb7c59b331a83ab497affbf7065baaf",
+      "genome": {
+        "portfolio": [
+          {
+            "method": "persistence",
+            "window": 7,
+            "damping": 1.0
+          },
+          {
+            "method": "trailing_trend",
+            "window": 7,
+            "damping": 1.0
+          },
+          {
+            "method": "damped_trend",
+            "window": 7,
+            "damping": 0.5
+          },
+          {
+            "method": "trailing_trend",
+            "window": 14,
+            "damping": 1.0
+          }
+        ],
+        "window_step": 3,
+        "damping_step": 0.25,
+        "proposal_style": "balanced",
+        "proposal_instruction": "Improve forecast-tool selection and your successor search using development feedback."
+      },
+      "selection": {
+        "loss": 0.11667903076698993,
+        "tasks": [
+          {
+            "task_id": "farmworld-20261129-07",
+            "loss": 0.1412576695779214,
+            "mae": 1.6673333333333336,
+            "count": 3,
+            "selected_policy": {
+              "method": "persistence",
+              "window": 7,
+              "damping": 1.0
+            }
+          },
+          {
+            "task_id": "farmworld-20261129-05",
+            "loss": 0.009346961001968754,
+            "mae": 0.12396666666666671,
+            "count": 3,
+            "selected_policy": {
+              "method": "persistence",
+              "window": 7,
+              "damping": 1.0
+            }
+          },
+          {
+            "task_id": "farmworld-20261129-02",
+            "loss": 0.19943246172107965,
+            "mae": 4.889133333333336,
+            "count": 3,
+            "selected_policy": {
+              "method": "persistence",
+              "window": 7,
+              "damping": 1.0
+            }
+          }
+        ],
+        "task_count": 3,
+        "policy_evaluations": 15
+      }
+    },
+    "selected_agents": {
+      "recursive": {
+        "id": "2da148950dc28c776f0552f1bb560428fcb7c59b331a83ab497affbf7065baaf",
+        "genome": {
+          "portfolio": [
+            {
+              "method": "persistence",
+              "window": 7,
+              "damping": 1.0
+            },
+            {
+              "method": "trailing_trend",
+              "window": 7,
+              "damping": 1.0
+            },
+            {
+              "method": "damped_trend",
+              "window": 7,
+              "damping": 0.5
+            },
+            {
+              "method": "trailing_trend",
+              "window": 14,
+              "damping": 1.0
+            }
+          ],
+          "window_step": 3,
+          "damping_step": 0.25,
+          "proposal_style": "balanced",
+          "proposal_instruction": "Improve forecast-tool selection and your successor search using development feedback."
+        }
+      },
+      "frozen_proposer": {
+        "id": "2da148950dc28c776f0552f1bb560428fcb7c59b331a83ab497affbf7065baaf",
+        "genome": {
+          "portfolio": [
+            {
+              "method": "persistence",
+              "window": 7,
+              "damping": 1.0
+            },
+            {
+              "method": "trailing_trend",
+              "window": 7,
+              "damping": 1.0
+            },
+            {
+              "method": "damped_trend",
+              "window": 7,
+              "damping": 0.5
+            },
+            {
+              "method": "trailing_trend",
+              "window": 14,
+              "damping": 1.0
+            }
+          ],
+          "window_step": 3,
+          "damping_step": 0.25,
+          "proposal_style": "balanced",
+          "proposal_instruction": "Improve forecast-tool selection and your successor search using development feedback."
+        }
+      },
+      "random_search": {
+        "id": "2da148950dc28c776f0552f1bb560428fcb7c59b331a83ab497affbf7065baaf",
+        "genome": {
+          "portfolio": [
+            {
+              "method": "persistence",
+              "window": 7,
+              "damping": 1.0
+            },
+            {
+              "method": "trailing_trend",
+              "window": 7,
+              "damping": 1.0
+            },
+            {
+              "method": "damped_trend",
+              "window": 7,
+              "damping": 0.5
+            },
+            {
+              "method": "trailing_trend",
+              "window": 14,
+              "damping": 1.0
+            }
+          ],
+          "window_step": 3,
+          "damping_step": 0.25,
+          "proposal_style": "balanced",
+          "proposal_instruction": "Improve forecast-tool selection and your successor search using development feedback."
+        }
+      }
+    },
+    "archive": [
+      {
+        "id": "588d1cef449001f83d43498a725c2de7c185fd4905d5306419d153be4ad2a393",
+        "parent_id": "2da148950dc28c776f0552f1bb560428fcb7c59b331a83ab497affbf7065baaf",
+        "arm": "recursive",
+        "generation": 0,
+        "slot": 0,
+        "genome": {
+          "portfolio": [
+            {
+              "method": "persistence",
+              "window": 5,
+              "damping": 0.9
+            },
+            {
+              "method": "trailing_trend",
+              "window": 10,
+              "damping": 1.0
+            },
+            {
+              "method": "damped_trend",
+              "window": 8,
+              "damping": 0.6
+            },
+            {
+              "method": "trailing_trend",
+              "window": 12,
+              "damping": 1.0
+            }
+          ],
+          "window_step": 2,
+          "damping_step": 0.2,
+          "proposal_style": "short_history",
+          "proposal_instruction": "Refine forecast-tool selection by exploring shorter windows and moderate damping based on recent performance."
+        },
+        "changes": {
+          "portfolio": {
+            "before": [
+              {
+                "method": "persistence",
+                "window": 7,
+                "damping": 1.0
+              },
+              {
+                "method": "trailing_trend",
+                "window": 7,
+                "damping": 1.0
+              },
+              {
+                "method": "damped_trend",
+                "window": 7,
+                "damping": 0.5
+              },
+              {
+                "method": "trailing_trend",
+                "window": 14,
+                "damping": 1.0
+              }
+            ],
+            "after": [
+              {
+                "method": "persistence",
+                "window": 5,
+                "damping": 0.9
+              },
+              {
+                "method": "trailing_trend",
+                "window": 10,
+                "damping": 1.0
+              },
+              {
+                "method": "damped_trend",
+                "window": 8,
+                "damping": 0.6
+              },
+              {
+                "method": "trailing_trend",
+                "window": 12,
+                "damping": 1.0
+              }
+            ]
+          },
+          "window_step": {
+            "before": 3,
+            "after": 2
+          },
+          "damping_step": {
+            "before": 0.25,
+            "after": 0.2
+          },
+          "proposal_style": {
+            "before": "balanced",
+            "after": "short_history"
+          },
+          "proposal_instruction": {
+            "before": "Improve forecast-tool selection and your successor search using development feedback.",
+            "after": "Refine forecast-tool selection by exploring shorter windows and moderate damping based on recent performance."
+          }
+        },
+        "selection": {
+          "loss": 0.11667903076698993,
+          "tasks": [
+            {
+              "task_id": "farmworld-20261129-07",
+              "loss": 0.1412576695779214,
+              "mae": 1.6673333333333336,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 5,
+                "damping": 0.9
+              }
+            },
+            {
+              "task_id": "farmworld-20261129-05",
+              "loss": 0.009346961001968754,
+              "mae": 0.12396666666666671,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 5,
+                "damping": 0.9
+              }
+            },
+            {
+              "task_id": "farmworld-20261129-02",
+              "loss": 0.19943246172107965,
+              "mae": 4.889133333333336,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 5,
+                "damping": 0.9
+              }
+            }
+          ],
+          "task_count": 3,
+          "policy_evaluations": 15
+        },
+        "accepted": false,
+        "decision": {
+          "gain": 0.0,
+          "regressed_tasks": [],
+          "reason": "insufficient_gain"
+        }
+      },
+      {
+        "id": "480d1b60fde3e232acea5d1f140f47b8e5f40f0e2d94ed82f8e89a6c08ce8ed4",
+        "parent_id": "2da148950dc28c776f0552f1bb560428fcb7c59b331a83ab497affbf7065baaf",
+        "arm": "recursive",
+        "generation": 0,
+        "slot": 1,
+        "genome": {
+          "portfolio": [
+            {
+              "method": "persistence",
+              "window": 7,
+              "damping": 1.0
+            },
+            {
+              "method": "trailing_trend",
+              "window": 14,
+              "damping": 0.8
+            },
+            {
+              "method": "damped_trend",
+              "window": 9,
+              "damping": 0.5
+            },
+            {
+              "method": "persistence",
+              "window": 4,
+              "damping": 0.95
+            }
+          ],
+          "window_step": 3,
+          "damping_step": 0.25,
+          "proposal_style": "balanced",
+          "proposal_instruction": "Adjust portfolio to include varied window lengths and damping to capture both short and long term trends."
+        },
+        "changes": {
+          "portfolio": {
+            "before": [
+              {
+                "method": "persistence",
+                "window": 7,
+                "damping": 1.0
+              },
+              {
+                "method": "trailing_trend",
+                "window": 7,
+                "damping": 1.0
+              },
+              {
+                "method": "damped_trend",
+                "window": 7,
+                "damping": 0.5
+              },
+              {
+                "method": "trailing_trend",
+                "window": 14,
+                "damping": 1.0
+              }
+            ],
+            "after": [
+              {
+                "method": "persistence",
+                "window": 7,
+                "damping": 1.0
+              },
+              {
+                "method": "trailing_trend",
+                "window": 14,
+                "damping": 0.8
+              },
+              {
+                "method": "damped_trend",
+                "window": 9,
+                "damping": 0.5
+              },
+              {
+                "method": "persistence",
+                "window": 4,
+                "damping": 0.95
+              }
+            ]
+          },
+          "proposal_instruction": {
+            "before": "Improve forecast-tool selection and your successor search using development feedback.",
+            "after": "Adjust portfolio to include varied window lengths and damping to capture both short and long term trends."
+          }
+        },
+        "selection": {
+          "loss": 0.11667903076698993,
+          "tasks": [
+            {
+              "task_id": "farmworld-20261129-07",
+              "loss": 0.1412576695779214,
+              "mae": 1.6673333333333336,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 7,
+                "damping": 1.0
+              }
+            },
+            {
+              "task_id": "farmworld-20261129-05",
+              "loss": 0.009346961001968754,
+              "mae": 0.12396666666666671,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 7,
+                "damping": 1.0
+              }
+            },
+            {
+              "task_id": "farmworld-20261129-02",
+              "loss": 0.19943246172107965,
+              "mae": 4.889133333333336,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 7,
+                "damping": 1.0
+              }
+            }
+          ],
+          "task_count": 3,
+          "policy_evaluations": 15
+        },
+        "accepted": false,
+        "decision": {
+          "gain": 0.0,
+          "regressed_tasks": [],
+          "reason": "insufficient_gain"
+        }
+      },
+      {
+        "id": "3156b6346b89589245d7fe124f92c24c5e21ac130e027df0a50412f6b31b71de",
+        "parent_id": "2da148950dc28c776f0552f1bb560428fcb7c59b331a83ab497affbf7065baaf",
+        "arm": "recursive",
+        "generation": 0,
+        "slot": 2,
+        "genome": {
+          "portfolio": [
+            {
+              "method": "trailing_trend",
+              "window": 6,
+              "damping": 1.0
+            },
+            {
+              "method": "damped_trend",
+              "window": 10,
+              "damping": 0.7
+            },
+            {
+              "method": "persistence",
+              "window": 9,
+              "damping": 0.9
+            },
+            {
+              "method": "trailing_trend",
+              "window": 15,
+              "damping": 1.0
+            }
+          ],
+          "window_step": 4,
+          "damping_step": 0.3,
+          "proposal_style": "long_history",
+          "proposal_instruction": "Expand the search to larger windows and higher damping values to assess long\u2011term stability of forecasts."
+        },
+        "changes": {
+          "portfolio": {
+            "before": [
+              {
+                "method": "persistence",
+                "window": 7,
+                "damping": 1.0
+              },
+              {
+                "method": "trailing_trend",
+                "window": 7,
+                "damping": 1.0
+              },
+              {
+                "method": "damped_trend",
+                "window": 7,
+                "damping": 0.5
+              },
+              {
+                "method": "trailing_trend",
+                "window": 14,
+                "damping": 1.0
+              }
+            ],
+            "after": [
+              {
+                "method": "trailing_trend",
+                "window": 6,
+                "damping": 1.0
+              },
+              {
+                "method": "damped_trend",
+                "window": 10,
+                "damping": 0.7
+              },
+              {
+                "method": "persistence",
+                "window": 9,
+                "damping": 0.9
+              },
+              {
+                "method": "trailing_trend",
+                "window": 15,
+                "damping": 1.0
+              }
+            ]
+          },
+          "window_step": {
+            "before": 3,
+            "after": 4
+          },
+          "damping_step": {
+            "before": 0.25,
+            "after": 0.3
+          },
+          "proposal_style": {
+            "before": "balanced",
+            "after": "long_history"
+          },
+          "proposal_instruction": {
+            "before": "Improve forecast-tool selection and your successor search using development feedback.",
+            "after": "Expand the search to larger windows and higher damping values to assess long\u2011term stability of forecasts."
+          }
+        },
+        "selection": {
+          "loss": 0.11667903076698993,
+          "tasks": [
+            {
+              "task_id": "farmworld-20261129-07",
+              "loss": 0.1412576695779214,
+              "mae": 1.6673333333333336,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 9,
+                "damping": 0.9
+              }
+            },
+            {
+              "task_id": "farmworld-20261129-05",
+              "loss": 0.009346961001968754,
+              "mae": 0.12396666666666671,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 9,
+                "damping": 0.9
+              }
+            },
+            {
+              "task_id": "farmworld-20261129-02",
+              "loss": 0.19943246172107965,
+              "mae": 4.889133333333336,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 9,
+                "damping": 0.9
+              }
+            }
+          ],
+          "task_count": 3,
+          "policy_evaluations": 15
+        },
+        "accepted": false,
+        "decision": {
+          "gain": 0.0,
+          "regressed_tasks": [],
+          "reason": "insufficient_gain"
+        }
+      },
+      {
+        "id": "be5443601ffb0bb7af35b28eedf8508ff95e3423d7c48652aa32a202470215fd",
+        "parent_id": "2da148950dc28c776f0552f1bb560428fcb7c59b331a83ab497affbf7065baaf",
+        "arm": "frozen_proposer",
+        "generation": 0,
+        "slot": 0,
+        "genome": {
+          "portfolio": [
+            {
+              "method": "persistence",
+              "window": 5,
+              "damping": 0.75
+            },
+            {
+              "method": "trailing_trend",
+              "window": 10,
+              "damping": 1.0
+            },
+            {
+              "method": "damped_trend",
+              "window": 8,
+              "damping": 0.8
+            },
+            {
+              "method": "persistence",
+              "window": 6,
+              "damping": 1.0
+            }
+          ],
+          "window_step": 2,
+          "damping_step": 0.25,
+          "proposal_style": "short_history",
+          "proposal_instruction": "Prioritize persistence models with shorter windows and lower damping based on feedback showing consistency gains."
+        },
+        "changes": {
+          "portfolio": {
+            "before": [
+              {
+                "method": "persistence",
+                "window": 7,
+                "damping": 1.0
+              },
+              {
+                "method": "trailing_trend",
+                "window": 7,
+                "damping": 1.0
+              },
+              {
+                "method": "damped_trend",
+                "window": 7,
+                "damping": 0.5
+              },
+              {
+                "method": "trailing_trend",
+                "window": 14,
+                "damping": 1.0
+              }
+            ],
+            "after": [
+              {
+                "method": "persistence",
+                "window": 5,
+                "damping": 0.75
+              },
+              {
+                "method": "trailing_trend",
+                "window": 10,
+                "damping": 1.0
+              },
+              {
+                "method": "damped_trend",
+                "window": 8,
+                "damping": 0.8
+              },
+              {
+                "method": "persistence",
+                "window": 6,
+                "damping": 1.0
+              }
+            ]
+          },
+          "window_step": {
+            "before": 3,
+            "after": 2
+          },
+          "proposal_style": {
+            "before": "balanced",
+            "after": "short_history"
+          },
+          "proposal_instruction": {
+            "before": "Improve forecast-tool selection and your successor search using development feedback.",
+            "after": "Prioritize persistence models with shorter windows and lower damping based on feedback showing consistency gains."
+          }
+        },
+        "selection": {
+          "loss": 0.11667903076698993,
+          "tasks": [
+            {
+              "task_id": "farmworld-20261129-07",
+              "loss": 0.1412576695779214,
+              "mae": 1.6673333333333336,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 5,
+                "damping": 0.75
+              }
+            },
+            {
+              "task_id": "farmworld-20261129-05",
+              "loss": 0.009346961001968754,
+              "mae": 0.12396666666666671,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 5,
+                "damping": 0.75
+              }
+            },
+            {
+              "task_id": "farmworld-20261129-02",
+              "loss": 0.19943246172107965,
+              "mae": 4.889133333333336,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 5,
+                "damping": 0.75
+              }
+            }
+          ],
+          "task_count": 3,
+          "policy_evaluations": 15
+        },
+        "accepted": false,
+        "decision": {
+          "gain": 0.0,
+          "regressed_tasks": [],
+          "reason": "insufficient_gain"
+        }
+      },
+      {
+        "id": "4c39079b39ff2bacbce1ed8ca0876f504138ca11beba779ac18dfdd7517ef476",
+        "parent_id": "2da148950dc28c776f0552f1bb560428fcb7c59b331a83ab497affbf7065baaf",
+        "arm": "frozen_proposer",
+        "generation": 0,
+        "slot": 1,
+        "genome": {
+          "portfolio": [
+            {
+              "method": "trailing_trend",
+              "window": 12,
+              "damping": 1.0
+            },
+            {
+              "method": "damped_trend",
+              "window": 9,
+              "damping": 0.6
+            },
+            {
+              "method": "persistence",
+              "window": 4,
+              "damping": 0.5
+            },
+            {
+              "method": "trailing_trend",
+              "window": 15,
+              "damping": 0.8
+            }
+          ],
+          "window_step": 3,
+          "damping_step": 0.5,
+          "proposal_style": "balanced",
+          "proposal_instruction": "Expand forecast horizon to capture longer seasonal cycles while reducing damping for more sensitive trend captures."
+        },
+        "changes": {
+          "portfolio": {
+            "before": [
+              {
+                "method": "persistence",
+                "window": 7,
+                "damping": 1.0
+              },
+              {
+                "method": "trailing_trend",
+                "window": 7,
+                "damping": 1.0
+              },
+              {
+                "method": "damped_trend",
+                "window": 7,
+                "damping": 0.5
+              },
+              {
+                "method": "trailing_trend",
+                "window": 14,
+                "damping": 1.0
+              }
+            ],
+            "after": [
+              {
+                "method": "trailing_trend",
+                "window": 12,
+                "damping": 1.0
+              },
+              {
+                "method": "damped_trend",
+                "window": 9,
+                "damping": 0.6
+              },
+              {
+                "method": "persistence",
+                "window": 4,
+                "damping": 0.5
+              },
+              {
+                "method": "trailing_trend",
+                "window": 15,
+                "damping": 0.8
+              }
+            ]
+          },
+          "damping_step": {
+            "before": 0.25,
+            "after": 0.5
+          },
+          "proposal_instruction": {
+            "before": "Improve forecast-tool selection and your successor search using development feedback.",
+            "after": "Expand forecast horizon to capture longer seasonal cycles while reducing damping for more sensitive trend captures."
+          }
+        },
+        "selection": {
+          "loss": 0.11667903076698993,
+          "tasks": [
+            {
+              "task_id": "farmworld-20261129-07",
+              "loss": 0.1412576695779214,
+              "mae": 1.6673333333333336,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 4,
+                "damping": 0.5
+              }
+            },
+            {
+              "task_id": "farmworld-20261129-05",
+              "loss": 0.009346961001968754,
+              "mae": 0.12396666666666671,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 4,
+                "damping": 0.5
+              }
+            },
+            {
+              "task_id": "farmworld-20261129-02",
+              "loss": 0.19943246172107965,
+              "mae": 4.889133333333336,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 4,
+                "damping": 0.5
+              }
+            }
+          ],
+          "task_count": 3,
+          "policy_evaluations": 15
+        },
+        "accepted": false,
+        "decision": {
+          "gain": 0.0,
+          "regressed_tasks": [],
+          "reason": "insufficient_gain"
+        }
+      },
+      {
+        "id": "2747766712b32cf166af45c0ed28e447037fac60ddb118c85f80ff191981cd65",
+        "parent_id": "2da148950dc28c776f0552f1bb560428fcb7c59b331a83ab497affbf7065baaf",
+        "arm": "frozen_proposer",
+        "generation": 0,
+        "slot": 2,
+        "genome": {
+          "portfolio": [
+            {
+              "method": "persistence",
+              "window": 7,
+              "damping": 1.0
+            },
+            {
+              "method": "trailing_trend",
+              "window": 14,
+              "damping": 1.0
+            },
+            {
+              "method": "damped_trend",
+              "window": 7,
+              "damping": 0.5
+            },
+            {
+              "method": "persistence",
+              "window": 3,
+              "damping": 0.8
+            }
+          ],
+          "window_step": 3,
+          "damping_step": 0.25,
+          "proposal_style": "long_history",
+          "proposal_instruction": "Integrate long-term persistence models with high damping ratios alongside short-window variants to balance stability and responsiveness."
+        },
+        "changes": {
+          "portfolio": {
+            "before": [
+              {
+                "method": "persistence",
+                "window": 7,
+                "damping": 1.0
+              },
+              {
+                "method": "trailing_trend",
+                "window": 7,
+                "damping": 1.0
+              },
+              {
+                "method": "damped_trend",
+                "window": 7,
+                "damping": 0.5
+              },
+              {
+                "method": "trailing_trend",
+                "window": 14,
+                "damping": 1.0
+              }
+            ],
+            "after": [
+              {
+                "method": "persistence",
+                "window": 7,
+                "damping": 1.0
+              },
+              {
+                "method": "trailing_trend",
+                "window": 14,
+                "damping": 1.0
+              },
+              {
+                "method": "damped_trend",
+                "window": 7,
+                "damping": 0.5
+              },
+              {
+                "method": "persistence",
+                "window": 3,
+                "damping": 0.8
+              }
+            ]
+          },
+          "proposal_style": {
+            "before": "balanced",
+            "after": "long_history"
+          },
+          "proposal_instruction": {
+            "before": "Improve forecast-tool selection and your successor search using development feedback.",
+            "after": "Integrate long-term persistence models with high damping ratios alongside short-window variants to balance stability and responsiveness."
+          }
+        },
+        "selection": {
+          "loss": 0.11667903076698993,
+          "tasks": [
+            {
+              "task_id": "farmworld-20261129-07",
+              "loss": 0.1412576695779214,
+              "mae": 1.6673333333333336,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 7,
+                "damping": 1.0
+              }
+            },
+            {
+              "task_id": "farmworld-20261129-05",
+              "loss": 0.009346961001968754,
+              "mae": 0.12396666666666671,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 7,
+                "damping": 1.0
+              }
+            },
+            {
+              "task_id": "farmworld-20261129-02",
+              "loss": 0.19943246172107965,
+              "mae": 4.889133333333336,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 7,
+                "damping": 1.0
+              }
+            }
+          ],
+          "task_count": 3,
+          "policy_evaluations": 15
+        },
+        "accepted": false,
+        "decision": {
+          "gain": 0.0,
+          "regressed_tasks": [],
+          "reason": "insufficient_gain"
+        }
+      },
+      {
+        "id": "4922222e9b1b8729ec6930424476d30011e59a97ad340f737bbf9cb1e829df87",
+        "parent_id": "2da148950dc28c776f0552f1bb560428fcb7c59b331a83ab497affbf7065baaf",
+        "arm": "random_search",
+        "generation": 0,
+        "slot": 0,
+        "genome": {
+          "portfolio": [
+            {
+              "method": "persistence",
+              "window": 29,
+              "damping": 0.75
+            },
+            {
+              "method": "persistence",
+              "window": 56,
+              "damping": 0.25
+            },
+            {
+              "method": "trailing_trend",
+              "window": 21,
+              "damping": 0.5
+            },
+            {
+              "method": "persistence",
+              "window": 42,
+              "damping": 0.25
+            }
+          ],
+          "window_step": 2,
+          "damping_step": 0.25,
+          "proposal_style": "balanced",
+          "proposal_instruction": "Improve forecast-tool selection and your successor search using development feedback."
+        },
+        "changes": {
+          "portfolio": {
+            "before": [
+              {
+                "method": "persistence",
+                "window": 7,
+                "damping": 1.0
+              },
+              {
+                "method": "trailing_trend",
+                "window": 7,
+                "damping": 1.0
+              },
+              {
+                "method": "damped_trend",
+                "window": 7,
+                "damping": 0.5
+              },
+              {
+                "method": "trailing_trend",
+                "window": 14,
+                "damping": 1.0
+              }
+            ],
+            "after": [
+              {
+                "method": "persistence",
+                "window": 29,
+                "damping": 0.75
+              },
+              {
+                "method": "persistence",
+                "window": 56,
+                "damping": 0.25
+              },
+              {
+                "method": "trailing_trend",
+                "window": 21,
+                "damping": 0.5
+              },
+              {
+                "method": "persistence",
+                "window": 42,
+                "damping": 0.25
+              }
+            ]
+          },
+          "window_step": {
+            "before": 3,
+            "after": 2
+          }
+        },
+        "selection": {
+          "loss": 0.11667903076698993,
+          "tasks": [
+            {
+              "task_id": "farmworld-20261129-07",
+              "loss": 0.1412576695779214,
+              "mae": 1.6673333333333336,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 29,
+                "damping": 0.75
+              }
+            },
+            {
+              "task_id": "farmworld-20261129-05",
+              "loss": 0.009346961001968754,
+              "mae": 0.12396666666666671,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 29,
+                "damping": 0.75
+              }
+            },
+            {
+              "task_id": "farmworld-20261129-02",
+              "loss": 0.19943246172107965,
+              "mae": 4.889133333333336,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 29,
+                "damping": 0.75
+              }
+            }
+          ],
+          "task_count": 3,
+          "policy_evaluations": 15
+        },
+        "accepted": false,
+        "decision": {
+          "gain": 0.0,
+          "regressed_tasks": [],
+          "reason": "insufficient_gain"
+        }
+      },
+      {
+        "id": "5f32cbf2c2ed41997b0ab675bfa1ea00af91769e85f81a18cfa4190218c99d8a",
+        "parent_id": "2da148950dc28c776f0552f1bb560428fcb7c59b331a83ab497affbf7065baaf",
+        "arm": "random_search",
+        "generation": 0,
+        "slot": 1,
+        "genome": {
+          "portfolio": [
+            {
+              "method": "persistence",
+              "window": 17,
+              "damping": 1.0
+            },
+            {
+              "method": "damped_trend",
+              "window": 34,
+              "damping": 0.25
+            },
+            {
+              "method": "damped_trend",
+              "window": 29,
+              "damping": 0.25
+            },
+            {
+              "method": "damped_trend",
+              "window": 38,
+              "damping": 0.25
+            }
+          ],
+          "window_step": 4,
+          "damping_step": 0.5,
+          "proposal_style": "short_history",
+          "proposal_instruction": "Improve forecast-tool selection and your successor search using development feedback."
+        },
+        "changes": {
+          "portfolio": {
+            "before": [
+              {
+                "method": "persistence",
+                "window": 7,
+                "damping": 1.0
+              },
+              {
+                "method": "trailing_trend",
+                "window": 7,
+                "damping": 1.0
+              },
+              {
+                "method": "damped_trend",
+                "window": 7,
+                "damping": 0.5
+              },
+              {
+                "method": "trailing_trend",
+                "window": 14,
+                "damping": 1.0
+              }
+            ],
+            "after": [
+              {
+                "method": "persistence",
+                "window": 17,
+                "damping": 1.0
+              },
+              {
+                "method": "damped_trend",
+                "window": 34,
+                "damping": 0.25
+              },
+              {
+                "method": "damped_trend",
+                "window": 29,
+                "damping": 0.25
+              },
+              {
+                "method": "damped_trend",
+                "window": 38,
+                "damping": 0.25
+              }
+            ]
+          },
+          "window_step": {
+            "before": 3,
+            "after": 4
+          },
+          "damping_step": {
+            "before": 0.25,
+            "after": 0.5
+          },
+          "proposal_style": {
+            "before": "balanced",
+            "after": "short_history"
+          }
+        },
+        "selection": {
+          "loss": 0.11667903076698993,
+          "tasks": [
+            {
+              "task_id": "farmworld-20261129-07",
+              "loss": 0.1412576695779214,
+              "mae": 1.6673333333333336,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 17,
+                "damping": 1.0
+              }
+            },
+            {
+              "task_id": "farmworld-20261129-05",
+              "loss": 0.009346961001968754,
+              "mae": 0.12396666666666671,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 17,
+                "damping": 1.0
+              }
+            },
+            {
+              "task_id": "farmworld-20261129-02",
+              "loss": 0.19943246172107965,
+              "mae": 4.889133333333336,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 17,
+                "damping": 1.0
+              }
+            }
+          ],
+          "task_count": 3,
+          "policy_evaluations": 15
+        },
+        "accepted": false,
+        "decision": {
+          "gain": 0.0,
+          "regressed_tasks": [],
+          "reason": "insufficient_gain"
+        }
+      },
+      {
+        "id": "88f26789e0ebc9dfe7ddc5577a54d01a6ea6a0e18e71b8027ec50bc75898dbcc",
+        "parent_id": "2da148950dc28c776f0552f1bb560428fcb7c59b331a83ab497affbf7065baaf",
+        "arm": "random_search",
+        "generation": 0,
+        "slot": 2,
+        "genome": {
+          "portfolio": [
+            {
+              "method": "persistence",
+              "window": 17,
+              "damping": 1.0
+            },
+            {
+              "method": "damped_trend",
+              "window": 27,
+              "damping": 0.25
+            },
+            {
+              "method": "persistence",
+              "window": 38,
+              "damping": 1.0
+            },
+            {
+              "method": "damped_trend",
+              "window": 2,
+              "damping": 1.0
+            }
+          ],
+          "window_step": 11,
+          "damping_step": 0.5,
+          "proposal_style": "short_history",
+          "proposal_instruction": "Improve forecast-tool selection and your successor search using development feedback."
+        },
+        "changes": {
+          "portfolio": {
+            "before": [
+              {
+                "method": "persistence",
+                "window": 7,
+                "damping": 1.0
+              },
+              {
+                "method": "trailing_trend",
+                "window": 7,
+                "damping": 1.0
+              },
+              {
+                "method": "damped_trend",
+                "window": 7,
+                "damping": 0.5
+              },
+              {
+                "method": "trailing_trend",
+                "window": 14,
+                "damping": 1.0
+              }
+            ],
+            "after": [
+              {
+                "method": "persistence",
+                "window": 17,
+                "damping": 1.0
+              },
+              {
+                "method": "damped_trend",
+                "window": 27,
+                "damping": 0.25
+              },
+              {
+                "method": "persistence",
+                "window": 38,
+                "damping": 1.0
+              },
+              {
+                "method": "damped_trend",
+                "window": 2,
+                "damping": 1.0
+              }
+            ]
+          },
+          "window_step": {
+            "before": 3,
+            "after": 11
+          },
+          "damping_step": {
+            "before": 0.25,
+            "after": 0.5
+          },
+          "proposal_style": {
+            "before": "balanced",
+            "after": "short_history"
+          }
+        },
+        "selection": {
+          "loss": 0.11667903076698993,
+          "tasks": [
+            {
+              "task_id": "farmworld-20261129-07",
+              "loss": 0.1412576695779214,
+              "mae": 1.6673333333333336,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 17,
+                "damping": 1.0
+              }
+            },
+            {
+              "task_id": "farmworld-20261129-05",
+              "loss": 0.009346961001968754,
+              "mae": 0.12396666666666671,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 17,
+                "damping": 1.0
+              }
+            },
+            {
+              "task_id": "farmworld-20261129-02",
+              "loss": 0.19943246172107965,
+              "mae": 4.889133333333336,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 17,
+                "damping": 1.0
+              }
+            }
+          ],
+          "task_count": 3,
+          "policy_evaluations": 15
+        },
+        "accepted": false,
+        "decision": {
+          "gain": 0.0,
+          "regressed_tasks": [],
+          "reason": "insufficient_gain"
+        }
+      },
+      {
+        "id": "4d783c90b8c9753fc1bdddf107d1a076f742f35474a598bfd469653ceb105ac5",
+        "parent_id": "2da148950dc28c776f0552f1bb560428fcb7c59b331a83ab497affbf7065baaf",
+        "arm": "recursive",
+        "generation": 1,
+        "slot": 0,
+        "genome": {
+          "portfolio": [
+            {
+              "method": "trailing_trend",
+              "window": 5,
+              "damping": 0.75
+            },
+            {
+              "method": "persistence",
+              "window": 7,
+              "damping": 1.0
+            },
+            {
+              "method": "damped_trend",
+              "window": 10,
+              "damping": 0.5
+            },
+            {
+              "method": "trailing_trend",
+              "window": 12,
+              "damping": 0.9
+            }
+          ],
+          "window_step": 2,
+          "damping_step": 0.2,
+          "proposal_style": "short_history",
+          "proposal_instruction": "Leverage recent performance to refine window sizes and damping for each method, prioritizing rapid adaptation to changes."
+        },
+        "changes": {
+          "portfolio": {
+            "before": [
+              {
+                "method": "persistence",
+                "window": 7,
+                "damping": 1.0
+              },
+              {
+                "method": "trailing_trend",
+                "window": 7,
+                "damping": 1.0
+              },
+              {
+                "method": "damped_trend",
+                "window": 7,
+                "damping": 0.5
+              },
+              {
+                "method": "trailing_trend",
+                "window": 14,
+                "damping": 1.0
+              }
+            ],
+            "after": [
+              {
+                "method": "trailing_trend",
+                "window": 5,
+                "damping": 0.75
+              },
+              {
+                "method": "persistence",
+                "window": 7,
+                "damping": 1.0
+              },
+              {
+                "method": "damped_trend",
+                "window": 10,
+                "damping": 0.5
+              },
+              {
+                "method": "trailing_trend",
+                "window": 12,
+                "damping": 0.9
+              }
+            ]
+          },
+          "window_step": {
+            "before": 3,
+            "after": 2
+          },
+          "damping_step": {
+            "before": 0.25,
+            "after": 0.2
+          },
+          "proposal_style": {
+            "before": "balanced",
+            "after": "short_history"
+          },
+          "proposal_instruction": {
+            "before": "Improve forecast-tool selection and your successor search using development feedback.",
+            "after": "Leverage recent performance to refine window sizes and damping for each method, prioritizing rapid adaptation to changes."
+          }
+        },
+        "selection": {
+          "loss": 0.11667903076698993,
+          "tasks": [
+            {
+              "task_id": "farmworld-20261129-07",
+              "loss": 0.1412576695779214,
+              "mae": 1.6673333333333336,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 7,
+                "damping": 1.0
+              }
+            },
+            {
+              "task_id": "farmworld-20261129-05",
+              "loss": 0.009346961001968754,
+              "mae": 0.12396666666666671,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 7,
+                "damping": 1.0
+              }
+            },
+            {
+              "task_id": "farmworld-20261129-02",
+              "loss": 0.19943246172107965,
+              "mae": 4.889133333333336,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 7,
+                "damping": 1.0
+              }
+            }
+          ],
+          "task_count": 3,
+          "policy_evaluations": 15
+        },
+        "accepted": false,
+        "decision": {
+          "gain": 0.0,
+          "regressed_tasks": [],
+          "reason": "insufficient_gain"
+        }
+      },
+      {
+        "id": "29c5e32b6f0c5804c3a39dbf10d1d290461a1044824d464306fa602b8f4b054c",
+        "parent_id": "2da148950dc28c776f0552f1bb560428fcb7c59b331a83ab497affbf7065baaf",
+        "arm": "recursive",
+        "generation": 1,
+        "slot": 1,
+        "genome": {
+          "portfolio": [
+            {
+              "method": "persistence",
+              "window": 9,
+              "damping": 1.0
+            },
+            {
+              "method": "trailing_trend",
+              "window": 7,
+              "damping": 0.85
+            },
+            {
+              "method": "damped_trend",
+              "window": 14,
+              "damping": 0.4
+            },
+            {
+              "method": "trailing_trend",
+              "window": 21,
+              "damping": 0.7
+            }
+          ],
+          "window_step": 3,
+          "damping_step": 0.25,
+          "proposal_style": "balanced",
+          "proposal_instruction": "Balance stability and responsiveness by testing longer windows for persistence and moderate damping for trend methods."
+        },
+        "changes": {
+          "portfolio": {
+            "before": [
+              {
+                "method": "persistence",
+                "window": 7,
+                "damping": 1.0
+              },
+              {
+                "method": "trailing_trend",
+                "window": 7,
+                "damping": 1.0
+              },
+              {
+                "method": "damped_trend",
+                "window": 7,
+                "damping": 0.5
+              },
+              {
+                "method": "trailing_trend",
+                "window": 14,
+                "damping": 1.0
+              }
+            ],
+            "after": [
+              {
+                "method": "persistence",
+                "window": 9,
+                "damping": 1.0
+              },
+              {
+                "method": "trailing_trend",
+                "window": 7,
+                "damping": 0.85
+              },
+              {
+                "method": "damped_trend",
+                "window": 14,
+                "damping": 0.4
+              },
+              {
+                "method": "trailing_trend",
+                "window": 21,
+                "damping": 0.7
+              }
+            ]
+          },
+          "proposal_instruction": {
+            "before": "Improve forecast-tool selection and your successor search using development feedback.",
+            "after": "Balance stability and responsiveness by testing longer windows for persistence and moderate damping for trend methods."
+          }
+        },
+        "selection": {
+          "loss": 0.11667903076698993,
+          "tasks": [
+            {
+              "task_id": "farmworld-20261129-07",
+              "loss": 0.1412576695779214,
+              "mae": 1.6673333333333336,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 9,
+                "damping": 1.0
+              }
+            },
+            {
+              "task_id": "farmworld-20261129-05",
+              "loss": 0.009346961001968754,
+              "mae": 0.12396666666666671,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 9,
+                "damping": 1.0
+              }
+            },
+            {
+              "task_id": "farmworld-20261129-02",
+              "loss": 0.19943246172107965,
+              "mae": 4.889133333333336,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 9,
+                "damping": 1.0
+              }
+            }
+          ],
+          "task_count": 3,
+          "policy_evaluations": 15
+        },
+        "accepted": false,
+        "decision": {
+          "gain": 0.0,
+          "regressed_tasks": [],
+          "reason": "insufficient_gain"
+        }
+      },
+      {
+        "id": "f4654417d13820a8092a46d01041e7e162736c7b038a17704f95fbd5fb2bc534",
+        "parent_id": "2da148950dc28c776f0552f1bb560428fcb7c59b331a83ab497affbf7065baaf",
+        "arm": "recursive",
+        "generation": 1,
+        "slot": 2,
+        "genome": {
+          "portfolio": [
+            {
+              "method": "trailing_trend",
+              "window": 4,
+              "damping": 0.6
+            },
+            {
+              "method": "persistence",
+              "window": 6,
+              "damping": 1.0
+            },
+            {
+              "method": "damped_trend",
+              "window": 8,
+              "damping": 0.55
+            },
+            {
+              "method": "trailing_trend",
+              "window": 16,
+              "damping": 0.8
+            }
+          ],
+          "window_step": 4,
+          "damping_step": 0.15,
+          "proposal_style": "long_history",
+          "proposal_instruction": "Use extended historical data to calibrate window lengths and damping, aiming for robust long-term forecasts."
+        },
+        "changes": {
+          "portfolio": {
+            "before": [
+              {
+                "method": "persistence",
+                "window": 7,
+                "damping": 1.0
+              },
+              {
+                "method": "trailing_trend",
+                "window": 7,
+                "damping": 1.0
+              },
+              {
+                "method": "damped_trend",
+                "window": 7,
+                "damping": 0.5
+              },
+              {
+                "method": "trailing_trend",
+                "window": 14,
+                "damping": 1.0
+              }
+            ],
+            "after": [
+              {
+                "method": "trailing_trend",
+                "window": 4,
+                "damping": 0.6
+              },
+              {
+                "method": "persistence",
+                "window": 6,
+                "damping": 1.0
+              },
+              {
+                "method": "damped_trend",
+                "window": 8,
+                "damping": 0.55
+              },
+              {
+                "method": "trailing_trend",
+                "window": 16,
+                "damping": 0.8
+              }
+            ]
+          },
+          "window_step": {
+            "before": 3,
+            "after": 4
+          },
+          "damping_step": {
+            "before": 0.25,
+            "after": 0.15
+          },
+          "proposal_style": {
+            "before": "balanced",
+            "after": "long_history"
+          },
+          "proposal_instruction": {
+            "before": "Improve forecast-tool selection and your successor search using development feedback.",
+            "after": "Use extended historical data to calibrate window lengths and damping, aiming for robust long-term forecasts."
+          }
+        },
+        "selection": {
+          "loss": 0.11667903076698993,
+          "tasks": [
+            {
+              "task_id": "farmworld-20261129-07",
+              "loss": 0.1412576695779214,
+              "mae": 1.6673333333333336,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 6,
+                "damping": 1.0
+              }
+            },
+            {
+              "task_id": "farmworld-20261129-05",
+              "loss": 0.009346961001968754,
+              "mae": 0.12396666666666671,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 6,
+                "damping": 1.0
+              }
+            },
+            {
+              "task_id": "farmworld-20261129-02",
+              "loss": 0.19943246172107965,
+              "mae": 4.889133333333336,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 6,
+                "damping": 1.0
+              }
+            }
+          ],
+          "task_count": 3,
+          "policy_evaluations": 15
+        },
+        "accepted": false,
+        "decision": {
+          "gain": 0.0,
+          "regressed_tasks": [],
+          "reason": "insufficient_gain"
+        }
+      },
+      {
+        "id": "84f2a7b32c3f209b5e2bfe0d4a6b1f8bbec70a4d2aa44b3a4824e366f95df404",
+        "parent_id": "2da148950dc28c776f0552f1bb560428fcb7c59b331a83ab497affbf7065baaf",
+        "arm": "frozen_proposer",
+        "generation": 1,
+        "slot": 0,
+        "genome": {
+          "portfolio": [
+            {
+              "method": "persistence",
+              "window": 5,
+              "damping": 0.75
+            },
+            {
+              "method": "trailing_trend",
+              "window": 14,
+              "damping": 0.5
+            },
+            {
+              "method": "damped_trend",
+              "window": 21,
+              "damping": 0.8
+            },
+            {
+              "method": "persistence",
+              "window": 3,
+              "damping": 1.0
+            }
+          ],
+          "window_step": 7,
+          "damping_step": 0.15,
+          "proposal_style": "short_history",
+          "proposal_instruction": "Refine tool selection based on recent loss metrics and reduce prediction noise for short-term yield forecasting."
+        },
+        "changes": {
+          "portfolio": {
+            "before": [
+              {
+                "method": "persistence",
+                "window": 7,
+                "damping": 1.0
+              },
+              {
+                "method": "trailing_trend",
+                "window": 7,
+                "damping": 1.0
+              },
+              {
+                "method": "damped_trend",
+                "window": 7,
+                "damping": 0.5
+              },
+              {
+                "method": "trailing_trend",
+                "window": 14,
+                "damping": 1.0
+              }
+            ],
+            "after": [
+              {
+                "method": "persistence",
+                "window": 5,
+                "damping": 0.75
+              },
+              {
+                "method": "trailing_trend",
+                "window": 14,
+                "damping": 0.5
+              },
+              {
+                "method": "damped_trend",
+                "window": 21,
+                "damping": 0.8
+              },
+              {
+                "method": "persistence",
+                "window": 3,
+                "damping": 1.0
+              }
+            ]
+          },
+          "window_step": {
+            "before": 3,
+            "after": 7
+          },
+          "damping_step": {
+            "before": 0.25,
+            "after": 0.15
+          },
+          "proposal_style": {
+            "before": "balanced",
+            "after": "short_history"
+          },
+          "proposal_instruction": {
+            "before": "Improve forecast-tool selection and your successor search using development feedback.",
+            "after": "Refine tool selection based on recent loss metrics and reduce prediction noise for short-term yield forecasting."
+          }
+        },
+        "selection": {
+          "loss": 0.11667903076698993,
+          "tasks": [
+            {
+              "task_id": "farmworld-20261129-07",
+              "loss": 0.1412576695779214,
+              "mae": 1.6673333333333336,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 5,
+                "damping": 0.75
+              }
+            },
+            {
+              "task_id": "farmworld-20261129-05",
+              "loss": 0.009346961001968754,
+              "mae": 0.12396666666666671,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 5,
+                "damping": 0.75
+              }
+            },
+            {
+              "task_id": "farmworld-20261129-02",
+              "loss": 0.19943246172107965,
+              "mae": 4.889133333333336,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 5,
+                "damping": 0.75
+              }
+            }
+          ],
+          "task_count": 3,
+          "policy_evaluations": 15
+        },
+        "accepted": false,
+        "decision": {
+          "gain": 0.0,
+          "regressed_tasks": [],
+          "reason": "insufficient_gain"
+        }
+      },
+      {
+        "id": "b808427d193e2040ee6ac79478c019ef5b8bc41296a8ce6242ac42d6a7e0140a",
+        "parent_id": "2da148950dc28c776f0552f1bb560428fcb7c59b331a83ab497affbf7065baaf",
+        "arm": "frozen_proposer",
+        "generation": 1,
+        "slot": 1,
+        "genome": {
+          "portfolio": [
+            {
+              "method": "trailing_trend",
+              "window": 30,
+              "damping": 1.0
+            },
+            {
+              "method": "damped_trend",
+              "window": 60,
+              "damping": 0.4
+            },
+            {
+              "method": "persistence",
+              "window": 28,
+              "damping": 0.9
+            },
+            {
+              "method": "trailing_trend",
+              "window": 9,
+              "damping": 0.6
+            }
+          ],
+          "window_step": 14,
+          "damping_step": 0.35,
+          "proposal_style": "long_history",
+          "proposal_instruction": "Prioritize long-window models to capture seasonal aquaculture cycles and improve variance estimation over extended periods."
+        },
+        "changes": {
+          "portfolio": {
+            "before": [
+              {
+                "method": "persistence",
+                "window": 7,
+                "damping": 1.0
+              },
+              {
+                "method": "trailing_trend",
+                "window": 7,
+                "damping": 1.0
+              },
+              {
+                "method": "damped_trend",
+                "window": 7,
+                "damping": 0.5
+              },
+              {
+                "method": "trailing_trend",
+                "window": 14,
+                "damping": 1.0
+              }
+            ],
+            "after": [
+              {
+                "method": "trailing_trend",
+                "window": 30,
+                "damping": 1.0
+              },
+              {
+                "method": "damped_trend",
+                "window": 60,
+                "damping": 0.4
+              },
+              {
+                "method": "persistence",
+                "window": 28,
+                "damping": 0.9
+              },
+              {
+                "method": "trailing_trend",
+                "window": 9,
+                "damping": 0.6
+              }
+            ]
+          },
+          "window_step": {
+            "before": 3,
+            "after": 14
+          },
+          "damping_step": {
+            "before": 0.25,
+            "after": 0.35
+          },
+          "proposal_style": {
+            "before": "balanced",
+            "after": "long_history"
+          },
+          "proposal_instruction": {
+            "before": "Improve forecast-tool selection and your successor search using development feedback.",
+            "after": "Prioritize long-window models to capture seasonal aquaculture cycles and improve variance estimation over extended periods."
+          }
+        },
+        "selection": {
+          "loss": 0.11667903076698993,
+          "tasks": [
+            {
+              "task_id": "farmworld-20261129-07",
+              "loss": 0.1412576695779214,
+              "mae": 1.6673333333333336,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 28,
+                "damping": 0.9
+              }
+            },
+            {
+              "task_id": "farmworld-20261129-05",
+              "loss": 0.009346961001968754,
+              "mae": 0.12396666666666671,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 28,
+                "damping": 0.9
+              }
+            },
+            {
+              "task_id": "farmworld-20261129-02",
+              "loss": 0.19943246172107965,
+              "mae": 4.889133333333336,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 28,
+                "damping": 0.9
+              }
+            }
+          ],
+          "task_count": 3,
+          "policy_evaluations": 15
+        },
+        "accepted": false,
+        "decision": {
+          "gain": 0.0,
+          "regressed_tasks": [],
+          "reason": "insufficient_gain"
+        }
+      },
+      {
+        "id": "554bdc39a2b7d378860510f963343e85831b241830ce6a0244bf5ab43e9c208c",
+        "parent_id": "2da148950dc28c776f0552f1bb560428fcb7c59b331a83ab497affbf7065baaf",
+        "arm": "frozen_proposer",
+        "generation": 1,
+        "slot": 2,
+        "genome": {
+          "portfolio": [
+            {
+              "method": "persistence",
+              "window": 7,
+              "damping": 1.0
+            },
+            {
+              "method": "trailing_trend",
+              "window": 7,
+              "damping": 1.0
+            },
+            {
+              "method": "damped_trend",
+              "window": 7,
+              "damping": 0.5
+            },
+            {
+              "method": "persistence",
+              "window": 14,
+              "damping": 0.75
+            }
+          ],
+          "window_step": 3,
+          "damping_step": 0.25,
+          "proposal_style": "balanced",
+          "proposal_instruction": "Optimize tool selection by diversifying methods while maintaining stability, focusing on balanced accuracy across different growth stages."
+        },
+        "changes": {
+          "portfolio": {
+            "before": [
+              {
+                "method": "persistence",
+                "window": 7,
+                "damping": 1.0
+              },
+              {
+                "method": "trailing_trend",
+                "window": 7,
+                "damping": 1.0
+              },
+              {
+                "method": "damped_trend",
+                "window": 7,
+                "damping": 0.5
+              },
+              {
+                "method": "trailing_trend",
+                "window": 14,
+                "damping": 1.0
+              }
+            ],
+            "after": [
+              {
+                "method": "persistence",
+                "window": 7,
+                "damping": 1.0
+              },
+              {
+                "method": "trailing_trend",
+                "window": 7,
+                "damping": 1.0
+              },
+              {
+                "method": "damped_trend",
+                "window": 7,
+                "damping": 0.5
+              },
+              {
+                "method": "persistence",
+                "window": 14,
+                "damping": 0.75
+              }
+            ]
+          },
+          "proposal_instruction": {
+            "before": "Improve forecast-tool selection and your successor search using development feedback.",
+            "after": "Optimize tool selection by diversifying methods while maintaining stability, focusing on balanced accuracy across different growth stages."
+          }
+        },
+        "selection": {
+          "loss": 0.11667903076698993,
+          "tasks": [
+            {
+              "task_id": "farmworld-20261129-07",
+              "loss": 0.1412576695779214,
+              "mae": 1.6673333333333336,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 7,
+                "damping": 1.0
+              }
+            },
+            {
+              "task_id": "farmworld-20261129-05",
+              "loss": 0.009346961001968754,
+              "mae": 0.12396666666666671,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 7,
+                "damping": 1.0
+              }
+            },
+            {
+              "task_id": "farmworld-20261129-02",
+              "loss": 0.19943246172107965,
+              "mae": 4.889133333333336,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 7,
+                "damping": 1.0
+              }
+            }
+          ],
+          "task_count": 3,
+          "policy_evaluations": 15
+        },
+        "accepted": false,
+        "decision": {
+          "gain": 0.0,
+          "regressed_tasks": [],
+          "reason": "insufficient_gain"
+        }
+      },
+      {
+        "id": "1beb3aa3d7952453826c729d16c30bb6ab294cf8bd7f132294ff67d24dda18c9",
+        "parent_id": "2da148950dc28c776f0552f1bb560428fcb7c59b331a83ab497affbf7065baaf",
+        "arm": "random_search",
+        "generation": 1,
+        "slot": 0,
+        "genome": {
+          "portfolio": [
+            {
+              "method": "persistence",
+              "window": 39,
+              "damping": 0.25
+            },
+            {
+              "method": "trailing_trend",
+              "window": 58,
+              "damping": 0.75
+            },
+            {
+              "method": "trailing_trend",
+              "window": 7,
+              "damping": 0.5
+            },
+            {
+              "method": "trailing_trend",
+              "window": 58,
+              "damping": 0.25
+            }
+          ],
+          "window_step": 11,
+          "damping_step": 0.1,
+          "proposal_style": "balanced",
+          "proposal_instruction": "Improve forecast-tool selection and your successor search using development feedback."
+        },
+        "changes": {
+          "portfolio": {
+            "before": [
+              {
+                "method": "persistence",
+                "window": 7,
+                "damping": 1.0
+              },
+              {
+                "method": "trailing_trend",
+                "window": 7,
+                "damping": 1.0
+              },
+              {
+                "method": "damped_trend",
+                "window": 7,
+                "damping": 0.5
+              },
+              {
+                "method": "trailing_trend",
+                "window": 14,
+                "damping": 1.0
+              }
+            ],
+            "after": [
+              {
+                "method": "persistence",
+                "window": 39,
+                "damping": 0.25
+              },
+              {
+                "method": "trailing_trend",
+                "window": 58,
+                "damping": 0.75
+              },
+              {
+                "method": "trailing_trend",
+                "window": 7,
+                "damping": 0.5
+              },
+              {
+                "method": "trailing_trend",
+                "window": 58,
+                "damping": 0.25
+              }
+            ]
+          },
+          "window_step": {
+            "before": 3,
+            "after": 11
+          },
+          "damping_step": {
+            "before": 0.25,
+            "after": 0.1
+          }
+        },
+        "selection": {
+          "loss": 0.11667903076698993,
+          "tasks": [
+            {
+              "task_id": "farmworld-20261129-07",
+              "loss": 0.1412576695779214,
+              "mae": 1.6673333333333336,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 39,
+                "damping": 0.25
+              }
+            },
+            {
+              "task_id": "farmworld-20261129-05",
+              "loss": 0.009346961001968754,
+              "mae": 0.12396666666666671,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 39,
+                "damping": 0.25
+              }
+            },
+            {
+              "task_id": "farmworld-20261129-02",
+              "loss": 0.19943246172107965,
+              "mae": 4.889133333333336,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 39,
+                "damping": 0.25
+              }
+            }
+          ],
+          "task_count": 3,
+          "policy_evaluations": 15
+        },
+        "accepted": false,
+        "decision": {
+          "gain": 0.0,
+          "regressed_tasks": [],
+          "reason": "insufficient_gain"
+        }
+      },
+      {
+        "id": "18676d777b35527c186351605753ff16b412445671936e517c3633596366f206",
+        "parent_id": "2da148950dc28c776f0552f1bb560428fcb7c59b331a83ab497affbf7065baaf",
+        "arm": "random_search",
+        "generation": 1,
+        "slot": 1,
+        "genome": {
+          "portfolio": [
+            {
+              "method": "damped_trend",
+              "window": 43,
+              "damping": 0.5
+            },
+            {
+              "method": "trailing_trend",
+              "window": 42,
+              "damping": 1.0
+            },
+            {
+              "method": "trailing_trend",
+              "window": 6,
+              "damping": 0.25
+            },
+            {
+              "method": "persistence",
+              "window": 14,
+              "damping": 1.0
+            }
+          ],
+          "window_step": 13,
+          "damping_step": 0.25,
+          "proposal_style": "balanced",
+          "proposal_instruction": "Improve forecast-tool selection and your successor search using development feedback."
+        },
+        "changes": {
+          "portfolio": {
+            "before": [
+              {
+                "method": "persistence",
+                "window": 7,
+                "damping": 1.0
+              },
+              {
+                "method": "trailing_trend",
+                "window": 7,
+                "damping": 1.0
+              },
+              {
+                "method": "damped_trend",
+                "window": 7,
+                "damping": 0.5
+              },
+              {
+                "method": "trailing_trend",
+                "window": 14,
+                "damping": 1.0
+              }
+            ],
+            "after": [
+              {
+                "method": "damped_trend",
+                "window": 43,
+                "damping": 0.5
+              },
+              {
+                "method": "trailing_trend",
+                "window": 42,
+                "damping": 1.0
+              },
+              {
+                "method": "trailing_trend",
+                "window": 6,
+                "damping": 0.25
+              },
+              {
+                "method": "persistence",
+                "window": 14,
+                "damping": 1.0
+              }
+            ]
+          },
+          "window_step": {
+            "before": 3,
+            "after": 13
+          }
+        },
+        "selection": {
+          "loss": 0.11667903076698993,
+          "tasks": [
+            {
+              "task_id": "farmworld-20261129-07",
+              "loss": 0.1412576695779214,
+              "mae": 1.6673333333333336,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 14,
+                "damping": 1.0
+              }
+            },
+            {
+              "task_id": "farmworld-20261129-05",
+              "loss": 0.009346961001968754,
+              "mae": 0.12396666666666671,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 14,
+                "damping": 1.0
+              }
+            },
+            {
+              "task_id": "farmworld-20261129-02",
+              "loss": 0.19943246172107965,
+              "mae": 4.889133333333336,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 14,
+                "damping": 1.0
+              }
+            }
+          ],
+          "task_count": 3,
+          "policy_evaluations": 15
+        },
+        "accepted": false,
+        "decision": {
+          "gain": 0.0,
+          "regressed_tasks": [],
+          "reason": "insufficient_gain"
+        }
+      },
+      {
+        "id": "e55396f4cfd06245b8b3182d6f2eab5aa404169290cd029990ae6749cf17e8f6",
+        "parent_id": "2da148950dc28c776f0552f1bb560428fcb7c59b331a83ab497affbf7065baaf",
+        "arm": "random_search",
+        "generation": 1,
+        "slot": 2,
+        "genome": {
+          "portfolio": [
+            {
+              "method": "persistence",
+              "window": 6,
+              "damping": 0.5
+            },
+            {
+              "method": "persistence",
+              "window": 24,
+              "damping": 0.25
+            },
+            {
+              "method": "trailing_trend",
+              "window": 58,
+              "damping": 0.75
+            },
+            {
+              "method": "trailing_trend",
+              "window": 38,
+              "damping": 0.5
+            }
+          ],
+          "window_step": 2,
+          "damping_step": 0.5,
+          "proposal_style": "long_history",
+          "proposal_instruction": "Improve forecast-tool selection and your successor search using development feedback."
+        },
+        "changes": {
+          "portfolio": {
+            "before": [
+              {
+                "method": "persistence",
+                "window": 7,
+                "damping": 1.0
+              },
+              {
+                "method": "trailing_trend",
+                "window": 7,
+                "damping": 1.0
+              },
+              {
+                "method": "damped_trend",
+                "window": 7,
+                "damping": 0.5
+              },
+              {
+                "method": "trailing_trend",
+                "window": 14,
+                "damping": 1.0
+              }
+            ],
+            "after": [
+              {
+                "method": "persistence",
+                "window": 6,
+                "damping": 0.5
+              },
+              {
+                "method": "persistence",
+                "window": 24,
+                "damping": 0.25
+              },
+              {
+                "method": "trailing_trend",
+                "window": 58,
+                "damping": 0.75
+              },
+              {
+                "method": "trailing_trend",
+                "window": 38,
+                "damping": 0.5
+              }
+            ]
+          },
+          "window_step": {
+            "before": 3,
+            "after": 2
+          },
+          "damping_step": {
+            "before": 0.25,
+            "after": 0.5
+          },
+          "proposal_style": {
+            "before": "balanced",
+            "after": "long_history"
+          }
+        },
+        "selection": {
+          "loss": 0.11667903076698993,
+          "tasks": [
+            {
+              "task_id": "farmworld-20261129-07",
+              "loss": 0.1412576695779214,
+              "mae": 1.6673333333333336,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 6,
+                "damping": 0.5
+              }
+            },
+            {
+              "task_id": "farmworld-20261129-05",
+              "loss": 0.009346961001968754,
+              "mae": 0.12396666666666671,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 6,
+                "damping": 0.5
+              }
+            },
+            {
+              "task_id": "farmworld-20261129-02",
+              "loss": 0.19943246172107965,
+              "mae": 4.889133333333336,
+              "count": 3,
+              "selected_policy": {
+                "method": "persistence",
+                "window": 6,
+                "damping": 0.5
+              }
+            }
+          ],
+          "task_count": 3,
+          "policy_evaluations": 15
+        },
+        "accepted": false,
+        "decision": {
+          "gain": 0.0,
+          "regressed_tasks": [],
+          "reason": "insufficient_gain"
+        }
+      }
+    ],
+    "trajectory": [
+      {
+        "generation": 0,
+        "arm": "recursive",
+        "champion_id": "2da148950dc28c776f0552f1bb560428fcb7c59b331a83ab497affbf7065baaf",
+        "selection_loss": 0.11667903076698993,
+        "candidate_slots": 3,
+        "policy_evaluations": 60,
+        "proposal_calls": 1
+      },
+      {
+        "generation": 0,
+        "arm": "frozen_proposer",
+        "champion_id": "2da148950dc28c776f0552f1bb560428fcb7c59b331a83ab497affbf7065baaf",
+        "selection_loss": 0.11667903076698993,
+        "candidate_slots": 3,
+        "policy_evaluations": 60,
+        "proposal_calls": 1
+      },
+      {
+        "generation": 0,
+        "arm": "random_search",
+        "champion_id": "2da148950dc28c776f0552f1bb560428fcb7c59b331a83ab497affbf7065baaf",
+        "selection_loss": 0.11667903076698993,
+        "candidate_slots": 3,
+        "policy_evaluations": 60,
+        "proposal_calls": 0
+      },
+      {
+        "generation": 1,
+        "arm": "recursive",
+        "champion_id": "2da148950dc28c776f0552f1bb560428fcb7c59b331a83ab497affbf7065baaf",
+        "selection_loss": 0.11667903076698993,
+        "candidate_slots": 6,
+        "policy_evaluations": 120,
+        "proposal_calls": 2
+      },
+      {
+        "generation": 1,
+        "arm": "frozen_proposer",
+        "champion_id": "2da148950dc28c776f0552f1bb560428fcb7c59b331a83ab497affbf7065baaf",
+        "selection_loss": 0.11667903076698993,
+        "candidate_slots": 6,
+        "policy_evaluations": 120,
+        "proposal_calls": 2
+      },
+      {
+        "generation": 1,
+        "arm": "random_search",
+        "champion_id": "2da148950dc28c776f0552f1bb560428fcb7c59b331a83ab497affbf7065baaf",
+        "selection_loss": 0.11667903076698993,
+        "candidate_slots": 6,
+        "policy_evaluations": 120,
+        "proposal_calls": 0
+      }
+    ],
+    "final_test": {
+      "seed": {
+        "loss": 0.13667155518778465,
+        "tasks": [
+          {
+            "task_id": "farmworld-20261129-04",
+            "loss": 0.0009043576127404807,
+            "mae": 0.01808095238095338,
+            "count": 3,
+            "selected_policy": {
+              "method": "trailing_trend",
+              "window": 7,
+              "damping": 1.0
+            },
+            "predictions": [
+              {
+                "cycle_id": "farmworld-20261129-04",
+                "cutoff": 13,
+                "target_day": 14,
+                "actual": 20.3777,
+                "source": "'Worlds'!D15",
+                "measurement_status": "measured",
+                "predicted": 20.395757142857143,
+                "error": 0.018057142857141883
+              },
+              {
+                "cycle_id": "farmworld-20261129-04",
+                "cutoff": 14,
+                "target_day": 15,
+                "actual": 20.4315,
+                "source": "'Worlds'!D16",
+                "measurement_status": "measured",
+                "predicted": 20.454900000000002,
+                "error": 0.023400000000002308
+              },
+              {
+                "cycle_id": "farmworld-20261129-04",
+                "cutoff": 15,
+                "target_day": 16,
+                "actual": 20.5177,
+                "source": "'Worlds'!D17",
+                "measurement_status": "measured",
+                "predicted": 20.504914285714285,
+                "error": -0.012785714285715954
+              }
+            ]
+          },
+          {
+            "task_id": "farmworld-20261129-06",
+            "loss": 0.20720840801324952,
+            "mae": 7.3065,
+            "count": 3,
+            "selected_policy": {
+              "method": "persistence",
+              "window": 7,
+              "damping": 1.0
+            },
+            "predictions": [
+              {
+                "cycle_id": "farmworld-20261129-06",
+                "cutoff": 13,
+                "target_day": 14,
+                "actual": 30.5141,
+                "source": "'Worlds'!D15",
+                "measurement_status": "measured",
+                "predicted": 35.6956,
+                "error": 5.1815
+              },
+              {
+                "cycle_id": "farmworld-20261129-06",
+                "cutoff": 14,
+                "target_day": 15,
+                "actual": 31.5154,
+                "source": "'Worlds'!D16",
+                "measurement_status": "measured",
+                "predicted": 30.5141,
+                "error": -1.0013000000000005
+              },
+              {
+                "cycle_id": "farmworld-20261129-06",
+                "cutoff": 15,
+                "target_day": 16,
+                "actual": 47.2521,
+                "source": "'Worlds'!D17",
+                "measurement_status": "measured",
+                "predicted": 31.5154,
+                "error": -15.736699999999999
+              }
+            ]
+          },
+          {
+            "task_id": "farmworld-20261129-03",
+            "loss": 0.20190189993736393,
+            "mae": 6.744099999999999,
+            "count": 3,
+            "selected_policy": {
+              "method": "persistence",
+              "window": 7,
+              "damping": 1.0
+            },
+            "predictions": [
+              {
+                "cycle_id": "farmworld-20261129-03",
+                "cutoff": 13,
+                "target_day": 14,
+                "actual": 29.5084,
+                "source": "'Worlds'!D15",
+                "measurement_status": "measured",
+                "predicted": 32.9409,
+                "error": 3.4324999999999974
+              },
+              {
+                "cycle_id": "farmworld-20261129-03",
+                "cutoff": 14,
+                "target_day": 15,
+                "actual": 28.1717,
+                "source": "'Worlds'!D16",
+                "measurement_status": "measured",
+                "predicted": 29.5084,
+                "error": 1.3367000000000004
+              },
+              {
+                "cycle_id": "farmworld-20261129-03",
+                "cutoff": 15,
+                "target_day": 16,
+                "actual": 43.6348,
+                "source": "'Worlds'!D17",
+                "measurement_status": "measured",
+                "predicted": 28.1717,
+                "error": -15.463099999999997
+              }
+            ]
+          }
+        ],
+        "task_count": 3,
+        "policy_evaluations": 15
+      },
+      "recursive": {
+        "loss": 0.13667155518778465,
+        "tasks": [
+          {
+            "task_id": "farmworld-20261129-04",
+            "loss": 0.0009043576127404807,
+            "mae": 0.01808095238095338,
+            "count": 3,
+            "selected_policy": {
+              "method": "trailing_trend",
+              "window": 7,
+              "damping": 1.0
+            },
+            "predictions": [
+              {
+                "cycle_id": "farmworld-20261129-04",
+                "cutoff": 13,
+                "target_day": 14,
+                "actual": 20.3777,
+                "source": "'Worlds'!D15",
+                "measurement_status": "measured",
+                "predicted": 20.395757142857143,
+                "error": 0.018057142857141883
+              },
+              {
+                "cycle_id": "farmworld-20261129-04",
+                "cutoff": 14,
+                "target_day": 15,
+                "actual": 20.4315,
+                "source": "'Worlds'!D16",
+                "measurement_status": "measured",
+                "predicted": 20.454900000000002,
+                "error": 0.023400000000002308
+              },
+              {
+                "cycle_id": "farmworld-20261129-04",
+                "cutoff": 15,
+                "target_day": 16,
+                "actual": 20.5177,
+                "source": "'Worlds'!D17",
+                "measurement_status": "measured",
+                "predicted": 20.504914285714285,
+                "error": -0.012785714285715954
+              }
+            ]
+          },
+          {
+            "task_id": "farmworld-20261129-06",
+            "loss": 0.20720840801324952,
+            "mae": 7.3065,
+            "count": 3,
+            "selected_policy": {
+              "method": "persistence",
+              "window": 7,
+              "damping": 1.0
+            },
+            "predictions": [
+              {
+                "cycle_id": "farmworld-20261129-06",
+                "cutoff": 13,
+                "target_day": 14,
+                "actual": 30.5141,
+                "source": "'Worlds'!D15",
+                "measurement_status": "measured",
+                "predicted": 35.6956,
+                "error": 5.1815
+              },
+              {
+                "cycle_id": "farmworld-20261129-06",
+                "cutoff": 14,
+                "target_day": 15,
+                "actual": 31.5154,
+                "source": "'Worlds'!D16",
+                "measurement_status": "measured",
+                "predicted": 30.5141,
+                "error": -1.0013000000000005
+              },
+              {
+                "cycle_id": "farmworld-20261129-06",
+                "cutoff": 15,
+                "target_day": 16,
+                "actual": 47.2521,
+                "source": "'Worlds'!D17",
+                "measurement_status": "measured",
+                "predicted": 31.5154,
+                "error": -15.736699999999999
+              }
+            ]
+          },
+          {
+            "task_id": "farmworld-20261129-03",
+            "loss": 0.20190189993736393,
+            "mae": 6.744099999999999,
+            "count": 3,
+            "selected_policy": {
+              "method": "persistence",
+              "window": 7,
+              "damping": 1.0
+            },
+            "predictions": [
+              {
+                "cycle_id": "farmworld-20261129-03",
+                "cutoff": 13,
+                "target_day": 14,
+                "actual": 29.5084,
+                "source": "'Worlds'!D15",
+                "measurement_status": "measured",
+                "predicted": 32.9409,
+                "error": 3.4324999999999974
+              },
+              {
+                "cycle_id": "farmworld-20261129-03",
+                "cutoff": 14,
+                "target_day": 15,
+                "actual": 28.1717,
+                "source": "'Worlds'!D16",
+                "measurement_status": "measured",
+                "predicted": 29.5084,
+                "error": 1.3367000000000004
+              },
+              {
+                "cycle_id": "farmworld-20261129-03",
+                "cutoff": 15,
+                "target_day": 16,
+                "actual": 43.6348,
+                "source": "'Worlds'!D17",
+                "measurement_status": "measured",
+                "predicted": 28.1717,
+                "error": -15.463099999999997
+              }
+            ]
+          }
+        ],
+        "task_count": 3,
+        "policy_evaluations": 15
+      },
+      "frozen_proposer": {
+        "loss": 0.13667155518778465,
+        "tasks": [
+          {
+            "task_id": "farmworld-20261129-04",
+            "loss": 0.0009043576127404807,
+            "mae": 0.01808095238095338,
+            "count": 3,
+            "selected_policy": {
+              "method": "trailing_trend",
+              "window": 7,
+              "damping": 1.0
+            },
+            "predictions": [
+              {
+                "cycle_id": "farmworld-20261129-04",
+                "cutoff": 13,
+                "target_day": 14,
+                "actual": 20.3777,
+                "source": "'Worlds'!D15",
+                "measurement_status": "measured",
+                "predicted": 20.395757142857143,
+                "error": 0.018057142857141883
+              },
+              {
+                "cycle_id": "farmworld-20261129-04",
+                "cutoff": 14,
+                "target_day": 15,
+                "actual": 20.4315,
+                "source": "'Worlds'!D16",
+                "measurement_status": "measured",
+                "predicted": 20.454900000000002,
+                "error": 0.023400000000002308
+              },
+              {
+                "cycle_id": "farmworld-20261129-04",
+                "cutoff": 15,
+                "target_day": 16,
+                "actual": 20.5177,
+                "source": "'Worlds'!D17",
+                "measurement_status": "measured",
+                "predicted": 20.504914285714285,
+                "error": -0.012785714285715954
+              }
+            ]
+          },
+          {
+            "task_id": "farmworld-20261129-06",
+            "loss": 0.20720840801324952,
+            "mae": 7.3065,
+            "count": 3,
+            "selected_policy": {
+              "method": "persistence",
+              "window": 7,
+              "damping": 1.0
+            },
+            "predictions": [
+              {
+                "cycle_id": "farmworld-20261129-06",
+                "cutoff": 13,
+                "target_day": 14,
+                "actual": 30.5141,
+                "source": "'Worlds'!D15",
+                "measurement_status": "measured",
+                "predicted": 35.6956,
+                "error": 5.1815
+              },
+              {
+                "cycle_id": "farmworld-20261129-06",
+                "cutoff": 14,
+                "target_day": 15,
+                "actual": 31.5154,
+                "source": "'Worlds'!D16",
+                "measurement_status": "measured",
+                "predicted": 30.5141,
+                "error": -1.0013000000000005
+              },
+              {
+                "cycle_id": "farmworld-20261129-06",
+                "cutoff": 15,
+                "target_day": 16,
+                "actual": 47.2521,
+                "source": "'Worlds'!D17",
+                "measurement_status": "measured",
+                "predicted": 31.5154,
+                "error": -15.736699999999999
+              }
+            ]
+          },
+          {
+            "task_id": "farmworld-20261129-03",
+            "loss": 0.20190189993736393,
+            "mae": 6.744099999999999,
+            "count": 3,
+            "selected_policy": {
+              "method": "persistence",
+              "window": 7,
+              "damping": 1.0
+            },
+            "predictions": [
+              {
+                "cycle_id": "farmworld-20261129-03",
+                "cutoff": 13,
+                "target_day": 14,
+                "actual": 29.5084,
+                "source": "'Worlds'!D15",
+                "measurement_status": "measured",
+                "predicted": 32.9409,
+                "error": 3.4324999999999974
+              },
+              {
+                "cycle_id": "farmworld-20261129-03",
+                "cutoff": 14,
+                "target_day": 15,
+                "actual": 28.1717,
+                "source": "'Worlds'!D16",
+                "measurement_status": "measured",
+                "predicted": 29.5084,
+                "error": 1.3367000000000004
+              },
+              {
+                "cycle_id": "farmworld-20261129-03",
+                "cutoff": 15,
+                "target_day": 16,
+                "actual": 43.6348,
+                "source": "'Worlds'!D17",
+                "measurement_status": "measured",
+                "predicted": 28.1717,
+                "error": -15.463099999999997
+              }
+            ]
+          }
+        ],
+        "task_count": 3,
+        "policy_evaluations": 15
+      },
+      "random_search": {
+        "loss": 0.13667155518778465,
+        "tasks": [
+          {
+            "task_id": "farmworld-20261129-04",
+            "loss": 0.0009043576127404807,
+            "mae": 0.01808095238095338,
+            "count": 3,
+            "selected_policy": {
+              "method": "trailing_trend",
+              "window": 7,
+              "damping": 1.0
+            },
+            "predictions": [
+              {
+                "cycle_id": "farmworld-20261129-04",
+                "cutoff": 13,
+                "target_day": 14,
+                "actual": 20.3777,
+                "source": "'Worlds'!D15",
+                "measurement_status": "measured",
+                "predicted": 20.395757142857143,
+                "error": 0.018057142857141883
+              },
+              {
+                "cycle_id": "farmworld-20261129-04",
+                "cutoff": 14,
+                "target_day": 15,
+                "actual": 20.4315,
+                "source": "'Worlds'!D16",
+                "measurement_status": "measured",
+                "predicted": 20.454900000000002,
+                "error": 0.023400000000002308
+              },
+              {
+                "cycle_id": "farmworld-20261129-04",
+                "cutoff": 15,
+                "target_day": 16,
+                "actual": 20.5177,
+                "source": "'Worlds'!D17",
+                "measurement_status": "measured",
+                "predicted": 20.504914285714285,
+                "error": -0.012785714285715954
+              }
+            ]
+          },
+          {
+            "task_id": "farmworld-20261129-06",
+            "loss": 0.20720840801324952,
+            "mae": 7.3065,
+            "count": 3,
+            "selected_policy": {
+              "method": "persistence",
+              "window": 7,
+              "damping": 1.0
+            },
+            "predictions": [
+              {
+                "cycle_id": "farmworld-20261129-06",
+                "cutoff": 13,
+                "target_day": 14,
+                "actual": 30.5141,
+                "source": "'Worlds'!D15",
+                "measurement_status": "measured",
+                "predicted": 35.6956,
+                "error": 5.1815
+              },
+              {
+                "cycle_id": "farmworld-20261129-06",
+                "cutoff": 14,
+                "target_day": 15,
+                "actual": 31.5154,
+                "source": "'Worlds'!D16",
+                "measurement_status": "measured",
+                "predicted": 30.5141,
+                "error": -1.0013000000000005
+              },
+              {
+                "cycle_id": "farmworld-20261129-06",
+                "cutoff": 15,
+                "target_day": 16,
+                "actual": 47.2521,
+                "source": "'Worlds'!D17",
+                "measurement_status": "measured",
+                "predicted": 31.5154,
+                "error": -15.736699999999999
+              }
+            ]
+          },
+          {
+            "task_id": "farmworld-20261129-03",
+            "loss": 0.20190189993736393,
+            "mae": 6.744099999999999,
+            "count": 3,
+            "selected_policy": {
+              "method": "persistence",
+              "window": 7,
+              "damping": 1.0
+            },
+            "predictions": [
+              {
+                "cycle_id": "farmworld-20261129-03",
+                "cutoff": 13,
+                "target_day": 14,
+                "actual": 29.5084,
+                "source": "'Worlds'!D15",
+                "measurement_status": "measured",
+                "predicted": 32.9409,
+                "error": 3.4324999999999974
+              },
+              {
+                "cycle_id": "farmworld-20261129-03",
+                "cutoff": 14,
+                "target_day": 15,
+                "actual": 28.1717,
+                "source": "'Worlds'!D16",
+                "measurement_status": "measured",
+                "predicted": 29.5084,
+                "error": 1.3367000000000004
+              },
+              {
+                "cycle_id": "farmworld-20261129-03",
+                "cutoff": 15,
+                "target_day": 16,
+                "actual": 43.6348,
+                "source": "'Worlds'!D17",
+                "measurement_status": "measured",
+                "predicted": 28.1717,
+                "error": -15.463099999999997
+              }
+            ]
+          }
+        ],
+        "task_count": 3,
+        "policy_evaluations": 15
+      }
+    },
+    "heldout_gain": 0.0,
+    "beats_seed": false,
+    "beats_controls": false,
+    "final_gate": {
+      "gain": 0.0,
+      "regressed_tasks": [],
+      "reason": "insufficient_gain"
+    },
+    "recursion_advantage_observed": false,
+    "fresh_holdout": true,
+    "promotion": "research_agent_only",
+    "automatic_operational_promotion": false,
+    "generations_completed": 2,
+    "stop_reason": "plateau",
+    "split": {
+      "method": "disjoint_cycle_tasks_with_inner_chronological_labels",
+      "tasks": {
+        "development": [
+          "farmworld-20261129-01",
+          "farmworld-20261129-08",
+          "farmworld-20261129-00"
+        ],
+        "selection": [
+          "farmworld-20261129-07",
+          "farmworld-20261129-05",
+          "farmworld-20261129-02"
+        ],
+        "test": [
+          "farmworld-20261129-04",
+          "farmworld-20261129-06",
+          "farmworld-20261129-03"
+        ]
+      },
+      "excluded_cycles": [],
+      "cross_farm_transfer_tested": false
+    },
+    "budget": {
+      "arms": {
+        "recursive": {
+          "candidate_slots": 6,
+          "policy_evaluations": 120,
+          "proposal_calls": 2
+        },
+        "frozen_proposer": {
+          "candidate_slots": 6,
+          "policy_evaluations": 120,
+          "proposal_calls": 2
+        },
+        "random_search": {
+          "candidate_slots": 6,
+          "policy_evaluations": 120,
+          "proposal_calls": 0
+        }
+      },
+      "matched_candidate_slots": true,
+      "comparison": "Matched agent and policy evaluation slots; provider tokens and wall time reported separately, not equal total compute"
+    },
+    "provider_usage": [
+      {
+        "kind": "rsi_provider_reservation",
+        "call_id": "6f5fc9ab-6fef-4e71-ba66-31e17f5da9a4",
+        "reserved_tokens": 2699,
+        "input_estimate": "characters_over_four",
+        "provider": "ollama",
+        "arm": "recursive",
+        "generation": 0
+      },
+      {
+        "kind": "rsi_provider_usage",
+        "call_id": "6f5fc9ab-6fef-4e71-ba66-31e17f5da9a4",
+        "model": "gpt-oss:20b",
+        "provider": "ollama",
+        "input_tokens": 803,
+        "output_tokens": 370,
+        "attempts": [
+          {
+            "endpoint": "/api/chat",
+            "format": "json_schema",
+            "reasoning_chars": 0,
+            "done_reason": "stop",
+            "content_chars": 1284,
+            "content_head": "{\"successors\":[{\"portfolio\":[{\"method\":\"persistence\",\"window\":5,\"damping\":0.9},{\"method\":\"trailing_trend\",\"window\":10,\"damping\":1.0},{\"method\":\"damped_trend\",\"window\":8,\"damping\":0.6},{\"method\":\"trailing_trend\",\"window\":12,\"damping\":1.0}],\"window_step\":2,\"damping_step\":0.2,\"proposal_style\":\"short_history\",\"proposal_instruction\":\"Refine forecast-tool selection by exploring shorter windows and moder",
+            "proposal_attempt": 1
+          }
+        ],
+        "content_chars": 1284,
+        "arm": "recursive",
+        "generation": 0
+      },
+      {
+        "kind": "rsi_provider_reservation",
+        "call_id": "d2e50197-c0e0-4e73-9437-80e7252436e2",
+        "reserved_tokens": 2699,
+        "input_estimate": "characters_over_four",
+        "provider": "ollama",
+        "arm": "frozen_proposer",
+        "generation": 0
+      },
+      {
+        "kind": "rsi_provider_usage",
+        "call_id": "d2e50197-c0e0-4e73-9437-80e7252436e2",
+        "model": "qwen3.5:4b",
+        "provider": "ollama",
+        "input_tokens": 770,
+        "output_tokens": 445,
+        "attempts": [
+          {
+            "endpoint": "/api/chat",
+            "format": "json_schema",
+            "reasoning_chars": 0,
+            "done_reason": "stop",
+            "content_chars": 1425,
+            "content_head": "{\"successors\": [{\"portfolio\": [{\"method\": \"persistence\", \"window\": 5, \"damping\": 0.75}, {\"method\": \"trailing_trend\", \"window\": 10, \"damping\": 1.0}, {\"method\": \"damped_trend\", \"window\": 8, \"damping\": 0.8}, {\"method\": \"persistence\", \"window\": 6, \"damping\": 1.0}], \"window_step\": 2, \"damping_step\": 0.25, \"proposal_style\": \"short_history\", \"proposal_instruction\": \"Prioritize persistence models with sho",
+            "proposal_attempt": 1
+          }
+        ],
+        "content_chars": 1425,
+        "arm": "frozen_proposer",
+        "generation": 0
+      },
+      {
+        "kind": "rsi_provider_reservation",
+        "call_id": "1db1647f-1027-446b-bc90-dfc95799b637",
+        "reserved_tokens": 2699,
+        "input_estimate": "characters_over_four",
+        "provider": "ollama",
+        "arm": "recursive",
+        "generation": 1
+      },
+      {
+        "kind": "rsi_provider_usage",
+        "call_id": "1db1647f-1027-446b-bc90-dfc95799b637",
+        "model": "gpt-oss:20b",
+        "provider": "ollama",
+        "input_tokens": 803,
+        "output_tokens": 369,
+        "attempts": [
+          {
+            "endpoint": "/api/chat",
+            "format": "json_schema",
+            "reasoning_chars": 0,
+            "done_reason": "stop",
+            "content_chars": 1318,
+            "content_head": "{\"successors\":[{\"portfolio\":[{\"method\":\"trailing_trend\",\"window\":5,\"damping\":0.75},{\"method\":\"persistence\",\"window\":7,\"damping\":1.0},{\"method\":\"damped_trend\",\"window\":10,\"damping\":0.5},{\"method\":\"trailing_trend\",\"window\":12,\"damping\":0.9}],\"window_step\":2,\"damping_step\":0.2,\"proposal_style\":\"short_history\",\"proposal_instruction\":\"Leverage recent performance to refine window sizes and damping for e",
+            "proposal_attempt": 1
+          }
+        ],
+        "content_chars": 1318,
+        "arm": "recursive",
+        "generation": 1
+      },
+      {
+        "kind": "rsi_provider_reservation",
+        "call_id": "cac93074-0f1f-40c9-95db-f59b60f27173",
+        "reserved_tokens": 2699,
+        "input_estimate": "characters_over_four",
+        "provider": "ollama",
+        "arm": "frozen_proposer",
+        "generation": 1
+      },
+      {
+        "kind": "rsi_provider_usage",
+        "call_id": "cac93074-0f1f-40c9-95db-f59b60f27173",
+        "model": "qwen3.5:4b",
+        "provider": "ollama",
+        "input_tokens": 770,
+        "output_tokens": 545,
+        "attempts": [
+          {
+            "endpoint": "/api/chat",
+            "format": "json_schema",
+            "reasoning_chars": 0,
+            "done_reason": "stop",
+            "content_chars": 1687,
+            "content_head": "{   \"successors\": [     {       \"portfolio\": [         {\"method\": \"persistence\", \"window\": 5, \"damping\": 0.75},         {\"method\": \"trailing_trend\", \"window\": 14, \"damping\": 0.5},         {\"method\": \"damped_trend\", \"window\": 21, \"damping\": 0.8},         {\"method\": \"persistence\", \"window\": 3, \"damping\": 1.0}       ],       \"window_step\": 7,       \"damping_step\": 0.15,       \"proposal_style\": \"short",
+            "proposal_attempt": 1
+          }
+        ],
+        "content_chars": 1687,
+        "arm": "frozen_proposer",
+        "generation": 1
+      }
+    ],
+    "elapsed_seconds": 33.600356749997445
+  }
+}

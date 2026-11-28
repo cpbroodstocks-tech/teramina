@@ -5,6 +5,7 @@ from collections import defaultdict
 
 from .experiments import build_examples, evaluate, evaluation_evidence
 from .inputs import fingerprint
+from .local_proposer import local_genome_successors
 from .rsi_agents import agent_id, ai_successors, changes, local_successors, random_successors
 from .schemas import AgentGenome, RSIRequest
 
@@ -106,6 +107,26 @@ def run_rsi(records, request: RSIRequest, checkpoint=lambda event: None, fresh_h
                     usage.append(event)
                 children, _ = ai_successors(parent, request.candidates_per_generation, aggregate_feedback, model,
                     request.max_output_tokens, min(45, request.max_seconds - (time.monotonic() - started)),
+                    request.max_total_tokens - consumed, record_usage)
+                if charged_tokens(usage) > request.max_total_tokens:
+                    raise ValueError("RSI provider usage exceeded total token budget")
+                totals[arm]["proposal_calls"] += 1
+            elif arm != "random_search" and request.proposer == "ollama":
+                if isinstance(model, dict):
+                    arm_model = model.get(arm)
+                else:
+                    arm_model = model
+                if not arm_model:
+                    raise ValueError(f"Ollama proposer requires a local model name for arm {arm}")
+                consumed = charged_tokens(usage)
+                aggregate_feedback = {"loss": feedback["loss"], "task_count": feedback["task_count"],
+                    "selected_policies": [task["selected_policy"] for task in feedback["tasks"]]}
+                def record_usage(event):
+                    event = {**event, "arm": arm, "generation": generation}
+                    checkpoint(event)
+                    usage.append(event)
+                children, _ = local_genome_successors(parent, request.candidates_per_generation, aggregate_feedback,
+                    arm_model, request.max_output_tokens, min(600, request.max_seconds - (time.monotonic() - started)),
                     request.max_total_tokens - consumed, record_usage)
                 if charged_tokens(usage) > request.max_total_tokens:
                     raise ValueError("RSI provider usage exceeded total token budget")

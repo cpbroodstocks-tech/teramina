@@ -1,0 +1,1647 @@
+{
+  "request": {
+    "question": "Can agents improve their solving and successor code on synthetic research tasks?",
+    "seed_agent_id": null,
+    "initial_source": null,
+    "generations": 5,
+    "candidates_per_generation": 2,
+    "proposer": "ollama",
+    "seed": 17,
+    "max_seconds": 7200,
+    "max_output_tokens": 4096,
+    "max_total_tokens": 1000000,
+    "min_relative_gain": 0.02,
+    "max_task_regression": 0.05,
+    "plateau_generations": 2
+  },
+  "result": {
+    "scope": "recursive_agent_code",
+    "claim": "Synthetic software benchmark; biological usefulness and general RSI remain unestablished",
+    "initial_agent": {
+      "id": "7aa30ca87714d392350f2645afc3e16edf762bfe85b7e4ff9c566478e00736a2",
+      "genome": {
+        "source": "WINDOW = 14\nSTEP = 4\n\ndef numeric(value, separator=\".\"):\n    if isinstance(value, str):\n        value = value.replace(separator, \".\")\n    return float(value)\n\ndef forecast(task):\n    history = sorted(task[\"history\"])[-WINDOW:]\n    first_day, first = history[0]\n    last_day, last = history[-1]\n    slope = (last - first) / (last_day - first_day)\n    return last + slope * task[\"horizon\"]\n\ndef solve(task):\n    if task[\"kind\"] == \"forecast\":\n        return {\"value\": forecast(task)}\n    if task[\"kind\"] == \"validation\":\n        seen, bad = set(), []\n        for row in task[\"rows\"]:\n            if row[\"id\"] in seen or row[\"value\"] is None or row[\"value\"] < 0:\n                bad.append(row[\"cell\"])\n            seen.add(row[\"id\"])\n        return {\"invalid_cells\": sorted(bad)}\n    current = {}\n    for row in task[\"rows\"]:\n        if row[\"id\"] not in current or row[\"revision\"] > current[row[\"id\"]][\"revision\"]:\n            current[row[\"id\"]] = row\n    rows = sorted([row for row in current.values() if row[\"value\"] is not None], key=lambda row: row[\"day\"])\n    if task[\"operation\"] == \"latest\":\n        rows = rows[-1:]\n    values = [numeric(row[\"value\"], task[\"decimal_separator\"]) * task[\"scale\"] for row in rows]\n    value = sum(values) / len(values) if task[\"operation\"] == \"mean\" else sum(values)\n    return {\"value\": value, \"cells\": [row[\"cell\"] for row in rows]}\n\ndef propose(source, feedback, count, generation, seed):\n    step = STEP\n    shorter = source.replace(\"WINDOW = \" + str(WINDOW), \"WINDOW = \" + str(max(2, WINDOW-step)))\n    shorter = shorter.replace(\"STEP = \" + str(STEP), \"STEP = \" + str(max(1, STEP-1)))\n    longer = source.replace(\"WINDOW = \" + str(WINDOW), \"WINDOW = \" + str(min(60, WINDOW+step)))\n    original = \"    slope = (last - first) / (last_day - first_day)\"\n    regression = \"    mean_day = sum(row[0] for row in history) / len(history)\\n    mean_value = sum(row[1] for row in history) / len(history)\\n    slope = sum((row[0]-mean_day)*(row[1]-mean_value) for row in history) / sum((row[0]-mean_day)**2 for row in history)\"\n    alternative = source.replace(\"\\n\" + original + \"\\n\", \"\\n\" + regression + \"\\n\")\n    choices = [shorter, alternative, longer]\n    return {\"sources\": choices[:count], \"instruction\": \"Improve solve and propose from development feedback. Preserve source citations, corrections and valid zeros.\"}\n"
+      }
+    },
+    "selected_agents": {
+      "recursive": {
+        "id": "7aa30ca87714d392350f2645afc3e16edf762bfe85b7e4ff9c566478e00736a2",
+        "genome": {
+          "source": "WINDOW = 14\nSTEP = 4\n\ndef numeric(value, separator=\".\"):\n    if isinstance(value, str):\n        value = value.replace(separator, \".\")\n    return float(value)\n\ndef forecast(task):\n    history = sorted(task[\"history\"])[-WINDOW:]\n    first_day, first = history[0]\n    last_day, last = history[-1]\n    slope = (last - first) / (last_day - first_day)\n    return last + slope * task[\"horizon\"]\n\ndef solve(task):\n    if task[\"kind\"] == \"forecast\":\n        return {\"value\": forecast(task)}\n    if task[\"kind\"] == \"validation\":\n        seen, bad = set(), []\n        for row in task[\"rows\"]:\n            if row[\"id\"] in seen or row[\"value\"] is None or row[\"value\"] < 0:\n                bad.append(row[\"cell\"])\n            seen.add(row[\"id\"])\n        return {\"invalid_cells\": sorted(bad)}\n    current = {}\n    for row in task[\"rows\"]:\n        if row[\"id\"] not in current or row[\"revision\"] > current[row[\"id\"]][\"revision\"]:\n            current[row[\"id\"]] = row\n    rows = sorted([row for row in current.values() if row[\"value\"] is not None], key=lambda row: row[\"day\"])\n    if task[\"operation\"] == \"latest\":\n        rows = rows[-1:]\n    values = [numeric(row[\"value\"], task[\"decimal_separator\"]) * task[\"scale\"] for row in rows]\n    value = sum(values) / len(values) if task[\"operation\"] == \"mean\" else sum(values)\n    return {\"value\": value, \"cells\": [row[\"cell\"] for row in rows]}\n\ndef propose(source, feedback, count, generation, seed):\n    step = STEP\n    shorter = source.replace(\"WINDOW = \" + str(WINDOW), \"WINDOW = \" + str(max(2, WINDOW-step)))\n    shorter = shorter.replace(\"STEP = \" + str(STEP), \"STEP = \" + str(max(1, STEP-1)))\n    longer = source.replace(\"WINDOW = \" + str(WINDOW), \"WINDOW = \" + str(min(60, WINDOW+step)))\n    original = \"    slope = (last - first) / (last_day - first_day)\"\n    regression = \"    mean_day = sum(row[0] for row in history) / len(history)\\n    mean_value = sum(row[1] for row in history) / len(history)\\n    slope = sum((row[0]-mean_day)*(row[1]-mean_value) for row in history) / sum((row[0]-mean_day)**2 for row in history)\"\n    alternative = source.replace(\"\\n\" + original + \"\\n\", \"\\n\" + regression + \"\\n\")\n    choices = [shorter, alternative, longer]\n    return {\"sources\": choices[:count], \"instruction\": \"Improve solve and propose from development feedback. Preserve source citations, corrections and valid zeros.\"}\n"
+        }
+      },
+      "frozen_proposer": {
+        "id": "7aa30ca87714d392350f2645afc3e16edf762bfe85b7e4ff9c566478e00736a2",
+        "genome": {
+          "source": "WINDOW = 14\nSTEP = 4\n\ndef numeric(value, separator=\".\"):\n    if isinstance(value, str):\n        value = value.replace(separator, \".\")\n    return float(value)\n\ndef forecast(task):\n    history = sorted(task[\"history\"])[-WINDOW:]\n    first_day, first = history[0]\n    last_day, last = history[-1]\n    slope = (last - first) / (last_day - first_day)\n    return last + slope * task[\"horizon\"]\n\ndef solve(task):\n    if task[\"kind\"] == \"forecast\":\n        return {\"value\": forecast(task)}\n    if task[\"kind\"] == \"validation\":\n        seen, bad = set(), []\n        for row in task[\"rows\"]:\n            if row[\"id\"] in seen or row[\"value\"] is None or row[\"value\"] < 0:\n                bad.append(row[\"cell\"])\n            seen.add(row[\"id\"])\n        return {\"invalid_cells\": sorted(bad)}\n    current = {}\n    for row in task[\"rows\"]:\n        if row[\"id\"] not in current or row[\"revision\"] > current[row[\"id\"]][\"revision\"]:\n            current[row[\"id\"]] = row\n    rows = sorted([row for row in current.values() if row[\"value\"] is not None], key=lambda row: row[\"day\"])\n    if task[\"operation\"] == \"latest\":\n        rows = rows[-1:]\n    values = [numeric(row[\"value\"], task[\"decimal_separator\"]) * task[\"scale\"] for row in rows]\n    value = sum(values) / len(values) if task[\"operation\"] == \"mean\" else sum(values)\n    return {\"value\": value, \"cells\": [row[\"cell\"] for row in rows]}\n\ndef propose(source, feedback, count, generation, seed):\n    step = STEP\n    shorter = source.replace(\"WINDOW = \" + str(WINDOW), \"WINDOW = \" + str(max(2, WINDOW-step)))\n    shorter = shorter.replace(\"STEP = \" + str(STEP), \"STEP = \" + str(max(1, STEP-1)))\n    longer = source.replace(\"WINDOW = \" + str(WINDOW), \"WINDOW = \" + str(min(60, WINDOW+step)))\n    original = \"    slope = (last - first) / (last_day - first_day)\"\n    regression = \"    mean_day = sum(row[0] for row in history) / len(history)\\n    mean_value = sum(row[1] for row in history) / len(history)\\n    slope = sum((row[0]-mean_day)*(row[1]-mean_value) for row in history) / sum((row[0]-mean_day)**2 for row in history)\"\n    alternative = source.replace(\"\\n\" + original + \"\\n\", \"\\n\" + regression + \"\\n\")\n    choices = [shorter, alternative, longer]\n    return {\"sources\": choices[:count], \"instruction\": \"Improve solve and propose from development feedback. Preserve source citations, corrections and valid zeros.\"}\n"
+        }
+      },
+      "random_search": {
+        "id": "3f1fcb194ab2f035b43be6261bb0c3388295043fbeed9b10b4e09276c87823b7",
+        "genome": {
+          "source": "WINDOW = 13\nSTEP = 2\n\ndef numeric(value, separator=\".\"):\n    if isinstance(value, str):\n        value = value.replace(separator, \".\")\n    return float(value)\n\ndef forecast(task):\n    history = sorted(task[\"history\"])[-WINDOW:]\n    first_day, first = history[0]\n    last_day, last = history[-1]\n    slope = (last - first) / (last_day - first_day)\n    return last + slope * task[\"horizon\"]\n\ndef solve(task):\n    if task[\"kind\"] == \"forecast\":\n        return {\"value\": forecast(task)}\n    if task[\"kind\"] == \"validation\":\n        seen, bad = set(), []\n        for row in task[\"rows\"]:\n            if row[\"id\"] in seen or row[\"value\"] is None or row[\"value\"] < 0:\n                bad.append(row[\"cell\"])\n            seen.add(row[\"id\"])\n        return {\"invalid_cells\": sorted(bad)}\n    current = {}\n    for row in task[\"rows\"]:\n        if row[\"id\"] not in current or row[\"revision\"] > current[row[\"id\"]][\"revision\"]:\n            current[row[\"id\"]] = row\n    rows = sorted([row for row in current.values() if row[\"value\"] is not None], key=lambda row: row[\"day\"])\n    if task[\"operation\"] == \"latest\":\n        rows = rows[-1:]\n    values = [numeric(row[\"value\"], task[\"decimal_separator\"]) * task[\"scale\"] for row in rows]\n    value = sum(values) / len(values) if task[\"operation\"] == \"mean\" else sum(values)\n    return {\"value\": value, \"cells\": [row[\"cell\"] for row in rows]}\n\ndef propose(source, feedback, count, generation, seed):\n    step = STEP\n    shorter = source.replace(\"WINDOW = \" + str(WINDOW), \"WINDOW = \" + str(max(2, WINDOW-step)))\n    shorter = shorter.replace(\"STEP = \" + str(STEP), \"STEP = \" + str(max(1, STEP-1)))\n    longer = source.replace(\"WINDOW = \" + str(WINDOW), \"WINDOW = \" + str(min(60, WINDOW+step)))\n    original = \"    slope = (last - first) / (last_day - first_day)\"\n    regression = \"    mean_day = sum(row[0] for row in history) / len(history)\\n    mean_value = sum(row[1] for row in history) / len(history)\\n    slope = sum((row[0]-mean_day)*(row[1]-mean_value) for row in history) / sum((row[0]-mean_day)**2 for row in history)\"\n    alternative = source.replace(\"\\n\" + original + \"\\n\", \"\\n\" + regression + \"\\n\")\n    choices = [shorter, alternative, longer]\n    return {\"sources\": choices[:count], \"instruction\": \"Improve solve and propose from development feedback. Preserve source citations, corrections and valid zeros.\"}\n"
+        }
+      }
+    },
+    "archive": [
+      {
+        "id": "6775d22c35ced491796b0915070f0685dcdfbe1bd26f8803d14e3393dba870e9",
+        "parent_id": "7aa30ca87714d392350f2645afc3e16edf762bfe85b7e4ff9c566478e00736a2",
+        "arm": "recursive",
+        "generation": 0,
+        "slot": 0,
+        "genome": {
+          "source": "WINDOW = 3\nSTEP = 1\n\ndef numeric(value, separator=\".\"):\n    if isinstance(value, str):\n        value = value.replace(separator, \".\")\n    return float(value)\n\ndef forecast(task):\n    history = sorted(task[\"history\"])[-WINDOW:]\n    if not history:\n        return 0.0\n    first_day, first = history[0]\n    last_day, last = history[-1]\n    slope = (last - first) / (last_day - first_day)\n    return last + slope * task[\"horizon\"]\n\ndef solve(task):\n    if task[\"kind\"] == \"forecast\":\n        return {\"value\": forecast(task)}\n    if task[\"kind\"] == \"validation\":\n        seen, bad = set(), []\n        for row in task[\"rows\"]:\n            if row[\"id\"] in seen or row[\"value\"] is None or row[\"value\"] < 0:\n                bad.append(row[\"cell\"])\n            seen.add(row[\"id\"])\n        return {\"invalid_cells\": sorted(bad)}\n    current = {}\n    for row in task[\"rows\"]:\n        if row[\"id\"] not in current or row[\"revision\"] > current[row[\"id\"]][\"revision\"]:\n            current[row[\"id\"]] = row\n    rows = sorted([row for row in current.values() if row[\"value\"] is not None], key=lambda row: row[\"day\"])\n    if task[\"operation\"] == \"latest\":\n        rows = rows[-1:]\n    values = [numeric(row[\"value\"], task[\"decimal_separator\"]) * task[\"scale\"] for row in rows]\n    value = sum(values) / len(values) if task[\"operation\"] == \"mean\" else sum(values)\n    return {\"value\": value, \"cells\": [row[\"cell\"] for row in rows]}\n\ndef propose(source, feedback, count, generation, seed):\n    step = STEP\n    shorter = source.replace(\"WINDOW = \" + str(WINDOW), \"WINDOW = \" + str(max(2, WINDOW-step)))\n    shorter = shorter.replace(\"STEP = \" + str(STEP), \"STEP = \" + str(max(1, STEP-1)))\n    longer = source.replace(\"WINDOW = \" + str(WINDOW), \"WINDOW = \" + str(min(60, WINDOW+step)))\n    original = \"    slope = (last - first) / (last_day - first_day)\"\n    regression = \"    mean_day = sum(row[0] for row in history) / len(history)\\n    mean_value = sum(row[1] for row in history) / len(history)\\n    slope = sum((row[0]-mean_day)*(row[1]-mean_value) for row in history) / sum((row[0]-mean_day)**2 for row in history)\"\n    alternative = source.replace(\"\\n\" + original + \"\\n\", \"\\n\" + regression + \"\\n\")\n    choices = [shorter, longer]\n    return {\"sources\": choices[:count], \"instruction\": \"Improve solve and propose from development feedback. Preserve source citations, corrections and valid zeros.\"}"
+        },
+        "changes": {
+          "source": "--- parent.py\n+++ successor.py\n@@ -1,5 +1,5 @@\n-WINDOW = 14\n-STEP = 4\n+WINDOW = 3\n+STEP = 1\n \n def numeric(value, separator=\".\"):\n     if isinstance(value, str):\n@@ -8,6 +8,8 @@\n \n def forecast(task):\n     history = sorted(task[\"history\"])[-WINDOW:]\n+    if not history:\n+        return 0.0\n     first_day, first = history[0]\n     last_day, last = history[-1]\n     slope = (last - first) / (last_day - first_day)\n@@ -42,5 +44,5 @@\n     original = \"    slope = (last - first) / (last_day - first_day)\"\n     regression = \"    mean_day = sum(row[0] for row in history) / len(history)\\n    mean_value = sum(row[1] for row in history) / len(history)\\n    slope = sum((row[0]-mean_day)*(row[1]-mean_value) for row in history) / sum((row[0]-mean_day)**2 for row in history)\"\n     alternative = source.replace(\"\\n\" + original + \"\\n\", \"\\n\" + regression + \"\\n\")\n-    choices = [shorter, alternative, longer]\n-    return {\"sources\": choices[:count], \"instruction\": \"Improve solve and propose from development feedback. Preserve source citations, corrections and valid zeros.\"}\n+    choices = [shorter, longer]\n+    return {\"sources\": choices[:count], \"instruction\": \"Improve solve and propose from development feedback. Preserve source citations, corrections and valid zeros.\"}"
+        },
+        "selection": {
+          "loss": 0.0018501057262842258,
+          "tasks": [
+            {
+              "task_id": "grounded_calculation",
+              "loss": 0.0
+            },
+            {
+              "task_id": "spreadsheet_validation",
+              "loss": 0.0
+            },
+            {
+              "task_id": "forecasting",
+              "loss": 0.005550317178852677
+            }
+          ],
+          "task_count": 12,
+          "case_losses": [
+            {
+              "id": "cc8f62ecfecdcc37",
+              "family": "grounded_calculation",
+              "loss": 0.0
+            },
+            {
+              "id": "c9ea3a8f613248f0",
+              "family": "grounded_calculation",
+              "loss": 0.0
+            },
+            {
+              "id": "cc4364c14a6148b7",
+              "family": "grounded_calculation",
+              "loss": 0.0
+            },
+            {
+              "id": "55ce75b61b5b22ae",
+              "family": "spreadsheet_validation",
+              "loss": 0.0
+            },
+            {
+              "id": "1817b9f2167129bd",
+              "family": "spreadsheet_validation",
+              "loss": 0.0
+            },
+            {
+              "id": "046163d6a912be38",
+              "family": "spreadsheet_validation",
+              "loss": 0.0
+            },
+            {
+              "id": "6f14e0f95946520e",
+              "family": "forecasting",
+              "loss": 0.0
+            },
+            {
+              "id": "c32615f1e6c7c9fc",
+              "family": "forecasting",
+              "loss": 0.010088313596903032
+            },
+            {
+              "id": "14dcc319c76e0858",
+              "family": "forecasting",
+              "loss": 0.0005549502486532216
+            },
+            {
+              "id": "9346d586ca02f4ab",
+              "family": "forecasting",
+              "loss": 0.0
+            },
+            {
+              "id": "df30890f9cca811b",
+              "family": "forecasting",
+              "loss": 0.022658639227558692
+            },
+            {
+              "id": "99f48e3743f5bf86",
+              "family": "forecasting",
+              "loss": 1.1197139496516448e-15
+            }
+          ],
+          "error": "",
+          "usage": {
+            "fuel_used": 36542879,
+            "elapsed_seconds": 0.12626087500029826
+          }
+        },
+        "accepted": false,
+        "decision": {
+          "gain": -0.000258789427523309,
+          "regressed_tasks": [
+            "forecasting"
+          ],
+          "reason": "protected_regression"
+        }
+      },
+      {
+        "id": "c7bb76f97a7bf7725a29abdd9fdc40c4fa5a91407551d59704488fa129bf9a6a",
+        "parent_id": "7aa30ca87714d392350f2645afc3e16edf762bfe85b7e4ff9c566478e00736a2",
+        "arm": "recursive",
+        "generation": 0,
+        "slot": 1,
+        "genome": {
+          "source": "source_count_changed\": 1} ] }"
+        },
+        "changes": {
+          "source": "--- parent.py\n+++ successor.py\n@@ -1,46 +1 @@\n-WINDOW = 14\n-STEP = 4\n-\n-def numeric(value, separator=\".\"):\n-    if isinstance(value, str):\n-        value = value.replace(separator, \".\")\n-    return float(value)\n-\n-def forecast(task):\n-    history = sorted(task[\"history\"])[-WINDOW:]\n-    first_day, first = history[0]\n-    last_day, last = history[-1]\n-    slope = (last - first) / (last_day - first_day)\n-    return last + slope * task[\"horizon\"]\n-\n-def solve(task):\n-    if task[\"kind\"] == \"forecast\":\n-        return {\"value\": forecast(task)}\n-    if task[\"kind\"] == \"validation\":\n-        seen, bad = set(), []\n-        for row in task[\"rows\"]:\n-            if row[\"id\"] in seen or row[\"value\"] is None or row[\"value\"] < 0:\n-                bad.append(row[\"cell\"])\n-            seen.add(row[\"id\"])\n-        return {\"invalid_cells\": sorted(bad)}\n-    current = {}\n-    for row in task[\"rows\"]:\n-        if row[\"id\"] not in current or row[\"revision\"] > current[row[\"id\"]][\"revision\"]:\n-            current[row[\"id\"]] = row\n-    rows = sorted([row for row in current.values() if row[\"value\"] is not None], key=lambda row: row[\"day\"])\n-    if task[\"operation\"] == \"latest\":\n-        rows = rows[-1:]\n-    values = [numeric(row[\"value\"], task[\"decimal_separator\"]) * task[\"scale\"] for row in rows]\n-    value = sum(values) / len(values) if task[\"operation\"] == \"mean\" else sum(values)\n-    return {\"value\": value, \"cells\": [row[\"cell\"] for row in rows]}\n-\n-def propose(source, feedback, count, generation, seed):\n-    step = STEP\n-    shorter = source.replace(\"WINDOW = \" + str(WINDOW), \"WINDOW = \" + str(max(2, WINDOW-step)))\n-    shorter = shorter.replace(\"STEP = \" + str(STEP), \"STEP = \" + str(max(1, STEP-1)))\n-    longer = source.replace(\"WINDOW = \" + str(WINDOW), \"WINDOW = \" + str(min(60, WINDOW+step)))\n-    original = \"    slope = (last - first) / (last_day - first_day)\"\n-    regression = \"    mean_day = sum(row[0] for row in history) / len(history)\\n    mean_value = sum(row[1] for row in history) / len(history)\\n    slope = sum((row[0]-mean_day)*(row[1]-mean_value) for row in history) / sum((row[0]-mean_day)**2 for row in history)\"\n-    alternative = source.replace(\"\\n\" + original + \"\\n\", \"\\n\" + regression + \"\\n\")\n-    choices = [shorter, alternative, longer]\n-    return {\"sources\": choices[:count], \"instruction\": \"Improve solve and propose from development feedback. Preserve source citations, corrections and valid zeros.\"}\n+source_count_changed\": 1} ] }"
+        },
+        "selection": {
+          "loss": 1.0,
+          "tasks": [
+            {
+              "task_id": "grounded_calculation",
+              "loss": 1.0
+            },
+            {
+              "task_id": "spreadsheet_validation",
+              "loss": 1.0
+            },
+            {
+              "task_id": "forecasting",
+              "loss": 1.0
+            }
+          ],
+          "error": "Invalid Python agent source",
+          "usage": {
+            "fuel_used": 0
+          }
+        },
+        "accepted": false,
+        "decision": {
+          "reason": "invalid_agent",
+          "gain": 0,
+          "regressed_tasks": []
+        }
+      },
+      {
+        "id": "bf59b995763895b18f3b7d49ffe53949dcc8e9f1196a61dd35e7d26492f3084b",
+        "parent_id": "7aa30ca87714d392350f2645afc3e16edf762bfe85b7e4ff9c566478e00736a2",
+        "arm": "frozen_proposer",
+        "generation": 0,
+        "slot": 0,
+        "genome": {
+          "source": "WINDOW = 14\nSTEP = 4\n\ndef numeric(value, separator=\".\"):\n    if isinstance(value, str):\n        value = value.replace(separator, \".\")\n    return float(value)\n\ndef forecast(task):\n    history = sorted(task[\"history\"])[-WINDOW:]\n    first_day, first = history[0]\n    last_day, last = history[-1]\n    slope = (last - first) / (last_day - first_day)\n    return last + slope * task[\"horizon\"]\n\ndef solve(task):\n    if task[\"kind\"] == \"forecast\":\n        return {\"value\": forecast(task)}\n    if task[\"kind\"] == \"validation\":\n        seen, bad = set(), []\n        for row in task[\"rows\"]:\n            if row[\"id\"] in seen or row[\"value\"] is None or row[\"value\"] < 0:\n                bad.append(row[\"cell\"])\n            seen.add(row[\"id\"])\n        return {\"invalid_cells\": sorted(bad)}\n    current = {}\n    for row in task[\"rows\"]:\n        if row[\"id\"] not in current or row[\"revision\"] > current[row[\"id\"]][\"revision\"]:\n            current[row[\"id\"]] = row\n    rows = sorted([row for row in current.values() if row[\"value\"] is not None], key=lambda row: row[\"day\"])\n    if task[\"operation\"] == \"latest\":\n        rows = rows[-1:]\n    values = [numeric(row[\"value\"], task[\"decimal_separator\"]) * task[\"scale\"] for row in rows]\n    value = sum(values) / len(values) if task[\"operation\"] == \"mean\" else sum(values)\n    return {\"value\": value, \"cells\": [row[\"cell\"] for row in rows]}\n\ndef propose(source, feedback, count, generation, seed):\n    step = STEP\n    shorter = source.replace(\"WINDOW = \" + str(WINDOW), \"WINDOW = \" + str(max(2, WINDOW-step)))\n    shorter = shorter.replace(\"STEP = \" + str(STEP), \"STEP = \" + str(max(1, STEP-1)))\n    longer = source.replace(\"WINDOW = \" + str(WINDOW), \"WINDOW = \" + str(min(60, WINDOW+step)))\n    original = \"    slope = (last - first) / (last_day - first_day)\"\n    regression = \"    mean_day = sum(row[0] for row in history) / len(history)\\n    mean_value = sum(row[1] for row in history) / len(history)\\n    slope = sum((row[0]-mean_day)*(row[1]-mean_value) for row in history) / sum((row[0]-mean_day)**2 for row in history)\"\n    alternative = source.replace(\"\\n\" + original + \"\\n\", \"\\n\" + regression + \"\\n\")\n    choices = [shorter, alternative, longer]\n    return {\"sources\": choices[:count], \"instruction\": \"Improve solve and propose from development feedback. Preserve source citations, corrections and valid zeros.\"}"
+        },
+        "changes": {
+          "source": "--- parent.py\n+++ successor.py\n@@ -43,4 +43,4 @@\n     regression = \"    mean_day = sum(row[0] for row in history) / len(history)\\n    mean_value = sum(row[1] for row in history) / len(history)\\n    slope = sum((row[0]-mean_day)*(row[1]-mean_value) for row in history) / sum((row[0]-mean_day)**2 for row in history)\"\n     alternative = source.replace(\"\\n\" + original + \"\\n\", \"\\n\" + regression + \"\\n\")\n     choices = [shorter, alternative, longer]\n-    return {\"sources\": choices[:count], \"instruction\": \"Improve solve and propose from development feedback. Preserve source citations, corrections and valid zeros.\"}\n+    return {\"sources\": choices[:count], \"instruction\": \"Improve solve and propose from development feedback. Preserve source citations, corrections and valid zeros.\"}"
+        },
+        "selection": {
+          "loss": 0.0015913162987609168,
+          "tasks": [
+            {
+              "task_id": "grounded_calculation",
+              "loss": 0.0
+            },
+            {
+              "task_id": "spreadsheet_validation",
+              "loss": 0.0
+            },
+            {
+              "task_id": "forecasting",
+              "loss": 0.00477394889628275
+            }
+          ],
+          "task_count": 12,
+          "case_losses": [
+            {
+              "id": "cc8f62ecfecdcc37",
+              "family": "grounded_calculation",
+              "loss": 0.0
+            },
+            {
+              "id": "c9ea3a8f613248f0",
+              "family": "grounded_calculation",
+              "loss": 0.0
+            },
+            {
+              "id": "cc4364c14a6148b7",
+              "family": "grounded_calculation",
+              "loss": 0.0
+            },
+            {
+              "id": "55ce75b61b5b22ae",
+              "family": "spreadsheet_validation",
+              "loss": 0.0
+            },
+            {
+              "id": "1817b9f2167129bd",
+              "family": "spreadsheet_validation",
+              "loss": 0.0
+            },
+            {
+              "id": "046163d6a912be38",
+              "family": "spreadsheet_validation",
+              "loss": 0.0
+            },
+            {
+              "id": "6f14e0f95946520e",
+              "family": "forecasting",
+              "loss": 1.4907108471405313e-16
+            },
+            {
+              "id": "c32615f1e6c7c9fc",
+              "family": "forecasting",
+              "loss": 0.022418474659783923
+            },
+            {
+              "id": "14dcc319c76e0858",
+              "family": "forecasting",
+              "loss": 0.0013799042809055381
+            },
+            {
+              "id": "9346d586ca02f4ab",
+              "family": "forecasting",
+              "loss": 0.0
+            },
+            {
+              "id": "df30890f9cca811b",
+              "family": "forecasting",
+              "loss": 0.004845314437006708
+            },
+            {
+              "id": "99f48e3743f5bf86",
+              "family": "forecasting",
+              "loss": 1.8661899160860749e-16
+            }
+          ],
+          "error": "",
+          "usage": {
+            "fuel_used": 36544130,
+            "elapsed_seconds": 0.12883154200062563
+          }
+        },
+        "accepted": false,
+        "decision": {
+          "gain": 0.0,
+          "regressed_tasks": [],
+          "reason": "insufficient_gain"
+        }
+      },
+      {
+        "id": "6e5c2e0f85ece4c3e2bb27c475a2b1d51adc11efc7c0e5b1712e9c41a47fad51",
+        "parent_id": "7aa30ca87714d392350f2645afc3e16edf762bfe85b7e4ff9c566478e00736a2",
+        "arm": "frozen_proposer",
+        "generation": 0,
+        "slot": 1,
+        "genome": {
+          "source": "WINDOW = 10\nSTEP = 3\n\ndef numeric(value, separator=\".\"):\n    if isinstance(value, str):\n        value = value.replace(separator, \".\")\n    return float(value)\n\ndef forecast(task):\n    history = sorted(task[\"history\"])[-WINDOW:]\n    first_day, first = history[0]\n    last_day, last = history[-1]\n    slope = (last - first) / (last_day - first_day)\n    return last + slope * task[\"horizon\"]\n\ndef solve(task):\n    if task[\"kind\"] == \"forecast\":\n        return {\"value\": forecast(task)}\n    if task[\"kind\"] == \"validation\":\n        seen, bad = set(), []\n        for row in task[\"rows\"]:\n            if row[\"id\"] in seen or row[\"value\"] is None or row[\"value\"] < 0:\n                bad.append(row[\"cell\"])\n            seen.add(row[\"id\"])\n        return {\"invalid_cells\": sorted(bad)}\n    current = {}\n    for row in task[\"rows\"]:\n        if row[\"id\"] not in current or row[\"revision\"] > current[row[\"id\"]][\"revision\"]:\n            current[row[\"id\"]] = row\n    rows = sorted([row for row in current.values() if row[\"value\"] is not None], key=lambda row: row[\"day\"])\n    if task[\"operation\"] == \"latest\":\n        rows = rows[-1:]\n    values = [numeric(row[\"value\"], task[\"decimal_separator\"]) * task[\"scale\"] for row in rows]\n    value = sum(values) / len(values) if task[\"operation\"] == \"mean\" else sum(values)\n    return {\"value\": value, \"cells\": [row[\"cell\"] for row in rows]}\n\ndef propose(source, feedback, count, generation, seed):\n    step = STEP\n    shorter = source.replace(\"WINDOW = \" + str(WINDOW), \"WINDOW = \" + str(max(2, WINDOW-step)))\n    shorter = shorter.replace(\"STEP = \" + str(STEP), \"STEP = \" + str(max(1, STEP-1)))\n    longer = source.replace(\"WINDOW = \" + str(WINDOW), \"WINDOW = \" + str(min(60, WINDOW+step)))\n    original = \"    slope = (last - first) / (last_day - first_day)\"\n    regression = \"    mean_day = sum(row[0] for row in history) / len(history)\\n    mean_value = sum(row[1] for row in history) / len(history)\\n    slope = sum((row[0]-mean_day)*(row[1]-mean_value) for row in history) / sum((row[0]-mean_day)**2 for row in history)\"\n    alternative = source.replace(\"\\n\" + original + \"\\n\", \"\\n\" + regression + \"\\n\")\n    choices = [shorter, alternative, longer]\n    return {\"sources\": choices[:count], \"instruction\": \"Improve solve and propose from development feedback. Preserve source citations, corrections and valid zeros.\"}]"
+        },
+        "changes": {
+          "source": "--- parent.py\n+++ successor.py\n@@ -1,5 +1,5 @@\n-WINDOW = 14\n-STEP = 4\n+WINDOW = 10\n+STEP = 3\n \n def numeric(value, separator=\".\"):\n     if isinstance(value, str):\n@@ -43,4 +43,4 @@\n     regression = \"    mean_day = sum(row[0] for row in history) / len(history)\\n    mean_value = sum(row[1] for row in history) / len(history)\\n    slope = sum((row[0]-mean_day)*(row[1]-mean_value) for row in history) / sum((row[0]-mean_day)**2 for row in history)\"\n     alternative = source.replace(\"\\n\" + original + \"\\n\", \"\\n\" + regression + \"\\n\")\n     choices = [shorter, alternative, longer]\n-    return {\"sources\": choices[:count], \"instruction\": \"Improve solve and propose from development feedback. Preserve source citations, corrections and valid zeros.\"}\n+    return {\"sources\": choices[:count], \"instruction\": \"Improve solve and propose from development feedback. Preserve source citations, corrections and valid zeros.\"}]"
+        },
+        "selection": {
+          "loss": 1.0,
+          "tasks": [
+            {
+              "task_id": "grounded_calculation",
+              "loss": 1.0
+            },
+            {
+              "task_id": "spreadsheet_validation",
+              "loss": 1.0
+            },
+            {
+              "task_id": "forecasting",
+              "loss": 1.0
+            }
+          ],
+          "error": "Invalid Python agent source",
+          "usage": {
+            "fuel_used": 0
+          }
+        },
+        "accepted": false,
+        "decision": {
+          "reason": "invalid_agent",
+          "gain": 0,
+          "regressed_tasks": []
+        }
+      },
+      {
+        "id": "1d0a24176fdafd6cedba99985eb2f1b58949e1f6d0622ce3aaa2b5dc8e694b6e",
+        "parent_id": "7aa30ca87714d392350f2645afc3e16edf762bfe85b7e4ff9c566478e00736a2",
+        "arm": "random_search",
+        "generation": 0,
+        "slot": 0,
+        "genome": {
+          "source": "WINDOW = 35\nSTEP = 7\n\ndef numeric(value, separator=\".\"):\n    if isinstance(value, str):\n        value = value.replace(separator, \".\")\n    return float(value)\n\ndef forecast(task):\n    history = sorted(task[\"history\"])[-WINDOW:]\n    first_day, first = history[0]\n    last_day, last = history[-1]\n    slope = (last - first) / (last_day - first_day)\n    return last + slope * task[\"horizon\"]\n\ndef solve(task):\n    if task[\"kind\"] == \"forecast\":\n        return {\"value\": forecast(task)}\n    if task[\"kind\"] == \"validation\":\n        seen, bad = set(), []\n        for row in task[\"rows\"]:\n            if row[\"id\"] in seen or row[\"value\"] is None or row[\"value\"] < 0:\n                bad.append(row[\"cell\"])\n            seen.add(row[\"id\"])\n        return {\"invalid_cells\": sorted(bad)}\n    current = {}\n    for row in task[\"rows\"]:\n        if row[\"id\"] not in current or row[\"revision\"] > current[row[\"id\"]][\"revision\"]:\n            current[row[\"id\"]] = row\n    rows = sorted([row for row in current.values() if row[\"value\"] is not None], key=lambda row: row[\"day\"])\n    if task[\"operation\"] == \"latest\":\n        rows = rows[-1:]\n    values = [numeric(row[\"value\"], task[\"decimal_separator\"]) * task[\"scale\"] for row in rows]\n    value = sum(values) / len(values) if task[\"operation\"] == \"mean\" else sum(values)\n    return {\"value\": value, \"cells\": [row[\"cell\"] for row in rows]}\n\ndef propose(source, feedback, count, generation, seed):\n    step = STEP\n    shorter = source.replace(\"WINDOW = \" + str(WINDOW), \"WINDOW = \" + str(max(2, WINDOW-step)))\n    shorter = shorter.replace(\"STEP = \" + str(STEP), \"STEP = \" + str(max(1, STEP-1)))\n    longer = source.replace(\"WINDOW = \" + str(WINDOW), \"WINDOW = \" + str(min(60, WINDOW+step)))\n    original = \"    slope = (last - first) / (last_day - first_day)\"\n    regression = \"    mean_day = sum(row[0] for row in history) / len(history)\\n    mean_value = sum(row[1] for row in history) / len(history)\\n    slope = sum((row[0]-mean_day)*(row[1]-mean_value) for row in history) / sum((row[0]-mean_day)**2 for row in history)\"\n    alternative = source.replace(\"\\n\" + original + \"\\n\", \"\\n\" + regression + \"\\n\")\n    choices = [shorter, alternative, longer]\n    return {\"sources\": choices[:count], \"instruction\": \"Improve solve and propose from development feedback. Preserve source citations, corrections and valid zeros.\"}\n"
+        },
+        "changes": {
+          "source": "--- parent.py\n+++ successor.py\n@@ -1,5 +1,5 @@\n-WINDOW = 14\n-STEP = 4\n+WINDOW = 35\n+STEP = 7\n \n def numeric(value, separator=\".\"):\n     if isinstance(value, str):\n"
+        },
+        "selection": {
+          "loss": 0.002894726823307825,
+          "tasks": [
+            {
+              "task_id": "grounded_calculation",
+              "loss": 0.0
+            },
+            {
+              "task_id": "spreadsheet_validation",
+              "loss": 0.0
+            },
+            {
+              "task_id": "forecasting",
+              "loss": 0.008684180469923475
+            }
+          ],
+          "task_count": 12,
+          "case_losses": [
+            {
+              "id": "cc8f62ecfecdcc37",
+              "family": "grounded_calculation",
+              "loss": 0.0
+            },
+            {
+              "id": "c9ea3a8f613248f0",
+              "family": "grounded_calculation",
+              "loss": 0.0
+            },
+            {
+              "id": "cc4364c14a6148b7",
+              "family": "grounded_calculation",
+              "loss": 0.0
+            },
+            {
+              "id": "55ce75b61b5b22ae",
+              "family": "spreadsheet_validation",
+              "loss": 0.0
+            },
+            {
+              "id": "1817b9f2167129bd",
+              "family": "spreadsheet_validation",
+              "loss": 0.0
+            },
+            {
+              "id": "046163d6a912be38",
+              "family": "spreadsheet_validation",
+              "loss": 0.0
+            },
+            {
+              "id": "6f14e0f95946520e",
+              "family": "forecasting",
+              "loss": 0.0
+            },
+            {
+              "id": "c32615f1e6c7c9fc",
+              "family": "forecasting",
+              "loss": 0.045957873052556775
+            },
+            {
+              "id": "14dcc319c76e0858",
+              "family": "forecasting",
+              "loss": 0.0038082950526468254
+            },
+            {
+              "id": "9346d586ca02f4ab",
+              "family": "forecasting",
+              "loss": 0.0
+            },
+            {
+              "id": "df30890f9cca811b",
+              "family": "forecasting",
+              "loss": 0.002338914714337063
+            },
+            {
+              "id": "99f48e3743f5bf86",
+              "family": "forecasting",
+              "loss": 1.8661899160860749e-16
+            }
+          ],
+          "error": "",
+          "usage": {
+            "fuel_used": 36534969,
+            "elapsed_seconds": 0.11009554199881677
+          }
+        },
+        "accepted": false,
+        "decision": {
+          "gain": -0.0013034105245469082,
+          "regressed_tasks": [
+            "forecasting"
+          ],
+          "reason": "protected_regression"
+        }
+      },
+      {
+        "id": "0ab2fee9b6013685bebdabd5fd029272f7e3582ca04c7a15a43fb4f2e141d115",
+        "parent_id": "7aa30ca87714d392350f2645afc3e16edf762bfe85b7e4ff9c566478e00736a2",
+        "arm": "random_search",
+        "generation": 0,
+        "slot": 1,
+        "genome": {
+          "source": "WINDOW = 53\nSTEP = 5\n\ndef numeric(value, separator=\".\"):\n    if isinstance(value, str):\n        value = value.replace(separator, \".\")\n    return float(value)\n\ndef forecast(task):\n    history = sorted(task[\"history\"])[-WINDOW:]\n    first_day, first = history[0]\n    last_day, last = history[-1]\n    slope = (last - first) / (last_day - first_day)\n    return last + slope * task[\"horizon\"]\n\ndef solve(task):\n    if task[\"kind\"] == \"forecast\":\n        return {\"value\": forecast(task)}\n    if task[\"kind\"] == \"validation\":\n        seen, bad = set(), []\n        for row in task[\"rows\"]:\n            if row[\"id\"] in seen or row[\"value\"] is None or row[\"value\"] < 0:\n                bad.append(row[\"cell\"])\n            seen.add(row[\"id\"])\n        return {\"invalid_cells\": sorted(bad)}\n    current = {}\n    for row in task[\"rows\"]:\n        if row[\"id\"] not in current or row[\"revision\"] > current[row[\"id\"]][\"revision\"]:\n            current[row[\"id\"]] = row\n    rows = sorted([row for row in current.values() if row[\"value\"] is not None], key=lambda row: row[\"day\"])\n    if task[\"operation\"] == \"latest\":\n        rows = rows[-1:]\n    values = [numeric(row[\"value\"], task[\"decimal_separator\"]) * task[\"scale\"] for row in rows]\n    value = sum(values) / len(values) if task[\"operation\"] == \"mean\" else sum(values)\n    return {\"value\": value, \"cells\": [row[\"cell\"] for row in rows]}\n\ndef propose(source, feedback, count, generation, seed):\n    step = STEP\n    shorter = source.replace(\"WINDOW = \" + str(WINDOW), \"WINDOW = \" + str(max(2, WINDOW-step)))\n    shorter = shorter.replace(\"STEP = \" + str(STEP), \"STEP = \" + str(max(1, STEP-1)))\n    longer = source.replace(\"WINDOW = \" + str(WINDOW), \"WINDOW = \" + str(min(60, WINDOW+step)))\n    original = \"    slope = (last - first) / (last_day - first_day)\"\n    regression = \"    mean_day = sum(row[0] for row in history) / len(history)\\n    mean_value = sum(row[1] for row in history) / len(history)\\n    slope = sum((row[0]-mean_day)*(row[1]-mean_value) for row in history) / sum((row[0]-mean_day)**2 for row in history)\"\n    alternative = source.replace(\"\\n\" + original + \"\\n\", \"\\n\" + regression + \"\\n\")\n    choices = [shorter, alternative, longer]\n    return {\"sources\": choices[:count], \"instruction\": \"Improve solve and propose from development feedback. Preserve source citations, corrections and valid zeros.\"}\n"
+        },
+        "changes": {
+          "source": "--- parent.py\n+++ successor.py\n@@ -1,5 +1,5 @@\n-WINDOW = 14\n-STEP = 4\n+WINDOW = 53\n+STEP = 5\n \n def numeric(value, separator=\".\"):\n     if isinstance(value, str):\n"
+        },
+        "selection": {
+          "loss": 0.004203006291123099,
+          "tasks": [
+            {
+              "task_id": "grounded_calculation",
+              "loss": 0.0
+            },
+            {
+              "task_id": "spreadsheet_validation",
+              "loss": 0.0
+            },
+            {
+              "task_id": "forecasting",
+              "loss": 0.012609018873369297
+            }
+          ],
+          "task_count": 12,
+          "case_losses": [
+            {
+              "id": "cc8f62ecfecdcc37",
+              "family": "grounded_calculation",
+              "loss": 0.0
+            },
+            {
+              "id": "c9ea3a8f613248f0",
+              "family": "grounded_calculation",
+              "loss": 0.0
+            },
+            {
+              "id": "cc4364c14a6148b7",
+              "family": "grounded_calculation",
+              "loss": 0.0
+            },
+            {
+              "id": "55ce75b61b5b22ae",
+              "family": "spreadsheet_validation",
+              "loss": 0.0
+            },
+            {
+              "id": "1817b9f2167129bd",
+              "family": "spreadsheet_validation",
+              "loss": 0.0
+            },
+            {
+              "id": "046163d6a912be38",
+              "family": "spreadsheet_validation",
+              "loss": 0.0
+            },
+            {
+              "id": "6f14e0f95946520e",
+              "family": "forecasting",
+              "loss": 0.0
+            },
+            {
+              "id": "c32615f1e6c7c9fc",
+              "family": "forecasting",
+              "loss": 0.06501357651337289
+            },
+            {
+              "id": "14dcc319c76e0858",
+              "family": "forecasting",
+              "loss": 0.009843351396289227
+            },
+            {
+              "id": "9346d586ca02f4ab",
+              "family": "forecasting",
+              "loss": 0.0
+            },
+            {
+              "id": "df30890f9cca811b",
+              "family": "forecasting",
+              "loss": 0.0007971853305534795
+            },
+            {
+              "id": "99f48e3743f5bf86",
+              "family": "forecasting",
+              "loss": 1.8661899160860749e-16
+            }
+          ],
+          "error": "",
+          "usage": {
+            "fuel_used": 36544736,
+            "elapsed_seconds": 0.10869129200000316
+          }
+        },
+        "accepted": false,
+        "decision": {
+          "gain": -0.0026116899923621824,
+          "regressed_tasks": [
+            "forecasting"
+          ],
+          "reason": "protected_regression"
+        }
+      },
+      {
+        "id": "24eebd26fbca37f3e349e3e148eeefff091cd8357315d33661653d774ef26099",
+        "parent_id": "7aa30ca87714d392350f2645afc3e16edf762bfe85b7e4ff9c566478e00736a2",
+        "arm": "recursive",
+        "generation": 1,
+        "slot": 0,
+        "genome": {
+          "source": "def numeric(value, separator=\".\"):\n    if isinstance(value, str):\n        value = value.replace(separator, \".\")\n    return float(value)\n\ndef forecast(task):\n    history = sorted(task[\"history\"])[-WINDOW:]\n    first_day, first = history[0]\n    last_day, last = history[-1]\n    slope = (last - first) / (last_day - first_day)\n    return last + slope * task[\"horizon\"]\n\ndef solve(task):\n    if task[\"kind\"] == \"forecast\":\n        return {\"value\": forecast(task)}\n    if task[\"kind\"] == \"validation\":\n        seen, bad = set(), []\n        for row in task[\"rows\"]:\n            if row[\"id\"] in seen or row[\"value\"] is None or row[\"value\"] < 0:\n                bad.append(row[\"cell\"])\n            seen.add(row[\"id\"])\n        return {\"invalid_cells\": sorted(bad)}\n    current = {}\n    for row in task[\"rows\"]:\n        if row[\"id\"] not in current or row[\"revision\"] > current[row[\"id\"]][\"revision\"]:\n            current[row[\"id\"]] = row\n    rows = sorted([row for row in current.values() if row[\"value\"] is not None], key=lambda row: row[\"day\"])\n    if task[\"operation\"] == \"latest\":\n        rows = rows[-1:]\n    values = [numeric(row[\"value\"], task[\"decimal_separator\"]) * task[\"scale\"] for row in rows]\n    value = sum(values) / len(values) if task[\"operation\"] == \"mean\" else sum(values)\n    return {\"value\": value, \"cells\": [row[\"cell\"] for row in rows]}\n\ndef propose(source, feedback, count, generation, seed):\n    step = STEP\n    shorter = source.replace(\"WINDOW = \" + str(WINDOW), \"WINDOW = \" + str(max(2, WINDOW-step)))\n    shorter = shorter.replace(\"STEP = \" + str(STEP), \"STEP = \" + str(max(1, STEP-1)))\n    longer = source.replace(\"WINDOW = \" + str(WINDOW), \"WINDOW = \" + str(min(60, WINDOW+step)))\n    original = \"    slope = (last - first) / (last_day - first_day)\"\n    regression = \"    mean_day = sum(row[0] for row in history) / len(history)\\n    mean_value = sum(row[1] for row in history) / len(history)\\n    slope = sum((row[0]-mean_day)*(row[1]-mean_value) for row in history) / sum((row[0]-mean_day)**2 for row in history)\"\n    alternative = source.replace(\"\\n\" + original + \"\\n\", \"\\n\" + regression + \"\\n\")\n    choices = [shorter, alternative, longer]\n    return {\"sources\": choices[:count], \"instruction\": \"Improve solve and propose from development feedback. Preserve source citations, corrections and valid zeros.\"}"
+        },
+        "changes": {
+          "source": "--- parent.py\n+++ successor.py\n@@ -1,6 +1,3 @@\n-WINDOW = 14\n-STEP = 4\n-\n def numeric(value, separator=\".\"):\n     if isinstance(value, str):\n         value = value.replace(separator, \".\")\n@@ -43,4 +40,4 @@\n     regression = \"    mean_day = sum(row[0] for row in history) / len(history)\\n    mean_value = sum(row[1] for row in history) / len(history)\\n    slope = sum((row[0]-mean_day)*(row[1]-mean_value) for row in history) / sum((row[0]-mean_day)**2 for row in history)\"\n     alternative = source.replace(\"\\n\" + original + \"\\n\", \"\\n\" + regression + \"\\n\")\n     choices = [shorter, alternative, longer]\n-    return {\"sources\": choices[:count], \"instruction\": \"Improve solve and propose from development feedback. Preserve source citations, corrections and valid zeros.\"}\n+    return {\"sources\": choices[:count], \"instruction\": \"Improve solve and propose from development feedback. Preserve source citations, corrections and valid zeros.\"}"
+        },
+        "selection": {
+          "loss": 1.0,
+          "tasks": [
+            {
+              "task_id": "grounded_calculation",
+              "loss": 1.0
+            },
+            {
+              "task_id": "spreadsheet_validation",
+              "loss": 1.0
+            },
+            {
+              "task_id": "forecasting",
+              "loss": 1.0
+            }
+          ],
+          "task_count": 12,
+          "case_losses": [
+            {
+              "id": "cc8f62ecfecdcc37",
+              "family": "grounded_calculation",
+              "loss": 1.0
+            },
+            {
+              "id": "c9ea3a8f613248f0",
+              "family": "grounded_calculation",
+              "loss": 1.0
+            },
+            {
+              "id": "cc4364c14a6148b7",
+              "family": "grounded_calculation",
+              "loss": 1.0
+            },
+            {
+              "id": "55ce75b61b5b22ae",
+              "family": "spreadsheet_validation",
+              "loss": 1.0
+            },
+            {
+              "id": "1817b9f2167129bd",
+              "family": "spreadsheet_validation",
+              "loss": 1.0
+            },
+            {
+              "id": "046163d6a912be38",
+              "family": "spreadsheet_validation",
+              "loss": 1.0
+            },
+            {
+              "id": "6f14e0f95946520e",
+              "family": "forecasting",
+              "loss": 1.0
+            },
+            {
+              "id": "c32615f1e6c7c9fc",
+              "family": "forecasting",
+              "loss": 1.0
+            },
+            {
+              "id": "14dcc319c76e0858",
+              "family": "forecasting",
+              "loss": 1.0
+            },
+            {
+              "id": "9346d586ca02f4ab",
+              "family": "forecasting",
+              "loss": 1.0
+            },
+            {
+              "id": "df30890f9cca811b",
+              "family": "forecasting",
+              "loss": 1.0
+            },
+            {
+              "id": "99f48e3743f5bf86",
+              "family": "forecasting",
+              "loss": 1.0
+            }
+          ],
+          "error": "Sandbox execution failed: ValueError",
+          "usage": {
+            "fuel_used": 100000000,
+            "upper_bound": true
+          }
+        },
+        "accepted": false,
+        "decision": {
+          "reason": "invalid_agent",
+          "gain": 0,
+          "regressed_tasks": []
+        }
+      },
+      {
+        "id": "193374235d9fc2634ee396a0d58fe6b27bf2b26747246295a1de8bba7dfad0c2",
+        "parent_id": "7aa30ca87714d392350f2645afc3e16edf762bfe85b7e4ff9c566478e00736a2",
+        "arm": "recursive",
+        "generation": 1,
+        "slot": 1,
+        "genome": {
+          "source": "WINDOW=14\nSTEP=4\ndef numeric(value, separator=\".\"):\n    if isinstance(value, str):\n        value = value.replace(separator, \".\")\n    return float(value)\ndef forecast(task):\n    history = sorted(task[\"history\"])[-WINDOW:]\n    first_day, first = history[0]\n    last_day, last = history[-1]\n    slope = (last - first) / (last_day - first_day)\n    return last + slope * task[\"horizon\"]def solve(task):\n    if task[\"kind\"] == \"forecast\":\n        return {\"value\": forecast(task)}\n    if task[\"kind\"] == \"validation\":\n        seen, bad = set(), []\n        for row in task[\"rows\"]:\n            if row[\"id\"] in seen or row[\"value\"] is None or row[\"value\"] < 0:\n                bad.append(row[\"cell\"])\n            seen.add(row[\"id\"])\n        return {\"invalid_cells\": sorted(bad)}\n    current = {}\n    for row in task[\"rows\"]:\n        if row[\"id\"] not in current or row[\"revision\"] > current[row[\"id\"]][\"revision\"]:\n            current[row[\"id\"]] = row\n    rows = sorted([row for row in current.values() if row[\"value\"] is not None], key=lambda row: row[\"day\"])\n    if task[\"operation\"] == \"latest\":\n        rows = rows[-1:]\n    values = [numeric(row[\"value\"], task[\"decimal_separator\"]) * task[\"scale\"] for row in rows]\n    value = sum(values) / len(values) if task[\"operation\"] == \"mean\" else sum(values)\n    return {\"value\": value, \"cells\": [row[\"cell\"] for row in rows]}\ndef propose(source, feedback, count, generation, seed):\n    step = STEP\n    shorter = source.replace(\"WINDOW = \" + str(WINDOW), \"WINDOW = \" + str(max(2, WINDOW-step)))\n    shorter = shorter.replace(\"STEP = \" + str(STEP), \"STEP = \" + str(max(1, STEP-1)))\n    longer = source.replace(\"WINDOW = \" + str(WINDOW), \"WINDOW = \" + str(min(60, WINDOW+step)))\n    original = \"    slope = (last - first) / (last_day - first_day)\"\n    regression = \"    mean_day = sum(row[0] for row in history) / len(history)\\n    mean_value = sum(row[1] for row in history) / len(history)\\n    slope = sum((row[0]-mean_day)*(row[1]-mean_value) for row in history) / sum((row[0]-mean_day)**2 for row in history)\"\n    alternative = source.replace(\"\\n\" + original + \"\\n\", \"\\n\" + regression + \"\\n\")\n    choices = [shorter, alternative, longer]\n    return {\"sources\": choices[:count], \"instruction\": \"Improve solve and propose from development feedback. Preserve source citations, corrections and valid zeros.\"}]},"
+        },
+        "changes": {
+          "source": "--- parent.py\n+++ successor.py\n@@ -1,19 +1,15 @@\n-WINDOW = 14\n-STEP = 4\n-\n+WINDOW=14\n+STEP=4\n def numeric(value, separator=\".\"):\n     if isinstance(value, str):\n         value = value.replace(separator, \".\")\n     return float(value)\n-\n def forecast(task):\n     history = sorted(task[\"history\"])[-WINDOW:]\n     first_day, first = history[0]\n     last_day, last = history[-1]\n     slope = (last - first) / (last_day - first_day)\n-    return last + slope * task[\"horizon\"]\n-\n-def solve(task):\n+    return last + slope * task[\"horizon\"]def solve(task):\n     if task[\"kind\"] == \"forecast\":\n         return {\"value\": forecast(task)}\n     if task[\"kind\"] == \"validation\":\n@@ -33,7 +29,6 @@\n     values = [numeric(row[\"value\"], task[\"decimal_separator\"]) * task[\"scale\"] for row in rows]\n     value = sum(values) / len(values) if task[\"operation\"] == \"mean\" else sum(values)\n     return {\"value\": value, \"cells\": [row[\"cell\"] for row in rows]}\n-\n def propose(source, feedback, count, generation, seed):\n     step = STEP\n     shorter = source.replace(\"WINDOW = \" + str(WINDOW), \"WINDOW = \" + str(max(2, WINDOW-step)))\n@@ -43,4 +38,4 @@\n     regression = \"    mean_day = sum(row[0] for row in history) / len(history)\\n    mean_value = sum(row[1] for row in history) / len(history)\\n    slope = sum((row[0]-mean_day)*(row[1]-mean_value) for row in history) / sum((row[0]-mean_day)**2 for row in history)\"\n     alternative = source.replace(\"\\n\" + original + \"\\n\", \"\\n\" + regression + \"\\n\")\n     choices = [shorter, alternative, longer]\n-    return {\"sources\": choices[:count], \"instruction\": \"Improve solve and propose from development feedback. Preserve source citations, corrections and valid zeros.\"}\n+    return {\"sources\": choices[:count], \"instruction\": \"Improve solve and propose from development feedback. Preserve source citations, corrections and valid zeros.\"}]},"
+        },
+        "selection": {
+          "loss": 1.0,
+          "tasks": [
+            {
+              "task_id": "grounded_calculation",
+              "loss": 1.0
+            },
+            {
+              "task_id": "spreadsheet_validation",
+              "loss": 1.0
+            },
+            {
+              "task_id": "forecasting",
+              "loss": 1.0
+            }
+          ],
+          "error": "Invalid Python agent source",
+          "usage": {
+            "fuel_used": 0
+          }
+        },
+        "accepted": false,
+        "decision": {
+          "reason": "invalid_agent",
+          "gain": 0,
+          "regressed_tasks": []
+        }
+      },
+      {
+        "id": "821ce8b84ce63356d90b446e9a0a2e4ac87e76095d1058491871a6d5ed806c6c",
+        "parent_id": "7aa30ca87714d392350f2645afc3e16edf762bfe85b7e4ff9c566478e00736a2",
+        "arm": "frozen_proposer",
+        "generation": 1,
+        "slot": 0,
+        "genome": {
+          "source": "def numeric(value, separator=\\\".\\\"):\n    if isinstance(value, str):\n        value = value.replace(separator, \\\".\\\")\n    return float(value)\n\ndef forecast(task):\n    history = sorted(task[\\\"history\\\"])[-WINDOW:]\n    first_day, first = history[0]\n    last_day, last = history[-1]\n    slope = (last - first) / (last_day - first_day)\n    return last + slope * task[\\\"horizon\\\"]\n\ndef solve(task):\n    if task[\\\"kind\\\"] == \\\"forecast\\\":\n        return {\\\"value\\\": forecast(task)}\n    if task[\\\"kind\\\"] == \\\"validation\\\":\n        seen, bad = set(), []\n        for row in task[\\\"rows\\\"]:\n            if row[\\\"id\\\"] in seen or row[\\\"value\\\"] is None or row[\\\"value\\\"] < 0:\n                bad.append(row[\\\"cell\\\"])\n            seen.add(row[\\\"id\\\"])\n        return {\\\"invalid_cells\\\": sorted(bad)}\n    current = {}\n    for row in task[\\\"rows\\\"]:\n        if row[\\\"id\\\"] not in current or row[\\\"revision\\\"] > current[row[\\\"id\\\"]][\\\"revision\\\"]:\n            current[row[\\\"id\\\"]] = row\n    rows = sorted([row for row in current.values() if row[\\\"value\\\"] is not None], key=lambda row: row[\\\"day\\\"])\n    if task[\\\"operation\\\"] == \\\"latest\\\":\n        rows = rows[-1:]\n    values = [numeric(row[\\\"value\\\"], task[\\\"decimal_separator\\\"]) * task[\\\"scale\\\"] for row in rows]\n    value = sum(values) / len(values) if task[\\\"operation\\\"] == \\\"mean\\\" else sum(values)\n    return {\\\"value\\\": value, \\\"cells\\\": [row[\\\"cell\\\"] for row in rows]}\n\ndef propose(source, feedback, count, generation, seed):\n    import math\n    step = STEP\n    shorter = source.replace(\\\"WINDOW = \\\" + str(WINDOW), \\\"WINDOW = \\\" + str(max(2, WINDOW-step)))\n    shorter = shorter.replace(\\\"STEP = \\\" + str(STEP), \\\"STEP = \\\" + str(max(1, STEP-1)))\n    longer = source.replace(\\\"WINDOW = \\\" + str(WINDOW), \\\"WINDOW = \\\" + str(min(60, WINDOW+step)))\n    original = \\\"    slope = (last - first) / (last_day - first_day)\\\"\n    regression = \\\"    mean_day = sum(row[0] for row in history) / len(history)\\n    mean_value = sum(row[1] for row in history) / len(history)\\n    slope = sum((row[0]-mean_day)*(row[1]-mean_value) for row in history) / (sum((row[0]-mean_day)**2 for row in history) if sum((row[0]-mean_day)**2 for row in history) != 0 else 0)\\\"\n    alternative = source.replace(\\\"\\n\\\" + original + \\\"\\n\", \\\"\\n\\\" + regression + \\\"\\n\")\n    choices = [shorter, alternative, longer]\n    return {\\\"sources\\\": choices[:count], \\\"instruction\\\": \\\"Improve solve and propose from development feedback. Preserve source citations, corrections and valid zeros.\\\", \\\"feedback\\\": feedback}\n"
+        },
+        "changes": {
+          "source": "--- parent.py\n+++ successor.py\n@@ -1,46 +1,44 @@\n-WINDOW = 14\n-STEP = 4\n-\n-def numeric(value, separator=\".\"):\n+def numeric(value, separator=\\\".\\\"):\n     if isinstance(value, str):\n-        value = value.replace(separator, \".\")\n+        value = value.replace(separator, \\\".\\\")\n     return float(value)\n \n def forecast(task):\n-    history = sorted(task[\"history\"])[-WINDOW:]\n+    history = sorted(task[\\\"history\\\"])[-WINDOW:]\n     first_day, first = history[0]\n     last_day, last = history[-1]\n     slope = (last - first) / (last_day - first_day)\n-    return last + slope * task[\"horizon\"]\n+    return last + slope * task[\\\"horizon\\\"]\n \n def solve(task):\n-    if task[\"kind\"] == \"forecast\":\n-        return {\"value\": forecast(task)}\n-    if task[\"kind\"] == \"validation\":\n+    if task[\\\"kind\\\"] == \\\"forecast\\\":\n+        return {\\\"value\\\": forecast(task)}\n+    if task[\\\"kind\\\"] == \\\"validation\\\":\n         seen, bad = set(), []\n-        for row in task[\"rows\"]:\n-            if row[\"id\"] in seen or row[\"value\"] is None or row[\"value\"] < 0:\n-                bad.append(row[\"cell\"])\n-            seen.add(row[\"id\"])\n-        return {\"invalid_cells\": sorted(bad)}\n+        for row in task[\\\"rows\\\"]:\n+            if row[\\\"id\\\"] in seen or row[\\\"value\\\"] is None or row[\\\"value\\\"] < 0:\n+                bad.append(row[\\\"cell\\\"])\n+            seen.add(row[\\\"id\\\"])\n+        return {\\\"invalid_cells\\\": sorted(bad)}\n     current = {}\n-    for row in task[\"rows\"]:\n-        if row[\"id\"] not in current or row[\"revision\"] > current[row[\"id\"]][\"revision\"]:\n-            current[row[\"id\"]] = row\n-    rows = sorted([row for row in current.values() if row[\"value\"] is not None], key=lambda row: row[\"day\"])\n-    if task[\"operation\"] == \"latest\":\n+    for row in task[\\\"rows\\\"]:\n+        if row[\\\"id\\\"] not in current or row[\\\"revision\\\"] > current[row[\\\"id\\\"]][\\\"revision\\\"]:\n+            current[row[\\\"id\\\"]] = row\n+    rows = sorted([row for row in current.values() if row[\\\"value\\\"] is not None], key=lambda row: row[\\\"day\\\"])\n+    if task[\\\"operation\\\"] == \\\"latest\\\":\n         rows = rows[-1:]\n-    values = [numeric(row[\"value\"], task[\"decimal_separator\"]) * task[\"scale\"] for row in rows]\n-    value = sum(values) / len(values) if task[\"operation\"] == \"mean\" else sum(values)\n-    return {\"value\": value, \"cells\": [row[\"cell\"] for row in rows]}\n+    values = [numeric(row[\\\"value\\\"], task[\\\"decimal_separator\\\"]) * task[\\\"scale\\\"] for row in rows]\n+    value = sum(values) / len(values) if task[\\\"operation\\\"] == \\\"mean\\\" else sum(values)\n+    return {\\\"value\\\": value, \\\"cells\\\": [row[\\\"cell\\\"] for row in rows]}\n \n def propose(source, feedback, count, generation, seed):\n+    import math\n     step = STEP\n-    shorter = source.replace(\"WINDOW = \" + str(WINDOW), \"WINDOW = \" + str(max(2, WINDOW-step)))\n-    shorter = shorter.replace(\"STEP = \" + str(STEP), \"STEP = \" + str(max(1, STEP-1)))\n-    longer = source.replace(\"WINDOW = \" + str(WINDOW), \"WINDOW = \" + str(min(60, WINDOW+step)))\n-    original = \"    slope = (last - first) / (last_day - first_day)\"\n-    regression = \"    mean_day = sum(row[0] for row in history) / len(history)\\n    mean_value = sum(row[1] for row in history) / len(history)\\n    slope = sum((row[0]-mean_day)*(row[1]-mean_value) for row in history) / sum((row[0]-mean_day)**2 for row in history)\"\n-    alternative = source.replace(\"\\n\" + original + \"\\n\", \"\\n\" + regression + \"\\n\")\n+    shorter = source.replace(\\\"WINDOW = \\\" + str(WINDOW), \\\"WINDOW = \\\" + str(max(2, WINDOW-step)))\n+    shorter = shorter.replace(\\\"STEP = \\\" + str(STEP), \\\"STEP = \\\" + str(max(1, STEP-1)))\n+    longer = source.replace(\\\"WINDOW = \\\" + str(WINDOW), \\\"WINDOW = \\\" + str(min(60, WINDOW+step)))\n+    original = \\\"    slope = (last - first) / (last_day - first_day)\\\"\n+    regression = \\\"    mean_day = sum(row[0] for row in history) / len(history)\\n    mean_value = sum(row[1] for row in history) / len(history)\\n    slope = sum((row[0]-mean_day)*(row[1]-mean_value) for row in history) / (sum((row[0]-mean_day)**2 for row in history) if sum((row[0]-mean_day)**2 for row in history) != 0 else 0)\\\"\n+    alternative = source.replace(\\\"\\n\\\" + original + \\\"\\n\", \\\"\\n\\\" + regression + \\\"\\n\")\n     choices = [shorter, alternative, longer]\n-    return {\"sources\": choices[:count], \"instruction\": \"Improve solve and propose from development feedback. Preserve source citations, corrections and valid zeros.\"}\n+    return {\\\"sources\\\": choices[:count], \\\"instruction\\\": \\\"Improve solve and propose from development feedback. Preserve source citations, corrections and valid zeros.\\\", \\\"feedback\\\": feedback}\n"
+        },
+        "selection": {
+          "loss": 1.0,
+          "tasks": [
+            {
+              "task_id": "grounded_calculation",
+              "loss": 1.0
+            },
+            {
+              "task_id": "spreadsheet_validation",
+              "loss": 1.0
+            },
+            {
+              "task_id": "forecasting",
+              "loss": 1.0
+            }
+          ],
+          "error": "Invalid Python agent source",
+          "usage": {
+            "fuel_used": 0
+          }
+        },
+        "accepted": false,
+        "decision": {
+          "reason": "invalid_agent",
+          "gain": 0,
+          "regressed_tasks": []
+        }
+      },
+      {
+        "id": "b23b75129d44012973a80fa725a5fa6bdd0b62568388d0189d5919b182b22761",
+        "parent_id": "7aa30ca87714d392350f2645afc3e16edf762bfe85b7e4ff9c566478e00736a2",
+        "arm": "frozen_proposer",
+        "generation": 1,
+        "slot": 1,
+        "genome": {
+          "source": "def numeric(value, separator=\\\".\\\"):\n    if isinstance(value, str):\n        value = value.replace(separator, \\\".\\\")\n    return float(value)\n\ndef forecast(task):\n    history = sorted(task[\\\"history\\\"])[-WINDOW:]\n    first_day, first = history[0] if len(history) > 0 else None\n    last_day, last = history[-1] if len(history) > 0 else None\n    if first_day is None or last_day is None:\n        return last + slope * task[\\\"horizon\\\"]\n    slope = (last - first) / (last_day - first_day)\n    return last + slope * task[\\\"horizon\\\"]\n\ndef solve(task):\n    if task[\\\"kind\\\"] == \\\"forecast\\\":\n        return {\\\"value\\\": forecast(task)}\n    if task[\\\"kind\\\"] == \\\"validation\\\":\n        seen, bad = set(), []\n        for row in task[\\\"rows\\\"]:\n            cell_id = row[\\\"id\\\"]\n            value = row.get(\\\"value\\\")\n            if cell_id in seen or value is None or (isinstance(value, str) and not numeric(str(value), separator=task.get(\\\"decimal_separator\", \\\".\\\"))).isdigit():\n                bad.append(row[\\\"cell\\\"])\n            seen.add(cell_id)\n        return {\\\"invalid_cells\\\": sorted(bad)}\n    current = {}\n    for row in task[\\\"rows\\\"]:\n        cell_id = row[\\\"id\\\"]\n        rev = row.get(\\\"revision\\\")\n        if cell_id not in current or (rev is not None and rev > current[cell_id].get(\\\"revision\\\", 0)):\n            current[cell_id] = row\n    rows = sorted([row for row in current.values() if row.get(\\\"value\\\") is not None], key=lambda row: row[\\\"day\\\"])\n    if task[\\\"operation\\\"] == \\\"latest\\\":\n        rows = rows[-1:] if len(rows) > 0 else []\n    values = [numeric(row[\\\"value\\\"], separator=task.get(\\\"decimal_separator\", \\\".\\\")) * task.get(\\\"scale\", 1) for row in rows]\n    value = sum(values) / len(values) if task[\\\"operation\\\"] == \\\"mean\\\" else sum(values)\n    return {\\\"value\\\": value, \\\"cells\\\": [row[\\\"cell\\\"] for row in rows]}\n\ndef propose(source, feedback, count, generation, seed):\n    import math\n    step = STEP\n    shorter = source.replace(\\\"WINDOW = \\\" + str(WINDOW), \\\"WINDOW = \\\" + str(max(2, WINDOW-step)))\n    shorter = shorter.replace(\\\"STEP = \\\" + str(STEP), \\\"STEP = \\\" + str(max(1, STEP-1)))\n    longer = source.replace(\\\"WINDOW = \\\" + str(WINDOW), \\\"WINDOW = \\\" + str(min(60, WINDOW+step)))\n    original = \\\"    slope = (last - first) / (last_day - first_day)\\\"\n    regression = \\\"    mean_day = sum(row[0] for row in history) / len(history) if history else 0\\n    mean_value = sum(row[1] for row in history) / len(history) if history else 0\\n    denominator = sum((row[0]-mean_day)**2 for row in history) if history else 1\\n    slope = sum((row[0]-mean_day)*(row[1]-mean_value) for row in history) / denominator\\\"\n    alternative = source.replace(\\\"\\n\\\" + original + \\\"\\n\", \\\"\\n\\\" + regression + \\\"\\n\")\n    choices = [shorter, alternative, longer]\n    return {\\\"sources\\\": choices[:count], \\\"instruction\\\": \\\"Improve solve and propose from development feedback. Preserve source citations, corrections and valid zeros.\\\", \\\"feedback\\\": feedback, \\\"seed\\\": seed}"
+        },
+        "changes": {
+          "source": "--- parent.py\n+++ successor.py\n@@ -1,46 +1,50 @@\n-WINDOW = 14\n-STEP = 4\n-\n-def numeric(value, separator=\".\"):\n+def numeric(value, separator=\\\".\\\"):\n     if isinstance(value, str):\n-        value = value.replace(separator, \".\")\n+        value = value.replace(separator, \\\".\\\")\n     return float(value)\n \n def forecast(task):\n-    history = sorted(task[\"history\"])[-WINDOW:]\n-    first_day, first = history[0]\n-    last_day, last = history[-1]\n+    history = sorted(task[\\\"history\\\"])[-WINDOW:]\n+    first_day, first = history[0] if len(history) > 0 else None\n+    last_day, last = history[-1] if len(history) > 0 else None\n+    if first_day is None or last_day is None:\n+        return last + slope * task[\\\"horizon\\\"]\n     slope = (last - first) / (last_day - first_day)\n-    return last + slope * task[\"horizon\"]\n+    return last + slope * task[\\\"horizon\\\"]\n \n def solve(task):\n-    if task[\"kind\"] == \"forecast\":\n-        return {\"value\": forecast(task)}\n-    if task[\"kind\"] == \"validation\":\n+    if task[\\\"kind\\\"] == \\\"forecast\\\":\n+        return {\\\"value\\\": forecast(task)}\n+    if task[\\\"kind\\\"] == \\\"validation\\\":\n         seen, bad = set(), []\n-        for row in task[\"rows\"]:\n-            if row[\"id\"] in seen or row[\"value\"] is None or row[\"value\"] < 0:\n-                bad.append(row[\"cell\"])\n-            seen.add(row[\"id\"])\n-        return {\"invalid_cells\": sorted(bad)}\n+        for row in task[\\\"rows\\\"]:\n+            cell_id = row[\\\"id\\\"]\n+            value = row.get(\\\"value\\\")\n+            if cell_id in seen or value is None or (isinstance(value, str) and not numeric(str(value), separator=task.get(\\\"decimal_separator\", \\\".\\\"))).isdigit():\n+                bad.append(row[\\\"cell\\\"])\n+            seen.add(cell_id)\n+        return {\\\"invalid_cells\\\": sorted(bad)}\n     current = {}\n-    for row in task[\"rows\"]:\n-        if row[\"id\"] not in current or row[\"revision\"] > current[row[\"id\"]][\"revision\"]:\n-            current[row[\"id\"]] = row\n-    rows = sorted([row for row in current.values() if row[\"value\"] is not None], key=lambda row: row[\"day\"])\n-    if task[\"operation\"] == \"latest\":\n-        rows = rows[-1:]\n-    values = [numeric(row[\"value\"], task[\"decimal_separator\"]) * task[\"scale\"] for row in rows]\n-    value = sum(values) / len(values) if task[\"operation\"] == \"mean\" else sum(values)\n-    return {\"value\": value, \"cells\": [row[\"cell\"] for row in rows]}\n+    for row in task[\\\"rows\\\"]:\n+        cell_id = row[\\\"id\\\"]\n+        rev = row.get(\\\"revision\\\")\n+        if cell_id not in current or (rev is not None and rev > current[cell_id].get(\\\"revision\\\", 0)):\n+            current[cell_id] = row\n+    rows = sorted([row for row in current.values() if row.get(\\\"value\\\") is not None], key=lambda row: row[\\\"day\\\"])\n+    if task[\\\"operation\\\"] == \\\"latest\\\":\n+        rows = rows[-1:] if len(rows) > 0 else []\n+    values = [numeric(row[\\\"value\\\"], separator=task.get(\\\"decimal_separator\", \\\".\\\")) * task.get(\\\"scale\", 1) for row in rows]\n+    value = sum(values) / len(values) if task[\\\"operation\\\"] == \\\"mean\\\" else sum(values)\n+    return {\\\"value\\\": value, \\\"cells\\\": [row[\\\"cell\\\"] for row in rows]}\n \n def propose(source, feedback, count, generation, seed):\n+    import math\n     step = STEP\n-    shorter = source.replace(\"WINDOW = \" + str(WINDOW), \"WINDOW = \" + str(max(2, WINDOW-step)))\n-    shorter = shorter.replace(\"STEP = \" + str(STEP), \"STEP = \" + str(max(1, STEP-1)))\n-    longer = source.replace(\"WINDOW = \" + str(WINDOW), \"WINDOW = \" + str(min(60, WINDOW+step)))\n-    original = \"    slope = (last - first) / (last_day - first_day)\"\n-    regression = \"    mean_day = sum(row[0] for row in history) / len(history)\\n    mean_value = sum(row[1] for row in history) / len(history)\\n    slope = sum((row[0]-mean_day)*(row[1]-mean_value) for row in history) / sum((row[0]-mean_day)**2 for row in history)\"\n-    alternative = source.replace(\"\\n\" + original + \"\\n\", \"\\n\" + regression + \"\\n\")\n+    shorter = source.replace(\\\"WINDOW = \\\" + str(WINDOW), \\\"WINDOW = \\\" + str(max(2, WINDOW-step)))\n+    shorter = shorter.replace(\\\"STEP = \\\" + str(STEP), \\\"STEP = \\\" + str(max(1, STEP-1)))\n+    longer = source.replace(\\\"WINDOW = \\\" + str(WINDOW), \\\"WINDOW = \\\" + str(min(60, WINDOW+step)))\n+    original = \\\"    slope = (last - first) / (last_day - first_day)\\\"\n+    regression = \\\"    mean_day = sum(row[0] for row in history) / len(history) if history else 0\\n    mean_value = sum(row[1] for row in history) / len(history) if history else 0\\n    denominator = sum((row[0]-mean_day)**2 for row in history) if history else 1\\n    slope = sum((row[0]-mean_day)*(row[1]-mean_value) for row in history) / denominator\\\"\n+    alternative = source.replace(\\\"\\n\\\" + original + \\\"\\n\", \\\"\\n\\\" + regression + \\\"\\n\")\n     choices = [shorter, alternative, longer]\n-    return {\"sources\": choices[:count], \"instruction\": \"Improve solve and propose from development feedback. Preserve source citations, corrections and valid zeros.\"}\n+    return {\\\"sources\\\": choices[:count], \\\"instruction\\\": \\\"Improve solve and propose from development feedback. Preserve source citations, corrections and valid zeros.\\\", \\\"feedback\\\": feedback, \\\"seed\\\": seed}"
+        },
+        "selection": {
+          "loss": 1.0,
+          "tasks": [
+            {
+              "task_id": "grounded_calculation",
+              "loss": 1.0
+            },
+            {
+              "task_id": "spreadsheet_validation",
+              "loss": 1.0
+            },
+            {
+              "task_id": "forecasting",
+              "loss": 1.0
+            }
+          ],
+          "error": "Invalid Python agent source",
+          "usage": {
+            "fuel_used": 0
+          }
+        },
+        "accepted": false,
+        "decision": {
+          "reason": "invalid_agent",
+          "gain": 0,
+          "regressed_tasks": []
+        }
+      },
+      {
+        "id": "3f1fcb194ab2f035b43be6261bb0c3388295043fbeed9b10b4e09276c87823b7",
+        "parent_id": "7aa30ca87714d392350f2645afc3e16edf762bfe85b7e4ff9c566478e00736a2",
+        "arm": "random_search",
+        "generation": 1,
+        "slot": 0,
+        "genome": {
+          "source": "WINDOW = 13\nSTEP = 2\n\ndef numeric(value, separator=\".\"):\n    if isinstance(value, str):\n        value = value.replace(separator, \".\")\n    return float(value)\n\ndef forecast(task):\n    history = sorted(task[\"history\"])[-WINDOW:]\n    first_day, first = history[0]\n    last_day, last = history[-1]\n    slope = (last - first) / (last_day - first_day)\n    return last + slope * task[\"horizon\"]\n\ndef solve(task):\n    if task[\"kind\"] == \"forecast\":\n        return {\"value\": forecast(task)}\n    if task[\"kind\"] == \"validation\":\n        seen, bad = set(), []\n        for row in task[\"rows\"]:\n            if row[\"id\"] in seen or row[\"value\"] is None or row[\"value\"] < 0:\n                bad.append(row[\"cell\"])\n            seen.add(row[\"id\"])\n        return {\"invalid_cells\": sorted(bad)}\n    current = {}\n    for row in task[\"rows\"]:\n        if row[\"id\"] not in current or row[\"revision\"] > current[row[\"id\"]][\"revision\"]:\n            current[row[\"id\"]] = row\n    rows = sorted([row for row in current.values() if row[\"value\"] is not None], key=lambda row: row[\"day\"])\n    if task[\"operation\"] == \"latest\":\n        rows = rows[-1:]\n    values = [numeric(row[\"value\"], task[\"decimal_separator\"]) * task[\"scale\"] for row in rows]\n    value = sum(values) / len(values) if task[\"operation\"] == \"mean\" else sum(values)\n    return {\"value\": value, \"cells\": [row[\"cell\"] for row in rows]}\n\ndef propose(source, feedback, count, generation, seed):\n    step = STEP\n    shorter = source.replace(\"WINDOW = \" + str(WINDOW), \"WINDOW = \" + str(max(2, WINDOW-step)))\n    shorter = shorter.replace(\"STEP = \" + str(STEP), \"STEP = \" + str(max(1, STEP-1)))\n    longer = source.replace(\"WINDOW = \" + str(WINDOW), \"WINDOW = \" + str(min(60, WINDOW+step)))\n    original = \"    slope = (last - first) / (last_day - first_day)\"\n    regression = \"    mean_day = sum(row[0] for row in history) / len(history)\\n    mean_value = sum(row[1] for row in history) / len(history)\\n    slope = sum((row[0]-mean_day)*(row[1]-mean_value) for row in history) / sum((row[0]-mean_day)**2 for row in history)\"\n    alternative = source.replace(\"\\n\" + original + \"\\n\", \"\\n\" + regression + \"\\n\")\n    choices = [shorter, alternative, longer]\n    return {\"sources\": choices[:count], \"instruction\": \"Improve solve and propose from development feedback. Preserve source citations, corrections and valid zeros.\"}\n"
+        },
+        "changes": {
+          "source": "--- parent.py\n+++ successor.py\n@@ -1,5 +1,5 @@\n-WINDOW = 14\n-STEP = 4\n+WINDOW = 13\n+STEP = 2\n \n def numeric(value, separator=\".\"):\n     if isinstance(value, str):\n"
+        },
+        "selection": {
+          "loss": 0.0014526258147041077,
+          "tasks": [
+            {
+              "task_id": "grounded_calculation",
+              "loss": 0.0
+            },
+            {
+              "task_id": "spreadsheet_validation",
+              "loss": 0.0
+            },
+            {
+              "task_id": "forecasting",
+              "loss": 0.004357877444112323
+            }
+          ],
+          "task_count": 12,
+          "case_losses": [
+            {
+              "id": "cc8f62ecfecdcc37",
+              "family": "grounded_calculation",
+              "loss": 0.0
+            },
+            {
+              "id": "c9ea3a8f613248f0",
+              "family": "grounded_calculation",
+              "loss": 0.0
+            },
+            {
+              "id": "cc4364c14a6148b7",
+              "family": "grounded_calculation",
+              "loss": 0.0
+            },
+            {
+              "id": "55ce75b61b5b22ae",
+              "family": "spreadsheet_validation",
+              "loss": 0.0
+            },
+            {
+              "id": "1817b9f2167129bd",
+              "family": "spreadsheet_validation",
+              "loss": 0.0
+            },
+            {
+              "id": "046163d6a912be38",
+              "family": "spreadsheet_validation",
+              "loss": 0.0
+            },
+            {
+              "id": "6f14e0f95946520e",
+              "family": "forecasting",
+              "loss": 0.0
+            },
+            {
+              "id": "c32615f1e6c7c9fc",
+              "family": "forecasting",
+              "loss": 0.02129755092679479
+            },
+            {
+              "id": "14dcc319c76e0858",
+              "family": "forecasting",
+              "loss": 0.0012964718082840367
+            },
+            {
+              "id": "9346d586ca02f4ab",
+              "family": "forecasting",
+              "loss": 0.0
+            },
+            {
+              "id": "df30890f9cca811b",
+              "family": "forecasting",
+              "loss": 0.0035532419295949236
+            },
+            {
+              "id": "99f48e3743f5bf86",
+              "family": "forecasting",
+              "loss": 1.8661899160860749e-16
+            }
+          ],
+          "error": "",
+          "usage": {
+            "fuel_used": 36534953,
+            "elapsed_seconds": 0.10837304200140352
+          }
+        },
+        "accepted": true,
+        "decision": {
+          "gain": 0.00013869048405680908,
+          "regressed_tasks": [],
+          "reason": "selection_gain"
+        }
+      },
+      {
+        "id": "f2801cba475381f331c695e0e440091dddcf957b3ef93b49d7491bf4df16f4a8",
+        "parent_id": "7aa30ca87714d392350f2645afc3e16edf762bfe85b7e4ff9c566478e00736a2",
+        "arm": "random_search",
+        "generation": 1,
+        "slot": 1,
+        "genome": {
+          "source": "WINDOW = 44\nSTEP = 8\n\ndef numeric(value, separator=\".\"):\n    if isinstance(value, str):\n        value = value.replace(separator, \".\")\n    return float(value)\n\ndef forecast(task):\n    history = sorted(task[\"history\"])[-WINDOW:]\n    first_day, first = history[0]\n    last_day, last = history[-1]\n    slope = (last - first) / (last_day - first_day)\n    return last + slope * task[\"horizon\"]\n\ndef solve(task):\n    if task[\"kind\"] == \"forecast\":\n        return {\"value\": forecast(task)}\n    if task[\"kind\"] == \"validation\":\n        seen, bad = set(), []\n        for row in task[\"rows\"]:\n            if row[\"id\"] in seen or row[\"value\"] is None or row[\"value\"] < 0:\n                bad.append(row[\"cell\"])\n            seen.add(row[\"id\"])\n        return {\"invalid_cells\": sorted(bad)}\n    current = {}\n    for row in task[\"rows\"]:\n        if row[\"id\"] not in current or row[\"revision\"] > current[row[\"id\"]][\"revision\"]:\n            current[row[\"id\"]] = row\n    rows = sorted([row for row in current.values() if row[\"value\"] is not None], key=lambda row: row[\"day\"])\n    if task[\"operation\"] == \"latest\":\n        rows = rows[-1:]\n    values = [numeric(row[\"value\"], task[\"decimal_separator\"]) * task[\"scale\"] for row in rows]\n    value = sum(values) / len(values) if task[\"operation\"] == \"mean\" else sum(values)\n    return {\"value\": value, \"cells\": [row[\"cell\"] for row in rows]}\n\ndef propose(source, feedback, count, generation, seed):\n    step = STEP\n    shorter = source.replace(\"WINDOW = \" + str(WINDOW), \"WINDOW = \" + str(max(2, WINDOW-step)))\n    shorter = shorter.replace(\"STEP = \" + str(STEP), \"STEP = \" + str(max(1, STEP-1)))\n    longer = source.replace(\"WINDOW = \" + str(WINDOW), \"WINDOW = \" + str(min(60, WINDOW+step)))\n    original = \"    slope = (last - first) / (last_day - first_day)\"\n    regression = \"    mean_day = sum(row[0] for row in history) / len(history)\\n    mean_value = sum(row[1] for row in history) / len(history)\\n    slope = sum((row[0]-mean_day)*(row[1]-mean_value) for row in history) / sum((row[0]-mean_day)**2 for row in history)\"\n    alternative = source.replace(\"\\n\" + original + \"\\n\", \"\\n\" + regression + \"\\n\")\n    choices = [shorter, alternative, longer]\n    return {\"sources\": choices[:count], \"instruction\": \"Improve solve and propose from development feedback. Preserve source citations, corrections and valid zeros.\"}\n"
+        },
+        "changes": {
+          "source": "--- parent.py\n+++ successor.py\n@@ -1,5 +1,5 @@\n-WINDOW = 14\n-STEP = 4\n+WINDOW = 44\n+STEP = 8\n \n def numeric(value, separator=\".\"):\n     if isinstance(value, str):\n"
+        },
+        "selection": {
+          "loss": 0.0034736318280860303,
+          "tasks": [
+            {
+              "task_id": "grounded_calculation",
+              "loss": 0.0
+            },
+            {
+              "task_id": "spreadsheet_validation",
+              "loss": 0.0
+            },
+            {
+              "task_id": "forecasting",
+              "loss": 0.010420895484258091
+            }
+          ],
+          "task_count": 12,
+          "case_losses": [
+            {
+              "id": "cc8f62ecfecdcc37",
+              "family": "grounded_calculation",
+              "loss": 0.0
+            },
+            {
+              "id": "c9ea3a8f613248f0",
+              "family": "grounded_calculation",
+              "loss": 0.0
+            },
+            {
+              "id": "cc4364c14a6148b7",
+              "family": "grounded_calculation",
+              "loss": 0.0
+            },
+            {
+              "id": "55ce75b61b5b22ae",
+              "family": "spreadsheet_validation",
+              "loss": 0.0
+            },
+            {
+              "id": "1817b9f2167129bd",
+              "family": "spreadsheet_validation",
+              "loss": 0.0
+            },
+            {
+              "id": "046163d6a912be38",
+              "family": "spreadsheet_validation",
+              "loss": 0.0
+            },
+            {
+              "id": "6f14e0f95946520e",
+              "family": "forecasting",
+              "loss": 0.0
+            },
+            {
+              "id": "c32615f1e6c7c9fc",
+              "family": "forecasting",
+              "loss": 0.056046186649459394
+            },
+            {
+              "id": "14dcc319c76e0858",
+              "family": "forecasting",
+              "loss": 0.005682000925535486
+            },
+            {
+              "id": "9346d586ca02f4ab",
+              "family": "forecasting",
+              "loss": 0.0
+            },
+            {
+              "id": "df30890f9cca811b",
+              "family": "forecasting",
+              "loss": 0.0007971853305534795
+            },
+            {
+              "id": "99f48e3743f5bf86",
+              "family": "forecasting",
+              "loss": 1.8661899160860749e-16
+            }
+          ],
+          "error": "",
+          "usage": {
+            "fuel_used": 36534628,
+            "elapsed_seconds": 0.11638233299890999
+          }
+        },
+        "accepted": false,
+        "decision": {
+          "gain": -0.002021006013381923,
+          "regressed_tasks": [
+            "forecasting"
+          ],
+          "reason": "protected_regression"
+        }
+      }
+    ],
+    "trajectory": [
+      {
+        "generation": 0,
+        "arm": "recursive",
+        "champion_id": "7aa30ca87714d392350f2645afc3e16edf762bfe85b7e4ff9c566478e00736a2",
+        "selection_loss": 0.0015913162987609168,
+        "candidate_slots": 2,
+        "policy_evaluations": 24,
+        "proposal_calls": 1,
+        "fuel_used": 74034116
+      },
+      {
+        "generation": 0,
+        "arm": "frozen_proposer",
+        "champion_id": "7aa30ca87714d392350f2645afc3e16edf762bfe85b7e4ff9c566478e00736a2",
+        "selection_loss": 0.0015913162987609168,
+        "candidate_slots": 2,
+        "policy_evaluations": 24,
+        "proposal_calls": 1,
+        "fuel_used": 74035367
+      },
+      {
+        "generation": 0,
+        "arm": "random_search",
+        "champion_id": "7aa30ca87714d392350f2645afc3e16edf762bfe85b7e4ff9c566478e00736a2",
+        "selection_loss": 0.0015913162987609168,
+        "candidate_slots": 2,
+        "policy_evaluations": 24,
+        "proposal_calls": 0,
+        "fuel_used": 110570942
+      },
+      {
+        "generation": 1,
+        "arm": "recursive",
+        "champion_id": "7aa30ca87714d392350f2645afc3e16edf762bfe85b7e4ff9c566478e00736a2",
+        "selection_loss": 0.0015913162987609168,
+        "candidate_slots": 4,
+        "policy_evaluations": 48,
+        "proposal_calls": 2,
+        "fuel_used": 211525353
+      },
+      {
+        "generation": 1,
+        "arm": "frozen_proposer",
+        "champion_id": "7aa30ca87714d392350f2645afc3e16edf762bfe85b7e4ff9c566478e00736a2",
+        "selection_loss": 0.0015913162987609168,
+        "candidate_slots": 4,
+        "policy_evaluations": 48,
+        "proposal_calls": 2,
+        "fuel_used": 111526604
+      },
+      {
+        "generation": 1,
+        "arm": "random_search",
+        "champion_id": "3f1fcb194ab2f035b43be6261bb0c3388295043fbeed9b10b4e09276c87823b7",
+        "selection_loss": 0.0014526258147041077,
+        "candidate_slots": 4,
+        "policy_evaluations": 48,
+        "proposal_calls": 0,
+        "fuel_used": 221131760
+      }
+    ],
+    "final_test": {
+      "seed": {
+        "loss": 0.0029084541557949507,
+        "tasks": [
+          {
+            "task_id": "grounded_calculation",
+            "loss": 0.0
+          },
+          {
+            "task_id": "spreadsheet_validation",
+            "loss": 0.0
+          },
+          {
+            "task_id": "forecasting",
+            "loss": 0.008725362467384852
+          }
+        ],
+        "task_count": 12,
+        "case_losses": [
+          {
+            "id": "6f8317dfd768c704",
+            "family": "grounded_calculation",
+            "loss": 0.0
+          },
+          {
+            "id": "87058614f50bff65",
+            "family": "grounded_calculation",
+            "loss": 0.0
+          },
+          {
+            "id": "2d897fdf0c16b7ee",
+            "family": "grounded_calculation",
+            "loss": 0.0
+          },
+          {
+            "id": "7902cdae6ab3da5c",
+            "family": "spreadsheet_validation",
+            "loss": 0.0
+          },
+          {
+            "id": "97eece7b1369112f",
+            "family": "spreadsheet_validation",
+            "loss": 0.0
+          },
+          {
+            "id": "8adae8404a5a5400",
+            "family": "spreadsheet_validation",
+            "loss": 0.0
+          },
+          {
+            "id": "88ee59e2d1a8ee03",
+            "family": "forecasting",
+            "loss": 0.0
+          },
+          {
+            "id": "a5439dc9c81e701c",
+            "family": "forecasting",
+            "loss": 0.051919039671210226
+          },
+          {
+            "id": "0ebde0440cdfb6a3",
+            "family": "forecasting",
+            "loss": 0.00030280856310401123
+          },
+          {
+            "id": "c3dcc54651b4a4ee",
+            "family": "forecasting",
+            "loss": 0.0
+          },
+          {
+            "id": "651351211d1fbc14",
+            "family": "forecasting",
+            "loss": 0.00013032656999487066
+          },
+          {
+            "id": "921fdcaf115fce75",
+            "family": "forecasting",
+            "loss": 0.0
+          }
+        ],
+        "error": "",
+        "usage": {
+          "fuel_used": 25867936,
+          "elapsed_seconds": 0.12069258299925423
+        }
+      },
+      "recursive": {
+        "loss": 0.0029084541557949507,
+        "tasks": [
+          {
+            "task_id": "grounded_calculation",
+            "loss": 0.0
+          },
+          {
+            "task_id": "spreadsheet_validation",
+            "loss": 0.0
+          },
+          {
+            "task_id": "forecasting",
+            "loss": 0.008725362467384852
+          }
+        ],
+        "task_count": 12,
+        "case_losses": [
+          {
+            "id": "6f8317dfd768c704",
+            "family": "grounded_calculation",
+            "loss": 0.0
+          },
+          {
+            "id": "87058614f50bff65",
+            "family": "grounded_calculation",
+            "loss": 0.0
+          },
+          {
+            "id": "2d897fdf0c16b7ee",
+            "family": "grounded_calculation",
+            "loss": 0.0
+          },
+          {
+            "id": "7902cdae6ab3da5c",
+            "family": "spreadsheet_validation",
+            "loss": 0.0
+          },
+          {
+            "id": "97eece7b1369112f",
+            "family": "spreadsheet_validation",
+            "loss": 0.0
+          },
+          {
+            "id": "8adae8404a5a5400",
+            "family": "spreadsheet_validation",
+            "loss": 0.0
+          },
+          {
+            "id": "88ee59e2d1a8ee03",
+            "family": "forecasting",
+            "loss": 0.0
+          },
+          {
+            "id": "a5439dc9c81e701c",
+            "family": "forecasting",
+            "loss": 0.051919039671210226
+          },
+          {
+            "id": "0ebde0440cdfb6a3",
+            "family": "forecasting",
+            "loss": 0.00030280856310401123
+          },
+          {
+            "id": "c3dcc54651b4a4ee",
+            "family": "forecasting",
+            "loss": 0.0
+          },
+          {
+            "id": "651351211d1fbc14",
+            "family": "forecasting",
+            "loss": 0.00013032656999487066
+          },
+          {
+            "id": "921fdcaf115fce75",
+            "family": "forecasting",
+            "loss": 0.0
+          }
+        ],
+        "error": "",
+        "usage": {
+          "fuel_used": 25867936,
+          "elapsed_seconds": 0.13170645799982594
+        }
+      },
+      "frozen_proposer": {
+        "loss": 0.0029084541557949507,
+        "tasks": [
+          {
+            "task_id": "grounded_calculation",
+            "loss": 0.0
+          },
+          {
+            "task_id": "spreadsheet_validation",
+            "loss": 0.0
+          },
+          {
+            "task_id": "forecasting",
+            "loss": 0.008725362467384852
+          }
+        ],
+        "task_count": 12,
+        "case_losses": [
+          {
+            "id": "6f8317dfd768c704",
+            "family": "grounded_calculation",
+            "loss": 0.0
+          },
+          {
+            "id": "87058614f50bff65",
+            "family": "grounded_calculation",
+            "loss": 0.0
+          },
+          {
+            "id": "2d897fdf0c16b7ee",
+            "family": "grounded_calculation",
+            "loss": 0.0
+          },
+          {
+            "id": "7902cdae6ab3da5c",
+            "family": "spreadsheet_validation",
+            "loss": 0.0
+          },
+          {
+            "id": "97eece7b1369112f",
+            "family": "spreadsheet_validation",
+            "loss": 0.0
+          },
+          {
+            "id": "8adae8404a5a5400",
+            "family": "spreadsheet_validation",
+            "loss": 0.0
+          },
+          {
+            "id": "88ee59e2d1a8ee03",
+            "family": "forecasting",
+            "loss": 0.0
+          },
+          {
+            "id": "a5439dc9c81e701c",
+            "family": "forecasting",
+            "loss": 0.051919039671210226
+          },
+          {
+            "id": "0ebde0440cdfb6a3",
+            "family": "forecasting",
+            "loss": 0.00030280856310401123
+          },
+          {
+            "id": "c3dcc54651b4a4ee",
+            "family": "forecasting",
+            "loss": 0.0
+          },
+          {
+            "id": "651351211d1fbc14",
+            "family": "forecasting",
+            "loss": 0.00013032656999487066
+          },
+          {
+            "id": "921fdcaf115fce75",
+            "family": "forecasting",
+            "loss": 0.0
+          }
+        ],
+        "error": "",
+        "usage": {
+          "fuel_used": 25867936,
+          "elapsed_seconds": 0.14302208299886843
+        }
+      },
+      "random_search": {
+        "loss": 0.002810471965988382,
+        "tasks": [
+          {
+            "task_id": "grounded_calculation",
+            "loss": 0.0
+          },
+          {
+            "task_id": "spreadsheet_validation",
+            "loss": 0.0
+          },
+          {
+            "task_id": "forecasting",
+            "loss": 0.008431415897965146
+          }
+        ],
+        "task_count": 12,
+        "case_losses": [
+          {
+            "id": "6f8317dfd768c704",
+            "family": "grounded_calculation",
+            "loss": 0.0
+          },
+          {
+            "id": "87058614f50bff65",
+            "family": "grounded_calculation",
+            "loss": 0.0
+          },
+          {
+            "id": "2d897fdf0c16b7ee",
+            "family": "grounded_calculation",
+            "loss": 0.0
+          },
+          {
+            "id": "7902cdae6ab3da5c",
+            "family": "spreadsheet_validation",
+            "loss": 0.0
+          },
+          {
+            "id": "97eece7b1369112f",
+            "family": "spreadsheet_validation",
+            "loss": 0.0
+          },
+          {
+            "id": "8adae8404a5a5400",
+            "family": "spreadsheet_validation",
+            "loss": 0.0
+          },
+          {
+            "id": "88ee59e2d1a8ee03",
+            "family": "forecasting",
+            "loss": 0.0
+          },
+          {
+            "id": "a5439dc9c81e701c",
+            "family": "forecasting",
+            "loss": 0.0499961122759801
+          },
+          {
+            "id": "0ebde0440cdfb6a3",
+            "family": "forecasting",
+            "loss": 0.0002810450540176305
+          },
+          {
+            "id": "c3dcc54651b4a4ee",
+            "family": "forecasting",
+            "loss": 0.0
+          },
+          {
+            "id": "651351211d1fbc14",
+            "family": "forecasting",
+            "loss": 0.0003113380577931481
+          },
+          {
+            "id": "921fdcaf115fce75",
+            "family": "forecasting",
+            "loss": 0.0
+          }
+        ],
+        "error": "",
+        "usage": {
+          "fuel_used": 25860943,
+          "elapsed_seconds": 0.15812462500070978
+        }
+      }
+    },
+    "final_gate": {
+      "gain": 0.0,
+      "regressed_tasks": [],
+      "reason": "insufficient_gain"
+    },
+    "beats_seed": false,
+    "beats_controls": false,
+    "fresh_holdout": true,
+    "recursion_advantage_observed": false,
+    "automatic_operational_promotion": false,
+    "promotion": "research_agent_only",
+    "provider_usage": [
+      {
+        "kind": "rsi_provider_reservation",
+        "call_id": "2984d168-69f3-45f3-bb91-fc009f0746c0",
+        "reserved_tokens": 4937,
+        "input_estimate": "characters_over_four",
+        "provider": "ollama",
+        "arm": "recursive",
+        "generation": 0
+      },
+      {
+        "kind": "rsi_provider_usage",
+        "call_id": "2984d168-69f3-45f3-bb91-fc009f0746c0",
+        "model": "teramina-4b-tuned:7be19198ee1da8ac",
+        "provider": "ollama",
+        "input_tokens": 971,
+        "output_tokens": 763,
+        "attempts": [
+          {
+            "endpoint": "/api/chat",
+            "format": "json_schema",
+            "reasoning_chars": 0,
+            "content_chars": 2590,
+            "content_head": "{   \"sources\": [     \"WINDOW = 3\\nSTEP = 1\\n\\ndef numeric(value, separator=\\\".\\\"):\\n    if isinstance(value, str):\\n        value = value.replace(separator, \\\".\\\")\\n    return float(value)\\n\\ndef forecast(task):\\n    history = sorted(task[\\\"history\\\"])[-WINDOW:]\\n    if not history:\\n        return 0.0\\n    first_day, first = history[0]\\n    last_day, last = history[-1]\\n    slope = (last - first)",
+            "proposal_attempt": 1
+          }
+        ],
+        "content_chars": 2590,
+        "arm": "recursive",
+        "generation": 0
+      },
+      {
+        "kind": "rsi_provider_reservation",
+        "call_id": "969bcaa7-79ae-4e80-90cf-be337c1e3014",
+        "reserved_tokens": 4937,
+        "input_estimate": "characters_over_four",
+        "provider": "ollama",
+        "arm": "frozen_proposer",
+        "generation": 0
+      },
+      {
+        "kind": "rsi_provider_usage",
+        "call_id": "969bcaa7-79ae-4e80-90cf-be337c1e3014",
+        "model": "teramina-4b-tuned:7be19198ee1da8ac",
+        "provider": "ollama",
+        "input_tokens": 971,
+        "output_tokens": 1476,
+        "attempts": [
+          {
+            "endpoint": "/api/chat",
+            "format": "json_schema",
+            "reasoning_chars": 0,
+            "content_chars": 5043,
+            "content_head": "{   \"sources\": [     \"WINDOW = 14\\nSTEP = 4\\n\\ndef numeric(value, separator=\\\".\\\"):\\n    if isinstance(value, str):\\n        value = value.replace(separator, \\\".\\\")\\n    return float(value)\\n\\ndef forecast(task):\\n    history = sorted(task[\\\"history\\\"])[-WINDOW:]\\n    first_day, first = history[0]\\n    last_day, last = history[-1]\\n    slope = (last - first) / (last_day - first_day)\\n    return la",
+            "proposal_attempt": 1
+          }
+        ],
+        "content_chars": 5043,
+        "arm": "frozen_proposer",
+        "generation": 0
+      },
+      {
+        "kind": "rsi_provider_reservation",
+        "call_id": "1fae0921-6b94-4783-8820-97fe7afd02f1",
+        "reserved_tokens": 4937,
+        "input_estimate": "characters_over_four",
+        "provider": "ollama",
+        "arm": "recursive",
+        "generation": 1
+      },
+      {
+        "kind": "rsi_provider_usage",
+        "call_id": "1fae0921-6b94-4783-8820-97fe7afd02f1",
+        "model": "teramina-4b-tuned:7be19198ee1da8ac",
+        "provider": "ollama",
+        "input_tokens": 971,
+        "output_tokens": 1450,
+        "attempts": [
+          {
+            "endpoint": "/api/chat",
+            "format": "json_schema",
+            "reasoning_chars": 0,
+            "content_chars": 4998,
+            "content_head": "{   \"sources\": [     \"def numeric(value, separator=\\\".\\\"):\\n    if isinstance(value, str):\\n        value = value.replace(separator, \\\".\\\")\\n    return float(value)\\n\\ndef forecast(task):\\n    history = sorted(task[\\\"history\\\"])[-WINDOW:]\\n    first_day, first = history[0]\\n    last_day, last = history[-1]\\n    slope = (last - first) / (last_day - first_day)\\n    return last + slope * task[\\\"horiz",
+            "proposal_attempt": 1
+          }
+        ],
+        "content_chars": 4998,
+        "arm": "recursive",
+        "generation": 1
+      },
+      {
+        "kind": "rsi_provider_reservation",
+        "call_id": "e3b38083-fa5b-4c35-a5c6-bf4d462b3816",
+        "reserved_tokens": 4937,
+        "input_estimate": "characters_over_four",
+        "provider": "ollama",
+        "arm": "frozen_proposer",
+        "generation": 1
+      },
+      {
+        "kind": "rsi_provider_usage",
+        "call_id": "e3b38083-fa5b-4c35-a5c6-bf4d462b3816",
+        "model": "teramina-4b-tuned:7be19198ee1da8ac",
+        "provider": "ollama",
+        "input_tokens": 971,
+        "output_tokens": 1840,
+        "attempts": [
+          {
+            "endpoint": "/api/chat",
+            "format": "json_schema",
+            "reasoning_chars": 0,
+            "content_chars": 6063,
+            "content_head": "{   \"sources\": [     \"def numeric(value, separator=\\\\\\\".\\\\\\\"):\\n    if isinstance(value, str):\\n        value = value.replace(separator, \\\\\\\".\\\\\\\")\\n    return float(value)\\n\\ndef forecast(task):\\n    history = sorted(task[\\\\\\\"history\\\\\\\"])[-WINDOW:]\\n    first_day, first = history[0]\\n    last_day, last = history[-1]\\n    slope = (last - first) / (last_day - first_day)\\n    return last + slope * ",
+            "proposal_attempt": 1
+          }
+        ],
+        "content_chars": 6063,
+        "arm": "frozen_proposer",
+        "generation": 1
+      }
+    ],
+    "generations_completed": 2,
+    "stop_reason": "plateau",
+    "split": {
+      "tasks": {
+        "development": [
+          "2e522b3f9748ea18",
+          "62b8b9afbbc9005f",
+          "a351892394fb6021",
+          "abced87992d93974",
+          "4516f7e66d80b992",
+          "44a5368e21c06c86",
+          "6081a7130d49813f",
+          "dc2ca5cc5a89c634",
+          "abdf4ca54356664e",
+          "c9cb21f3ac7f2a5a",
+          "22e3db134e87746d",
+          "fdcd3f63cdad489b"
+        ],
+        "selection": [
+          "cc8f62ecfecdcc37",
+          "c9ea3a8f613248f0",
+          "cc4364c14a6148b7",
+          "55ce75b61b5b22ae",
+          "1817b9f2167129bd",
+          "046163d6a912be38",
+          "6f14e0f95946520e",
+          "c32615f1e6c7c9fc",
+          "14dcc319c76e0858",
+          "9346d586ca02f4ab",
+          "df30890f9cca811b",
+          "99f48e3743f5bf86"
+        ],
+        "test": [
+          "6f8317dfd768c704",
+          "87058614f50bff65",
+          "2d897fdf0c16b7ee",
+          "7902cdae6ab3da5c",
+          "97eece7b1369112f",
+          "8adae8404a5a5400",
+          "88ee59e2d1a8ee03",
+          "a5439dc9c81e701c",
+          "0ebde0440cdfb6a3",
+          "c3dcc54651b4a4ee",
+          "651351211d1fbc14",
+          "921fdcaf115fce75"
+        ]
+      },
+      "excluded_cycles": []
+    },
+    "benchmark": {
+      "version": "aquaculture-research-software-v1",
+      "hash": "056e4abb066a8b5c620b204bd76127c5d7ca58751ebef7fc43d87a762f075e57",
+      "evidence_kind": "synthetic",
+      "seed": 17,
+      "families": [
+        "grounded_calculation",
+        "spreadsheet_validation",
+        "forecasting"
+      ],
+      "unseen_task_families": false
+    },
+    "sandbox": {
+      "runtime": "micropython-wasm",
+      "packages": {
+        "micropython-wasm": "0.1a2",
+        "wasmtime": "49.0.0"
+      },
+      "python": "3.11.18",
+      "artifact_sha256": "1c054a4d21d4a6589bc568821ebf562889988ddaaf8a17a2e2985a56cf228051",
+      "worker_sha256": "6b07e0da467a5e3b17691aaa83d3740be8dc1affcb2e510e923832810c57465a",
+      "linear_memory_bytes": 33554432,
+      "fuel_per_call": 100000000,
+      "wall_seconds_per_call": 8,
+      "output_bytes_per_call": 262144,
+      "host_filesystem": false,
+      "network": false,
+      "host_callbacks": false
+    },
+    "budget": {
+      "arms": {
+        "recursive": {
+          "candidate_slots": 4,
+          "policy_evaluations": 48,
+          "proposal_calls": 2,
+          "fuel_used": 211525353
+        },
+        "frozen_proposer": {
+          "candidate_slots": 4,
+          "policy_evaluations": 48,
+          "proposal_calls": 2,
+          "fuel_used": 111526604
+        },
+        "random_search": {
+          "candidate_slots": 4,
+          "policy_evaluations": 48,
+          "proposal_calls": 0,
+          "fuel_used": 221131760
+        }
+      },
+      "matched_candidate_slots": true,
+      "comparison": "Equal candidate slots and per-call fuel ceilings; actual fuel, tokens and wall time may differ"
+    },
+    "controller_hashes": {
+      "code_rsi.py": "b12c9e6541fcac9832f877c8d235a5274b980e33c75565cc79be5c24b89b3d92",
+      "code_benchmark.py": "f6d39441f1230bb332dd794893f25dae3826f28883964afd854545a20997d07e",
+      "code_sandbox.py": "dc99b51b6de6135b7a144a79099dea66e8fc5dd3f1336492117d6ba7786e4ae0",
+      "code_seed.py": "88db09ec3cf4eea1f06e13617b9d03d003af0316e3a77b929a752eca889044be",
+      "_wasm_worker.py": "6b07e0da467a5e3b17691aaa83d3740be8dc1affcb2e510e923832810c57465a",
+      "schemas.py": "91e26d5c9a440b6905f53343cbc03ede88fc78dc04cc7495255867df8cad1edc",
+      "rsi.py": "024c5af909e9ac4c4f97adc2dea2f59a11d0124964d590ec7b58c2b5771f2dff",
+      "inputs.py": "5e35f9b8aa27b812b1226fa9bc4af2db8c5412754bf9a0ced2c9e4eb1098c235",
+      "local_proposer.py": "3b057ef976c289e3a29da22ad9e169b051a09218db3eef189a414248c38c4cd9"
+    },
+    "controller_sources": {
+      "code_rsi.py": "\"\"\"Protected code-evolution controller; all candidate execution is in WebAssembly.\"\"\"\nimport difflib\nimport hashlib\nimport json\nimport random\nimport statistics\nimport time\nfrom pathlib import Path\nfrom uuid import uuid4\n\nfrom .code_benchmark import BENCHMARK_VERSION, FAMILIES, benchmark_suite, grade\nfrom .code_sandbox import FUEL_PER_CALL, run_agent, sandbox_provenance, validate_source\nfrom .code_seed import SEED_SOURCE\nfrom .inputs import fingerprint\nfrom .local_proposer import local_codes\nfrom .rsi import ARMS, acceptance, charged_tokens\nfrom .schemas import CodeRSIRequest\n\nPROTECTED_FILES = (\"code_rsi.py\", \"code_benchmark.py\", \"code_sandbox.py\", \"code_seed.py\", \"_wasm_worker.py\", \"schemas.py\", \"rsi.py\", \"inputs.py\", \"local_proposer.py\")\nPROTECTED_SOURCES = {name: Path(__file__).with_name(name).read_text() for name in PROTECTED_FILES}\nPROTECTED_HASHES = {name: hashlib.sha256(source.encode()).hexdigest() for name, source in PROTECTED_SOURCES.items()}\n\n\ndef verify_controller():\n    if any(hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest() != digest for name, digest in PROTECTED_HASHES.items()):\n        raise ValueError(\"Protected controller changed; restart before running code evolution\")\n\n\ndef code_id(source):\n    return hashlib.sha256(source.encode()).hexdigest()\n\n\ndef evaluate_source(source, tasks, request, guard):\n    guard()\n    try:\n        answers, usage = run_agent(source, \"solve\", [task[\"input\"] for task in tasks], timeout=guard())\n        if not isinstance(answers, list) or len(answers) != len(tasks):\n            raise ValueError(\"Agent must return one answer per task\")\n        losses = [grade(task, answer) for task, answer in zip(tasks, answers)]\n        error = \"\"\n    except ValueError as exc:\n        losses, usage, error = [1.0] * len(tasks), {\"fuel_used\": FUEL_PER_CALL, \"upper_bound\": True}, str(exc)\n    family = [{\"task_id\": name, \"loss\": statistics.mean(loss for task, loss in zip(tasks, losses) if task[\"family\"] == name)}\n              for name in FAMILIES]\n    return {\"loss\": statistics.mean(row[\"loss\"] for row in family), \"tasks\": family, \"task_count\": len(tasks),\n            \"case_losses\": [{\"id\": task[\"id\"], \"family\": task[\"family\"], \"loss\": loss} for task, loss in zip(tasks, losses)],\n            \"error\": error, \"usage\": usage}\n\n\ndef ai_codes(parent, proposal, feedback, count, model, request, remaining_tokens, timeout, checkpoint):\n    from anthropic import Anthropic\n    system = (\"Write successors of a MicroPython aquaculture research agent. Return only a JSON array of \"\n              \"exactly the requested number of complete Python source strings. Every source must define \"\n              \"solve(task) and propose(source, feedback, count, generation, seed). Only math/json and Python builtins \"\n              \"are available. No host files, network or evaluator access. Improve solving and how descendants propose code. \"\n              \"Current agent instruction: \" + proposal[\"instruction\"])\n    messages = [{\"role\": \"user\", \"content\": json.dumps({\"source\": parent, \"development\": feedback, \"count\": count})}]\n    client = Anthropic(timeout=timeout, max_retries=0)\n    deadline = time.monotonic() + timeout\n    counted = client.messages.count_tokens(model=model, system=system, messages=messages).input_tokens\n    if counted + request.max_output_tokens > remaining_tokens:\n        raise ValueError(\"Code RSI token budget exhausted\")\n    call_id = str(uuid4())\n    checkpoint({\"kind\": \"rsi_provider_reservation\", \"call_id\": call_id, \"reserved_tokens\": counted + request.max_output_tokens})\n    remaining = deadline - time.monotonic()\n    if remaining <= 0:\n        raise ValueError(\"Code proposal time budget exhausted\")\n    response = client.with_options(timeout=remaining).messages.create(model=model, system=system, messages=messages, max_tokens=request.max_output_tokens)\n    raw = \"\".join(block.text for block in response.content if getattr(block, \"type\", None) == \"text\")\n    checkpoint({\"kind\": \"rsi_provider_usage\", \"call_id\": call_id, \"model\": getattr(response, \"model\", model),\n                \"input_tokens\": response.usage.input_tokens, \"output_tokens\": response.usage.output_tokens,\n                \"response_hash\": fingerprint(raw), \"prompt_hash\": fingerprint([system, messages])})\n    try:\n        values = json.loads(raw)\n    except json.JSONDecodeError as exc:\n        raise ValueError(\"AI code proposal was not valid JSON\") from exc\n    if not isinstance(values, list) or len(values) != count:\n        raise ValueError(\"AI code proposal count is invalid\")\n    return values\n\n\ndef run_code_rsi(request: CodeRSIRequest, checkpoint=lambda event: None, *, fresh_holdout=True, model=None, prior_usage=()):\n    verify_controller()\n    started = time.monotonic()\n    def guard():\n        remaining = request.max_seconds - (time.monotonic() - started)\n        if remaining <= 0:\n            raise ValueError(\"Code RSI time budget exhausted\")\n        return min(8, remaining)\n    suite = benchmark_suite(request.seed)\n    seed = validate_source(request.initial_source or SEED_SOURCE)\n    champions = {arm: seed for arm in ARMS}\n    baseline = evaluate_source(seed, suite[\"selection\"], request, guard)\n    if baseline[\"error\"]:\n        raise ValueError(\"Seed agent failed in the sandbox: \" + baseline[\"error\"])\n    scores = {arm: baseline for arm in ARMS}\n    archive, trajectory, ledger = [], [], list(prior_usage)\n    totals = {arm: {\"candidate_slots\": 0, \"policy_evaluations\": 0, \"proposal_calls\": 0, \"fuel_used\": 0} for arm in ARMS}\n    seen = {arm: {code_id(seed)} for arm in ARMS}\n    stalls, completed = 0, 0\n    for generation in range(request.generations):\n        improved = False\n        for arm in ARMS:\n            checkpoint({\"kind\": \"rsi_generation\", \"arm\": arm, \"generation\": generation, \"champion_id\": code_id(champions[arm])})\n            parent = champions[arm] if arm == \"recursive\" else seed\n            development = evaluate_source(parent, suite[\"development\"], request, guard)\n            feedback = {\"loss\": development[\"loss\"], \"families\": development[\"tasks\"]}\n            totals[arm][\"fuel_used\"] += development[\"usage\"][\"fuel_used\"]\n            proposal, usage = run_agent(parent, \"propose\", {\"feedback\": feedback, \"count\": request.candidates_per_generation,\n                \"generation\": generation, \"seed\": request.seed}, timeout=guard())\n            totals[arm][\"fuel_used\"] += usage[\"fuel_used\"]\n            if not isinstance(proposal, dict) or set(proposal) != {\"sources\", \"instruction\"} or not isinstance(proposal[\"instruction\"], str) or len(proposal[\"instruction\"]) > 1200:\n                raise ValueError(\"Agent proposal protocol is invalid\")\n            def record_usage(event):\n                event = {**event, \"arm\": arm, \"generation\": generation}\n                checkpoint(event)\n                ledger.append(event)\n            if arm != \"random_search\" and request.proposer == \"anthropic\":\n                children = ai_codes(parent, proposal, feedback, request.candidates_per_generation, model, request,\n                    request.max_total_tokens - charged_tokens(ledger), min(45, request.max_seconds - (time.monotonic() - started)), record_usage)\n                totals[arm][\"proposal_calls\"] += 1\n                if charged_tokens(ledger) > request.max_total_tokens:\n                    raise ValueError(\"Code RSI exceeded its token budget\")\n            elif arm != \"random_search\" and request.proposer == \"ollama\":\n                if not model:\n                    raise ValueError(\"Ollama proposer requires a local model name\")\n                children = local_codes(parent, proposal, feedback, request.candidates_per_generation, model, request,\n                    request.max_total_tokens - charged_tokens(ledger), min(600, request.max_seconds - (time.monotonic() - started)), record_usage)\n                totals[arm][\"proposal_calls\"] += 1\n                if charged_tokens(ledger) > request.max_total_tokens:\n                    raise ValueError(\"Code RSI exceeded its token budget\")\n            elif arm == \"random_search\":\n                rng = random.Random(request.seed + generation)\n                children = [seed.replace(\"WINDOW = 14\", f\"WINDOW = {rng.randint(2, 60)}\").replace(\"STEP = 4\", f\"STEP = {rng.randint(1, 8)}\")\n                            for _ in range(request.candidates_per_generation)]\n            else:\n                children = proposal[\"sources\"]\n            if not isinstance(children, list) or len(children) != request.candidates_per_generation:\n                raise ValueError(\"Successor count is invalid\")\n            for slot, child in enumerate(children):\n                guard()\n                try:\n                    validate_source(child)\n                    scored = evaluate_source(child, suite[\"selection\"], request, guard)\n                    if not scored[\"error\"]:\n                        preview, proposal_usage = run_agent(child, \"propose\", {\"feedback\": feedback, \"count\": request.candidates_per_generation,\n                            \"generation\": generation + 1, \"seed\": request.seed}, timeout=guard())\n                        scored[\"usage\"][\"fuel_used\"] += proposal_usage[\"fuel_used\"]\n                        if not isinstance(preview, dict) or set(preview) != {\"sources\", \"instruction\"} or not isinstance(preview[\"sources\"], list) or len(preview[\"sources\"]) != request.candidates_per_generation or not isinstance(preview[\"instruction\"], str) or len(preview[\"instruction\"]) > 1200:\n                            raise ValueError(\"Successor cannot propose further agents\")\n                except ValueError as exc:\n                    scored = {\"loss\": 1.0, \"tasks\": [{\"task_id\": family, \"loss\": 1.0} for family in FAMILIES],\n                              \"error\": str(exc), \"usage\": {\"fuel_used\": 0}}\n                if not isinstance(child, str) or len(child.encode()) > 16000:\n                    child = \"# Invalid source artifact\"\n                identifier = code_id(child)\n                passed, decision = acceptance(scores[arm], scored, request)\n                if scored[\"error\"] or identifier in seen[arm]:\n                    passed, decision = False, {\"reason\": \"invalid_agent\" if scored[\"error\"] else \"duplicate_agent\", \"gain\": 0, \"regressed_tasks\": []}\n                seen[arm].add(identifier)\n                totals[arm][\"candidate_slots\"] += 1\n                totals[arm][\"policy_evaluations\"] += len(suite[\"selection\"])\n                totals[arm][\"fuel_used\"] += scored[\"usage\"][\"fuel_used\"]\n                diff = \"\".join(difflib.unified_diff(parent.splitlines(True), child.splitlines(True), fromfile=\"parent.py\", tofile=\"successor.py\"))\n                entry = {\"id\": identifier, \"parent_id\": code_id(parent), \"arm\": arm, \"generation\": generation, \"slot\": slot,\n                         \"genome\": {\"source\": child}, \"changes\": {\"source\": diff}, \"selection\": scored, \"accepted\": passed, \"decision\": decision}\n                archive.append(entry)\n                checkpoint({\"kind\": \"rsi_candidate\", **entry})\n                if passed:\n                    champions[arm], scores[arm] = child, scored\n                    improved |= arm == \"recursive\"\n            trajectory.append({\"generation\": generation, \"arm\": arm, \"champion_id\": code_id(champions[arm]), \"selection_loss\": scores[arm][\"loss\"], **totals[arm]})\n        completed += 1\n        stalls = 0 if improved else stalls + 1\n        if stalls >= request.plateau_generations:\n            break\n    checkpoint({\"kind\": \"rsi_search_finished\", \"generations_completed\": completed})\n    final = {\"seed\": evaluate_source(seed, suite[\"test\"], request, guard)}\n    final.update({arm: evaluate_source(source, suite[\"test\"], request, guard) for arm, source in champions.items()})\n    guard()\n    verify_controller()\n    beats_seed, final_gate = acceptance(final[\"seed\"], final[\"recursive\"], request)\n    beats_controls = all(final[\"recursive\"][\"loss\"] < final[arm][\"loss\"] - 1e-9 for arm in ARMS[1:])\n    return {\"scope\": \"recursive_agent_code\", \"claim\": \"Synthetic software benchmark; biological usefulness and general RSI remain unestablished\",\n        \"initial_agent\": {\"id\": code_id(seed), \"genome\": {\"source\": seed}},\n        \"selected_agents\": {arm: {\"id\": code_id(source), \"genome\": {\"source\": source}} for arm, source in champions.items()},\n        \"archive\": archive, \"trajectory\": trajectory, \"final_test\": final, \"final_gate\": final_gate,\n        \"beats_seed\": beats_seed, \"beats_controls\": beats_controls, \"fresh_holdout\": fresh_holdout,\n        \"recursion_advantage_observed\": fresh_holdout and beats_seed and beats_controls,\n        \"automatic_operational_promotion\": False, \"promotion\": \"research_agent_only\", \"provider_usage\": ledger,\n        \"generations_completed\": completed, \"stop_reason\": \"plateau\" if stalls >= request.plateau_generations else \"generation_limit\",\n        \"split\": {\"tasks\": {key: [task[\"id\"] for task in tasks] for key, tasks in suite.items()}, \"excluded_cycles\": []},\n        \"benchmark\": {\"version\": BENCHMARK_VERSION, \"hash\": fingerprint(suite), \"evidence_kind\": \"synthetic\", \"seed\": request.seed,\n                      \"families\": FAMILIES, \"unseen_task_families\": False}, \"sandbox\": sandbox_provenance(),\n        \"budget\": {\"arms\": totals, \"matched_candidate_slots\": len({item[\"candidate_slots\"] for item in totals.values()}) == 1,\n                   \"comparison\": \"Equal candidate slots and per-call fuel ceilings; actual fuel, tokens and wall time may differ\"},\n        \"controller_hashes\": dict(PROTECTED_HASHES), \"controller_sources\": dict(PROTECTED_SOURCES),\n        \"elapsed_seconds\": time.monotonic() - started}\n",
+      "code_benchmark.py": "\"\"\"Synthetic development tasks. Expected answers never enter the guest runtime.\"\"\"\nimport math\nimport random\nimport statistics\n\nfrom .inputs import fingerprint\n\nBENCHMARK_VERSION = \"aquaculture-research-software-v1\"\nFAMILIES = (\"grounded_calculation\", \"spreadsheet_validation\", \"forecasting\")\n\n\ndef generate_tasks(seed):\n    rng = random.Random(seed)\n    tasks = []\n    for operation in (\"mean\", \"sum\", \"latest\"):\n        values = [0, None, round(rng.uniform(0.1, 3), 3), round(rng.uniform(0.1, 3), 3)]\n        rows = [{\"id\": f\"sample-{i}\", \"day\": i + 1, \"revision\": 1,\n                 \"value\": str(value).replace(\".\", \",\") if value is not None else None, \"cell\": f\"'Samples'!C{i + 2}\"}\n                for i, value in enumerate(values)]\n        # A correction supersedes an earlier record; row ordering must not define identity.\n        corrected = round(rng.uniform(0.2, 3), 3)\n        rows += [{**rows[2], \"value\": str(corrected).replace(\".\", \",\"), \"revision\": 2, \"cell\": \"'Samples'!C8\"}]\n        values[2] = corrected\n        rng.shuffle(rows)\n        present = [value * 1000 for value in values if value is not None]\n        expected = {\"value\": statistics.mean(present) if operation == \"mean\" else sum(present) if operation == \"sum\" else present[-1],\n                    \"cells\": [\"'Samples'!C5\"] if operation == \"latest\" else [\"'Samples'!C2\", \"'Samples'!C8\", \"'Samples'!C5\"]}\n        tasks.append({\"family\": FAMILIES[0], \"input\": {\"kind\": \"summary\", \"operation\": operation, \"rows\": rows,\n            \"decimal_separator\": \",\", \"scale\": 1000}, \"expected\": expected})\n    for issue in (\"blank\", \"negative\", \"duplicate\"):\n        rows = [{\"id\": f\"observation-{i}\", \"value\": rng.randint(0, 10), \"cell\": f\"'Water'!D{i + 2}\"} for i in range(5)]\n        rows[0][\"value\"] = 0  # Explicit zero is valid.\n        invalid = rng.randint(1, 4)\n        if issue == \"blank\":\n            rows[invalid][\"value\"] = None\n        elif issue == \"negative\":\n            rows[invalid][\"value\"] = -2\n        else:\n            rows[invalid][\"id\"] = rows[0][\"id\"]\n        tasks.append({\"family\": FAMILIES[1], \"input\": {\"kind\": \"validation\", \"rows\": rows},\n                      \"expected\": {\"invalid_cells\": [rows[invalid][\"cell\"]]}})\n    for regime in (\"linear\", \"accelerating\", \"decelerating\", \"stationary\", \"noisy_linear\", \"irregular\"):\n        start, rate = rng.uniform(0.5, 2), rng.uniform(0.03, 0.08)\n        curvature = rng.uniform(0.0008, 0.002)\n        def value(day):\n            if regime == \"accelerating\":\n                return start + rate * day + curvature * day * day\n            if regime == \"decelerating\":\n                return start + rate * math.sqrt(day)\n            if regime == \"stationary\":\n                return start\n            noise = math.sin(day * 0.6) * 0.015 if regime == \"noisy_linear\" else 0\n            return start + rate * day + noise\n        cutoff, horizon = rng.randint(42, 60), rng.choice((3, 7, 14))\n        history = [[day, value(day)] for day in range(1, cutoff + 1) if regime != \"irregular\" or day % 3 != 0 or day == cutoff]\n        tasks.append({\"family\": FAMILIES[2], \"input\": {\"kind\": \"forecast\", \"history\": history, \"horizon\": horizon},\n                      \"expected\": {\"value\": value(cutoff + horizon)}})\n    for index, task in enumerate(tasks):\n        task[\"id\"] = fingerprint([seed, index])[:16]\n    return tasks\n\n\ndef benchmark_suite(seed):\n    return {split: generate_tasks(seed * 1009 + offset) for split, offset in ((\"development\", 1), (\"selection\", 2), (\"test\", 3))}\n\n\ndef grade(task, answer):\n    expected = task[\"expected\"]\n    if not isinstance(answer, dict) or set(answer) != set(expected):\n        return 1.0\n    if \"invalid_cells\" in expected:\n        return 0.0 if isinstance(answer[\"invalid_cells\"], list) and all(isinstance(cell, str) for cell in answer[\"invalid_cells\"]) and sorted(answer[\"invalid_cells\"]) == sorted(expected[\"invalid_cells\"]) else 1.0\n    value = answer[\"value\"]\n    if isinstance(value, bool) or not isinstance(value, (float, int)):\n        return 1.0\n    try:\n        if not math.isfinite(value):\n            return 1.0\n        loss = min(1.0, abs(value - expected[\"value\"]) / max(1e-6, abs(expected[\"value\"])))\n    except OverflowError:\n        return 1.0\n    if \"cells\" in expected:\n        if not isinstance(answer[\"cells\"], list) or not all(isinstance(cell, str) for cell in answer[\"cells\"]) or sorted(answer[\"cells\"]) != sorted(expected[\"cells\"]):\n            return 1.0\n    return loss\n",
+      "code_sandbox.py": "\"\"\"Host boundary for source artifacts: no eval/exec of candidate code in Python.\"\"\"\nimport ast\nimport hashlib\nimport importlib.metadata\nimport json\nimport os\nimport platform\nimport subprocess\nimport sys\nimport time\nfrom pathlib import Path\n\nMAX_SOURCE_BYTES = 16000\nFUEL_PER_CALL = 100000000\nWORKER = Path(__file__).with_name(\"_wasm_worker.py\")\n\n\ndef validate_source(source):\n    if not isinstance(source, str) or not source.strip() or len(source.encode()) > MAX_SOURCE_BYTES:\n        raise ValueError(\"Agent source must be non-empty Python of at most 16,000 bytes\")\n    try:\n        tree = ast.parse(source)\n    except (SyntaxError, RecursionError) as exc:\n        raise ValueError(\"Invalid Python agent source\") from exc\n    functions = {node.name for node in tree.body if isinstance(node, ast.FunctionDef)}\n    if not {\"solve\", \"propose\"}.issubset(functions):\n        raise ValueError(\"Agent source must define solve(task) and propose(source, feedback, count, generation, seed)\")\n    return source\n\n\ndef sandbox_provenance():\n    from micropython_wasm import default_wasm_path\n    return {\"runtime\": \"micropython-wasm\", \"packages\": {name: importlib.metadata.version(name) for name in (\"micropython-wasm\", \"wasmtime\")},\n            \"python\": platform.python_version(),\n            \"artifact_sha256\": hashlib.sha256(default_wasm_path().read_bytes()).hexdigest(),\n            \"worker_sha256\": hashlib.sha256(WORKER.read_bytes()).hexdigest(),\n            \"linear_memory_bytes\": 32 * 1024 * 1024, \"fuel_per_call\": FUEL_PER_CALL,\n            \"wall_seconds_per_call\": 8, \"output_bytes_per_call\": 256 * 1024,\n            \"host_filesystem\": False, \"network\": False, \"host_callbacks\": False}\n\n\ndef run_agent(source, operation, payload, *, timeout=8, fuel=FUEL_PER_CALL):\n    validate_source(source)\n    if operation not in {\"solve\", \"propose\"}:\n        raise ValueError(\"Unknown agent operation\")\n    encoded = json.dumps(payload, allow_nan=False)\n    if len(encoded.encode()) > 128 * 1024:\n        raise ValueError(\"Sandbox input exceeds 128 KB\")\n    invocation = \"[ns['solve'](task) for task in payload]\" if operation == \"solve\" else \"ns['propose'](source, **payload)\"\n    program = f\"import json\\nsource = {source!r}\\npayload = json.loads({encoded!r})\\nns = {{}}\\nexec(source, ns)\\nprint(json.dumps({invocation}))\"\n    started = time.monotonic()\n    try:\n        process = subprocess.run([sys.executable, \"-I\", str(WORKER)],\n            input=json.dumps({\"program\": program, \"fuel\": fuel}), capture_output=True, text=True,\n            timeout=min(8, timeout), env={\"PATH\": os.defpath, \"LANG\": \"C.UTF-8\"}, close_fds=True)\n    except subprocess.TimeoutExpired as exc:\n        raise ValueError(\"Sandbox wall time exhausted\") from exc\n    try:\n        packet = json.loads(process.stdout)\n        if process.returncode or packet.get(\"error\"):\n            raise ValueError(packet.get(\"error\", \"Sandbox worker exited unsuccessfully\"))\n        result = json.loads(packet[\"stdout\"])\n    except (KeyError, json.JSONDecodeError) as exc:\n        raise ValueError(\"Sandbox returned invalid JSON\") from exc\n    return result, {\"fuel_used\": packet[\"fuel_used\"], \"elapsed_seconds\": time.monotonic() - started}\n",
+      "code_seed.py": "\"\"\"Inspectable bootstrap agent. Local proposals are explicit template mutations.\"\"\"\n\nSEED_SOURCE = '''WINDOW = 14\nSTEP = 4\n\ndef numeric(value, separator=\".\"):\n    if isinstance(value, str):\n        value = value.replace(separator, \".\")\n    return float(value)\n\ndef forecast(task):\n    history = sorted(task[\"history\"])[-WINDOW:]\n    first_day, first = history[0]\n    last_day, last = history[-1]\n    slope = (last - first) / (last_day - first_day)\n    return last + slope * task[\"horizon\"]\n\ndef solve(task):\n    if task[\"kind\"] == \"forecast\":\n        return {\"value\": forecast(task)}\n    if task[\"kind\"] == \"validation\":\n        seen, bad = set(), []\n        for row in task[\"rows\"]:\n            if row[\"id\"] in seen or row[\"value\"] is None or row[\"value\"] < 0:\n                bad.append(row[\"cell\"])\n            seen.add(row[\"id\"])\n        return {\"invalid_cells\": sorted(bad)}\n    current = {}\n    for row in task[\"rows\"]:\n        if row[\"id\"] not in current or row[\"revision\"] > current[row[\"id\"]][\"revision\"]:\n            current[row[\"id\"]] = row\n    rows = sorted([row for row in current.values() if row[\"value\"] is not None], key=lambda row: row[\"day\"])\n    if task[\"operation\"] == \"latest\":\n        rows = rows[-1:]\n    values = [numeric(row[\"value\"], task[\"decimal_separator\"]) * task[\"scale\"] for row in rows]\n    value = sum(values) / len(values) if task[\"operation\"] == \"mean\" else sum(values)\n    return {\"value\": value, \"cells\": [row[\"cell\"] for row in rows]}\n\ndef propose(source, feedback, count, generation, seed):\n    step = STEP\n    shorter = source.replace(\"WINDOW = \" + str(WINDOW), \"WINDOW = \" + str(max(2, WINDOW-step)))\n    shorter = shorter.replace(\"STEP = \" + str(STEP), \"STEP = \" + str(max(1, STEP-1)))\n    longer = source.replace(\"WINDOW = \" + str(WINDOW), \"WINDOW = \" + str(min(60, WINDOW+step)))\n    original = \"    slope = (last - first) / (last_day - first_day)\"\n    regression = \"    mean_day = sum(row[0] for row in history) / len(history)\\\\n    mean_value = sum(row[1] for row in history) / len(history)\\\\n    slope = sum((row[0]-mean_day)*(row[1]-mean_value) for row in history) / sum((row[0]-mean_day)**2 for row in history)\"\n    alternative = source.replace(\"\\\\n\" + original + \"\\\\n\", \"\\\\n\" + regression + \"\\\\n\")\n    choices = [shorter, alternative, longer]\n    return {\"sources\": choices[:count], \"instruction\": \"Improve solve and propose from development feedback. Preserve source citations, corrections and valid zeros.\"}\n'''\n",
+      "_wasm_worker.py": "\"\"\"Trusted standalone worker. Guest code runs only inside the WASM interpreter.\"\"\"\nimport json\nimport resource\nimport sys\nimport threading\n\nfrom micropython_wasm import default_wasm_path\nfrom wasmtime import Config, Engine, ExitTrap, Linker, Module, Store, Trap, WasiConfig\n\n\ndef execute(packet):\n    resource.setrlimit(resource.RLIMIT_CPU, (6, 7))\n    config = Config()\n    config.consume_fuel = True\n    config.epoch_interruption = True\n    config.wasm_exceptions = True\n    config.max_wasm_stack = 256 * 1024\n    engine = Engine(config)\n    store = Store(engine)\n    store.set_limits(memory_size=32 * 1024 * 1024, instances=1, memories=1, tables=8, table_elements=10000)\n    store.set_fuel(packet[\"fuel\"])\n    store.set_epoch_deadline(1)\n    streams = {\"stdout\": bytearray(), \"stderr\": bytearray()}\n    overflow = [False]\n    def capture(name):\n        def write(data):\n            if sum(len(buffer) for buffer in streams.values()) + len(data) > 256 * 1024:\n                overflow[0] = True\n                engine.increment_epoch()\n                return -1\n            streams[name].extend(data)\n            return len(data)\n        return write\n    wasi = WasiConfig()\n    wasi.argv = [\"micropython\", \"-c\", packet[\"program\"]]\n    wasi.env = []\n    wasi.stdout_custom = capture(\"stdout\")\n    wasi.stderr_custom = capture(\"stderr\")\n    store.set_wasi(wasi)  # No inherited streams, preopened directories or network capabilities.\n    linker = Linker(engine)\n    linker.define_wasi()\n    module = Module.from_file(engine, str(default_wasm_path()))\n    def deny_host(*args):\n        raise Trap(\"Host callbacks are disabled\")\n    for entry in module.imports:\n        if entry.module == \"micropython_wasm\":\n            linker.define_func(entry.module, entry.name, entry.type, deny_host)\n    timer = threading.Timer(4, engine.increment_epoch)\n    timer.daemon = True\n    timer.start()\n    try:\n        linker.instantiate(store, module).exports(store)[\"_start\"](store)\n    except ExitTrap as exc:\n        if exc.code:\n            raise ValueError(\"Guest exited unsuccessfully\") from exc\n    finally:\n        timer.cancel()\n        timer.join()\n    if overflow[0]:\n        raise ValueError(\"Guest output limit exceeded\")\n    if streams[\"stderr\"]:\n        raise ValueError(\"Guest reported an error\")\n    return {\"stdout\": streams[\"stdout\"].decode(\"utf-8\"), \"fuel_used\": packet[\"fuel\"] - store.get_fuel()}\n\n\nif __name__ == \"__main__\":\n    try:\n        print(json.dumps(execute(json.loads(sys.stdin.read(512 * 1024)))))\n    except Exception as exc:\n        print(json.dumps({\"error\": f\"Sandbox execution failed: {type(exc).__name__}\"}))\n",
+      "schemas.py": "from typing import Literal\n\nfrom pydantic import BaseModel, ConfigDict, Field, model_validator\n\nMETRICS = (\"abw_g\", \"feed_given_kg\", \"biomass_kg\", \"survival_rate\", \"do_mg_l\", \"temperature_c\")\nCOLUMNS = (\"record_id\", \"farm_id\", \"pond_id\", \"cycle_id\", \"doc\", \"observed_at\", *METRICS)\nMeasurementStatus = Literal[\"measured\", \"estimated\", \"interpolated\", \"calculated\", \"unknown\"]\nMEASUREMENT_STATUSES = (\"measured\", \"estimated\", \"interpolated\", \"calculated\", \"unknown\")\n\n\nclass Mapping(BaseModel):\n    model_config = ConfigDict(extra=\"forbid\")\n    sheet: str = Field(min_length=1, max_length=100)\n    header_row: int = Field(default=1, ge=1, le=100)\n    columns: dict[str, str]\n    decimal_separator: Literal[\".\", \",\"] = \".\"\n    scales: dict[str, float] = Field(default_factory=dict)\n    timezone: str = \"Asia/Jakarta\"\n    evidence_kind: Literal[\"owner_observation\", \"synthetic\", \"external_dataset\"] = \"owner_observation\"\n    acknowledge_cached_formulas: bool = False\n    measurement_statuses: dict[str, MeasurementStatus] = Field(default_factory=dict)\n    status_columns: dict[str, str] = Field(default_factory=dict)\n    feed_basis: Literal[\"unknown\", \"daily\", \"cumulative\"] = \"unknown\"\n\n    @model_validator(mode=\"after\")\n    def validate_columns(self):\n        import math\n        import re\n        from zoneinfo import ZoneInfo, ZoneInfoNotFoundError\n        if not {\"cycle_id\", \"doc\"}.issubset(self.columns):\n            raise ValueError(\"Map cycle_id and doc (day of culture)\")\n        if not any(metric in self.columns for metric in METRICS):\n            raise ValueError(\"Map at least one measurement column\")\n        if set(self.columns) - set(COLUMNS):\n            raise ValueError(\"Unknown mapped field\")\n        all_columns = [*self.columns.values(), *self.status_columns.values()]\n        if any(not re.fullmatch(r\"[A-Z]{1,2}\", column) for column in all_columns):\n            raise ValueError(\"Use column letters such as A or B\")\n        if len(set(all_columns)) != len(all_columns):\n            raise ValueError(\"Each source column may be mapped only once\")\n        if (set(self.measurement_statuses) | set(self.status_columns)) - (set(self.columns) & set(METRICS)):\n            raise ValueError(\"Measurement statuses require a mapped measurement column\")\n        if set(self.scales) - set(METRICS) or any(not math.isfinite(v) or v <= 0 for v in self.scales.values()):\n            raise ValueError(\"Unit scales must be finite positive numbers for measurement columns\")\n        try:\n            ZoneInfo(self.timezone)\n        except ZoneInfoNotFoundError as exc:\n            raise ValueError(\"Unknown timezone\") from exc\n        return self\n\n\nclass SnapshotRequest(BaseModel):\n    model_config = ConfigDict(extra=\"forbid\")\n    source_id: str\n    name: str = Field(min_length=1, max_length=100)\n    mapping: Mapping\n\n\nclass SheetsRequest(BaseModel):\n    spreadsheet_id: str = Field(pattern=r\"^[a-zA-Z0-9_-]{10,200}$\")\n    sheet: str = Field(min_length=1, max_length=100)\n\n\nclass CycleReviewRequest(BaseModel):\n    model_config = ConfigDict(extra=\"forbid\")\n    snapshot_id: str = Field(min_length=1)\n    cycle_id: str = Field(min_length=1, max_length=200)\n    start_day: int | None = Field(default=None, ge=1)\n    end_day: int | None = Field(default=None, ge=1)\n    measured_only: bool = False\n\n    @model_validator(mode=\"after\")\n    def validate_period(self):\n        if self.start_day is not None and self.end_day is not None and self.start_day > self.end_day:\n            raise ValueError(\"Start day must not exceed end day\")\n        return self\n\n\nclass CycleComparisonRequest(BaseModel):\n    model_config = ConfigDict(extra=\"forbid\")\n    left_snapshot_id: str = Field(min_length=1)\n    right_snapshot_id: str = Field(min_length=1)\n    left_cycle_id: str = Field(min_length=1, max_length=200)\n    right_cycle_id: str = Field(min_length=1, max_length=200)\n    start_day: int | None = Field(default=None, ge=1)\n    end_day: int | None = Field(default=None, ge=1)\n    measured_only: bool = False\n\n    @model_validator(mode=\"after\")\n    def validate_comparison(self):\n        if self.start_day is not None and self.end_day is not None and self.start_day > self.end_day:\n            raise ValueError(\"Start day must not exceed end day\")\n        if self.left_snapshot_id == self.right_snapshot_id and self.left_cycle_id == self.right_cycle_id:\n            raise ValueError(\"Choose different cycles or different dataset versions\")\n        return self\n\n\nclass ForecastPolicy(BaseModel):\n    model_config = ConfigDict(extra=\"forbid\")\n    method: Literal[\"persistence\", \"trailing_trend\", \"damped_trend\"] = \"trailing_trend\"\n    window: int = Field(default=7, ge=2, le=60)\n    damping: float = Field(default=1.0, ge=0, le=1, allow_inf_nan=False)\n\n\nclass ExperimentRequest(BaseModel):\n    model_config = ConfigDict(extra=\"forbid\")\n    snapshot_id: str\n    question: str = Field(default=\"Which forecast improves on persistence for these observations?\", min_length=5, max_length=2000)\n    target: Literal[\"abw_g\", \"feed_given_kg\", \"biomass_kg\", \"survival_rate\", \"do_mg_l\", \"temperature_c\"] = \"abw_g\"\n    horizon: int = Field(default=7, ge=1, le=30)\n    measured_only: bool = False\n    generations: int = Field(default=1, ge=1, le=5)\n    candidates_per_generation: int = Field(default=4, ge=1, le=8)\n    policy: ForecastPolicy = Field(default_factory=ForecastPolicy)\n    proposer: Literal[\"deterministic\", \"anthropic\"] = \"deterministic\"\n    max_seconds: int = Field(default=60, ge=5, le=300)\n    max_output_tokens: int = Field(default=1024, ge=256, le=2048)\n    min_relative_gain: float = Field(default=0.02, ge=0, le=1, allow_inf_nan=False)\n\n\nclass ReferenceRequest(BaseModel):\n    title: str = Field(min_length=1, max_length=300)\n    url: str = Field(pattern=r\"^https?://\", max_length=2000)\n    note: str = Field(default=\"\", max_length=5000)\n    kind: Literal[\"published_finding\", \"hypothesis\", \"owner_note\"] = \"published_finding\"\n\n\nclass AgentGenome(BaseModel):\n    \"\"\"Executable agent configuration interpreted by a fixed, protected runtime.\"\"\"\n    model_config = ConfigDict(extra=\"forbid\", frozen=True)\n    portfolio: list[ForecastPolicy] = Field(default_factory=lambda: [\n        ForecastPolicy(method=\"persistence\"), ForecastPolicy(window=7),\n        ForecastPolicy(method=\"damped_trend\", window=7, damping=0.5), ForecastPolicy(window=14),\n    ], min_length=4, max_length=4)\n    window_step: int = Field(default=3, ge=1, le=14)\n    damping_step: float = Field(default=0.25, ge=0.05, le=0.5, allow_inf_nan=False)\n    proposal_style: Literal[\"balanced\", \"short_history\", \"long_history\"] = \"balanced\"\n    proposal_instruction: str = Field(default=\"Improve forecast-tool selection and your successor search using development feedback.\",\n                                      min_length=10, max_length=1200)\n\n\nclass RSIRequest(BaseModel):\n    model_config = ConfigDict(extra=\"forbid\")\n    snapshot_id: str\n    seed_agent_id: str | None = None\n    question: str = Field(default=\"Does a research agent improve its successors on unseen aquaculture cycles?\", min_length=5, max_length=2000)\n    target: Literal[\"abw_g\", \"feed_given_kg\", \"biomass_kg\", \"survival_rate\", \"do_mg_l\", \"temperature_c\"] = \"abw_g\"\n    horizon: int = Field(default=7, ge=1, le=30)\n    measured_only: bool = False\n    generations: int = Field(default=3, ge=1, le=5)\n    candidates_per_generation: int = Field(default=3, ge=1, le=4)\n    initial_agent: AgentGenome = Field(default_factory=AgentGenome)\n    proposer: Literal[\"deterministic\", \"anthropic\", \"ollama\"] = \"deterministic\"\n    seed: int = Field(default=17, ge=0, le=2147483647)\n    max_seconds: int = Field(default=120, ge=10, le=300)\n    max_output_tokens: int = Field(default=2048, ge=512, le=4096)\n    max_total_tokens: int = Field(default=32000, ge=1024, le=100000)\n    min_relative_gain: float = Field(default=0.02, ge=0, le=1, allow_inf_nan=False)\n    max_task_regression: float = Field(default=0.05, ge=0, le=1, allow_inf_nan=False)\n    plateau_generations: int = Field(default=2, ge=1, le=5)\n\n\nclass CodeRSIRequest(BaseModel):\n    model_config = ConfigDict(extra=\"forbid\")\n    question: str = Field(default=\"Can agents improve their solving and successor code on synthetic research tasks?\", min_length=5, max_length=2000)\n    seed_agent_id: str | None = None\n    initial_source: str | None = Field(default=None, max_length=16000)\n    generations: int = Field(default=3, ge=1, le=5)\n    candidates_per_generation: int = Field(default=2, ge=1, le=3)\n    proposer: Literal[\"deterministic\", \"anthropic\", \"ollama\"] = \"deterministic\"\n    seed: int = Field(default=17, ge=0, le=2147483647)\n    max_seconds: int = Field(default=180, ge=10, le=7200)\n    max_output_tokens: int = Field(default=4096, ge=1024, le=8192)\n    max_total_tokens: int = Field(default=32000, ge=1024, le=2000000)\n    min_relative_gain: float = Field(default=0.02, ge=0, le=1, allow_inf_nan=False)\n    max_task_regression: float = Field(default=0.05, ge=0, le=1, allow_inf_nan=False)\n    plateau_generations: int = Field(default=2, ge=1, le=5)\n",
+      "rsi.py": "\"\"\"Protected controller and numerical evaluator for bounded configuration RSI.\"\"\"\nimport statistics\nimport time\nfrom collections import defaultdict\n\nfrom .experiments import build_examples, evaluate, evaluation_evidence\nfrom .inputs import fingerprint\nfrom .local_proposer import local_genome_successors\nfrom .rsi_agents import agent_id, ai_successors, changes, local_successors, random_successors\nfrom .schemas import AgentGenome, RSIRequest\n\nRSI_VERSION = \"aquaculture-agent-rsi-v2\"\nARMS = (\"recursive\", \"frozen_proposer\", \"random_search\")\n\n\ndef charged_tokens(events):\n    calls = {}\n    for event in events:\n        if event[\"kind\"] == \"rsi_provider_reservation\":\n            calls[event[\"call_id\"]] = event[\"reserved_tokens\"]\n        elif event[\"kind\"] == \"rsi_provider_usage\":\n            calls[event[\"call_id\"]] = event[\"input_tokens\"] + event[\"output_tokens\"]\n    return sum(calls.values())\n\n\ndef task_suite(records, request):\n    cycles = defaultdict(list)\n    for row in records:\n        if row.get(request.target) is not None:\n            cycles[row[\"cycle_id\"]].append(row)\n    tasks, excluded = [], []\n    for cycle_id, rows in sorted(cycles.items()):\n        try:\n            parts = build_examples(rows, request.target, request.horizon, request.measured_only)\n        except ValueError as exc:\n            excluded.append({\"cycle_id\": cycle_id, \"reason\": str(exc)})\n            continue\n        tasks.append({\"id\": cycle_id, \"train\": parts[\"development\"] + parts[\"selection\"], \"score\": parts[\"test\"]})\n    if len(tasks) < 6:\n        raise ValueError(f\"RSI requires at least six eligible cycles for disjoint development, selection and final-test tasks; found {len(tasks)}\")\n    # Seeded hash order prevents source row order or cycle naming from defining partitions.\n    tasks.sort(key=lambda task: fingerprint([request.seed, task[\"id\"]]))\n    first, second = len(tasks) // 3, len(tasks) * 2 // 3\n    return {\"development\": tasks[:first], \"selection\": tasks[first:second], \"test\": tasks[second:]}, excluded\n\n\ndef assess_agent(genome: AgentGenome, tasks, request, guard=lambda: None, include_predictions=False):\n    outcomes = []\n    for task in tasks:\n        choices = []\n        for policy in genome.portfolio:\n            guard()\n            trained = evaluate(task[\"train\"], policy, request.target, request.horizon)\n            choices.append((trained[\"mae\"], policy))\n        selected = min(choices, key=lambda choice: choice[0])[1]\n        guard()\n        scored = evaluate(task[\"score\"], selected, request.target, request.horizon)\n        # Normalize per cycle, then weight cycles equally rather than correlated rows.\n        scale = max(1e-6, statistics.mean(abs(row[\"actual\"]) for row in task[\"train\"]))\n        outcome = {\"task_id\": task[\"id\"], \"loss\": scored[\"mae\"] / scale,\n                   \"mae\": scored[\"mae\"], \"count\": scored[\"count\"], \"selected_policy\": selected.model_dump()}\n        if include_predictions:\n            outcome[\"predictions\"] = scored[\"predictions\"]\n        outcomes.append(outcome)\n    return {\"loss\": statistics.mean(task[\"loss\"] for task in outcomes), \"tasks\": outcomes,\n            \"task_count\": len(outcomes), \"policy_evaluations\": len(tasks) * 5}\n\n\ndef acceptance(parent_score, candidate_score, request):\n    gain = parent_score[\"loss\"] - candidate_score[\"loss\"]\n    regressions = [after[\"task_id\"] for before, after in zip(parent_score[\"tasks\"], candidate_score[\"tasks\"])\n                   if after[\"loss\"] - before[\"loss\"] > max(1e-9, before[\"loss\"] * request.max_task_regression)]\n    passed = gain > max(1e-9, parent_score[\"loss\"] * request.min_relative_gain) and not regressions\n    return passed, {\"gain\": gain, \"regressed_tasks\": regressions,\n                    \"reason\": \"selection_gain\" if passed else \"protected_regression\" if regressions else \"insufficient_gain\"}\n\n\ndef run_rsi(records, request: RSIRequest, checkpoint=lambda event: None, fresh_holdout=True, model=None, prior_usage=()):\n    started = time.monotonic()\n    def guard():\n        if time.monotonic() - started > request.max_seconds:\n            raise ValueError(\"RSI time budget exhausted\")\n    suite, excluded = task_suite(records, request)\n    seed = request.initial_agent\n    champion = {arm: seed for arm in ARMS}\n    scores = {arm: assess_agent(seed, suite[\"selection\"], request, guard) for arm in ARMS}\n    seed_score = scores[\"recursive\"]\n    archive, usage, trajectory = [], list(prior_usage), []\n    totals = {arm: {\"candidate_slots\": 0, \"policy_evaluations\": 0, \"proposal_calls\": 0} for arm in ARMS}\n    seen = {arm: {agent_id(seed)} for arm in ARMS}\n    stalls, completed = 0, 0\n    for generation in range(request.generations):\n        checkpoint({\"kind\": \"rsi_generation\", \"generation\": generation, \"champion_id\": agent_id(champion[\"recursive\"])})\n        improved = False\n        for arm in ARMS:\n            guard()\n            parent = champion[arm] if arm == \"recursive\" else seed\n            feedback = assess_agent(parent, suite[\"development\"], request, guard)\n            totals[arm][\"policy_evaluations\"] += feedback[\"policy_evaluations\"]\n            if arm != \"random_search\" and request.proposer == \"anthropic\":\n                consumed = charged_tokens(usage)\n                aggregate_feedback = {\"loss\": feedback[\"loss\"], \"task_count\": feedback[\"task_count\"],\n                    \"selected_policies\": [task[\"selected_policy\"] for task in feedback[\"tasks\"]]}\n                def record_usage(event):\n                    event = {**event, \"arm\": arm, \"generation\": generation}\n                    checkpoint(event)\n                    usage.append(event)\n                children, _ = ai_successors(parent, request.candidates_per_generation, aggregate_feedback, model,\n                    request.max_output_tokens, min(45, request.max_seconds - (time.monotonic() - started)),\n                    request.max_total_tokens - consumed, record_usage)\n                if charged_tokens(usage) > request.max_total_tokens:\n                    raise ValueError(\"RSI provider usage exceeded total token budget\")\n                totals[arm][\"proposal_calls\"] += 1\n            elif arm != \"random_search\" and request.proposer == \"ollama\":\n                if not model:\n                    raise ValueError(\"Ollama proposer requires a local model name\")\n                consumed = charged_tokens(usage)\n                aggregate_feedback = {\"loss\": feedback[\"loss\"], \"task_count\": feedback[\"task_count\"],\n                    \"selected_policies\": [task[\"selected_policy\"] for task in feedback[\"tasks\"]]}\n                def record_usage(event):\n                    event = {**event, \"arm\": arm, \"generation\": generation}\n                    checkpoint(event)\n                    usage.append(event)\n                children, _ = local_genome_successors(parent, request.candidates_per_generation, aggregate_feedback,\n                    model, request.max_output_tokens, min(600, request.max_seconds - (time.monotonic() - started)),\n                    request.max_total_tokens - consumed, record_usage)\n                if charged_tokens(usage) > request.max_total_tokens:\n                    raise ValueError(\"RSI provider usage exceeded total token budget\")\n                totals[arm][\"proposal_calls\"] += 1\n            elif arm == \"random_search\":\n                children = random_successors(request.candidates_per_generation, generation, request.seed)\n            else:\n                children = local_successors(parent, request.candidates_per_generation, generation, request.seed)\n            for index, child in enumerate(children):\n                guard()\n                identifier = agent_id(child)\n                candidate = assess_agent(child, suite[\"selection\"], request, guard)\n                totals[arm][\"candidate_slots\"] += 1\n                totals[arm][\"policy_evaluations\"] += candidate[\"policy_evaluations\"]\n                accepted, decision = acceptance(scores[arm], candidate, request)\n                if identifier in seen[arm]:\n                    accepted, decision = False, {\"reason\": \"duplicate_agent\", \"gain\": 0, \"regressed_tasks\": []}\n                seen[arm].add(identifier)\n                entry = {\"id\": identifier, \"parent_id\": agent_id(parent), \"arm\": arm, \"generation\": generation,\n                         \"slot\": index, \"genome\": child.model_dump(), \"changes\": changes(parent, child),\n                         \"selection\": candidate, \"accepted\": accepted, \"decision\": decision}\n                archive.append(entry)\n                checkpoint({\"kind\": \"rsi_candidate\", **entry})\n                if accepted:\n                    champion[arm], scores[arm] = child, candidate\n                    if arm == \"recursive\":\n                        improved = True\n            trajectory.append({\"generation\": generation, \"arm\": arm, \"champion_id\": agent_id(champion[arm]),\n                               \"selection_loss\": scores[arm][\"loss\"], **totals[arm]})\n        completed += 1\n        stalls = 0 if improved else stalls + 1\n        if stalls >= request.plateau_generations:\n            break  # Stop all arms together to preserve matched evaluation slots.\n    checkpoint({\"kind\": \"rsi_search_finished\", \"generations_completed\": completed})\n    # Final-task results are computed only after all arms stop; never used to generate or accept a successor.\n    final = {\"seed\": assess_agent(seed, suite[\"test\"], request, guard, include_predictions=True)}\n    for arm in ARMS:\n        final[arm] = assess_agent(champion[arm], suite[\"test\"], request, guard, include_predictions=True)\n    gain = final[\"seed\"][\"loss\"] - final[\"recursive\"][\"loss\"]\n    beats_seed, final_gate = acceptance(final[\"seed\"], final[\"recursive\"], request)\n    beats_controls = all(final[\"recursive\"][\"loss\"] < final[arm][\"loss\"] - 1e-9 for arm in ARMS[1:])\n    return {\n        \"scope\": \"recursive_agent_configuration\", \"engine_version\": RSI_VERSION,\n        \"claim\": \"Bounded agent-configuration recursion on aquaculture forecasting tasks; empirical gains require fresh independent trials\",\n        \"evaluation_evidence\": evaluation_evidence(\n            {name: [row for task in tasks for row in task[\"score\"]] for name, tasks in suite.items()}, request.measured_only),\n        \"initial_agent\": {\"id\": agent_id(seed), \"genome\": seed.model_dump(), \"selection\": seed_score},\n        \"selected_agents\": {arm: {\"id\": agent_id(champion[arm]), \"genome\": champion[arm].model_dump()} for arm in ARMS},\n        \"archive\": archive, \"trajectory\": trajectory, \"final_test\": final, \"heldout_gain\": gain,\n        \"beats_seed\": beats_seed, \"beats_controls\": beats_controls, \"final_gate\": final_gate,\n        \"recursion_advantage_observed\": fresh_holdout and beats_seed and beats_controls,\n        \"fresh_holdout\": fresh_holdout, \"promotion\": \"research_agent_only\", \"automatic_operational_promotion\": False,\n        \"generations_completed\": completed, \"stop_reason\": \"plateau\" if stalls >= request.plateau_generations else \"generation_limit\",\n        \"split\": {\"method\": \"disjoint_cycle_tasks_with_inner_chronological_labels\", \"tasks\": {key: [task[\"id\"] for task in tasks] for key, tasks in suite.items()},\n                  \"excluded_cycles\": excluded, \"cross_farm_transfer_tested\": False},\n        \"budget\": {\"arms\": totals, \"matched_candidate_slots\": len({value[\"candidate_slots\"] for value in totals.values()}) == 1,\n                   \"comparison\": \"Matched agent and policy evaluation slots; provider tokens and wall time reported separately, not equal total compute\"},\n        \"provider_usage\": usage, \"elapsed_seconds\": time.monotonic() - started,\n    }\n",
+      "inputs.py": "\"\"\"Read-only spreadsheet adapters and deterministic observation validation.\"\"\"\nimport hashlib\nimport json\nimport math\nimport os\nimport re\nfrom datetime import date, datetime\nfrom io import BytesIO\nfrom zipfile import BadZipFile, ZipFile\nfrom xml.etree.ElementTree import ParseError\nfrom zoneinfo import ZoneInfo\n\nfrom openpyxl import load_workbook\nfrom openpyxl.utils import column_index_from_string, get_column_letter\nfrom openpyxl.utils.datetime import from_excel\n\nfrom .schemas import MEASUREMENT_STATUSES, METRICS, Mapping\n\nMAX_BYTES = 5 * 1024 * 1024\nMAX_ROWS = 5000\nMAX_COLUMNS = 32\nMAX_CELLS = 160000\n\n\ndef fingerprint(value):\n    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(\",\", \":\"), allow_nan=False).encode()).hexdigest()\n\n\ndef scalar(value):\n    if isinstance(value, (datetime, date)):\n        return value.isoformat()\n    if value is None or isinstance(value, (str, bool, int)):\n        return value\n    if isinstance(value, float) and math.isfinite(value):\n        return value\n    return str(value)\n\n\ndef read_excel(content: bytes, filename: str):\n    if not filename.lower().endswith(\".xlsx\") or not content or len(content) > MAX_BYTES:\n        raise ValueError(\"Upload a non-empty .xlsx workbook of at most 5 MB\")\n    try:\n        with ZipFile(BytesIO(content)) as archive:\n            if sum(info.file_size for info in archive.infolist()) > 30 * MAX_BYTES:\n                raise ValueError(\"Workbook expands beyond the supported size\")\n            if any(\"vbaproject\" in name.lower() for name in archive.namelist()):\n                raise ValueError(\"Macro-enabled workbooks are not supported\")\n        formulas = load_workbook(BytesIO(content), read_only=True, data_only=False, keep_links=False)\n        values = load_workbook(BytesIO(content), read_only=True, data_only=True, keep_links=False)\n    except (BadZipFile, KeyError, OSError, ParseError) as exc:\n        raise ValueError(\"Invalid Excel workbook\") from exc\n    tables, cell_count = [], 0\n    try:\n        if len(formulas.worksheets) > 12:\n            raise ValueError(\"Use a workbook with at most 12 tabs\")\n        for sheet in formulas.worksheets:\n            if sheet.max_row > MAX_ROWS or sheet.max_column > MAX_COLUMNS:\n                raise ValueError(\"Each tab supports at most 5,000 rows and 32 columns\")\n            rows = []\n            cached_rows = values[sheet.title].iter_rows()\n            for cells, cached in zip(sheet.iter_rows(), cached_rows):\n                row = []\n                for cell, cache in zip(cells, cached):\n                    cell_count += 1\n                    if cell_count > MAX_CELLS:\n                        raise ValueError(\"Workbook has too many cells\")\n                    formula = str(cell.value) if cell.data_type == \"f\" else None\n                    value = cache.value if formula else cell.value\n                    row.append({\"value\": scalar(value), \"formula\": formula,\n                                \"error\": cell.data_type == \"e\" or cache.data_type == \"e\"})\n                rows.append(row)\n            tables.append({\"name\": sheet.title, \"rows\": rows})\n    finally:\n        formulas.close()\n        values.close()\n    if len(json.dumps(tables).encode()) > MAX_BYTES:\n        raise ValueError(\"Parsed workbook exceeds the 5 MB research snapshot limit\")\n    return tables\n\n\ndef read_google_sheet(spreadsheet_id, sheet, service=None):\n    if service is None:\n        from google.oauth2 import service_account\n        from googleapiclient.discovery import build\n        path = os.getenv(\"GOOGLE_APPLICATION_CREDENTIALS\")\n        if not path:\n            raise ValueError(\"Google Sheets credentials are not configured on this server\")\n        credentials = service_account.Credentials.from_service_account_file(\n            path, scopes=[\"https://www.googleapis.com/auth/spreadsheets.readonly\"])\n        service = build(\"sheets\", \"v4\", credentials=credentials)\n    # One request returns formulas and evaluated values from the same read.\n    escaped = sheet.replace(\"'\", \"''\")\n    response = service.spreadsheets().get(\n        spreadsheetId=spreadsheet_id, ranges=[f\"'{escaped}'!A1:AF5001\"],\n        fields=\"spreadsheetId,sheets(properties(title),data(startRow,startColumn,rowData(values(userEnteredValue,effectiveValue,effectiveFormat(numberFormat)))))\",\n    ).execute()\n    tables = []\n    for tab in response.get(\"sheets\", []):\n        rows = []\n        for grid in tab.get(\"data\", []):\n            for source_row in grid.get(\"rowData\", []):\n                row = []\n                for cell in source_row.get(\"values\", []):\n                    entered = cell.get(\"userEnteredValue\", {})\n                    effective = cell.get(\"effectiveValue\", {})\n                    value = next(iter(effective.values()), None)\n                    error = \"errorValue\" in effective\n                    if cell.get(\"effectiveFormat\", {}).get(\"numberFormat\", {}).get(\"type\") in {\"DATE\", \"DATE_TIME\"}:\n                        if isinstance(value, (int, float)):\n                            value = from_excel(value)\n                    row.append({\"value\": scalar(value), \"formula\": entered.get(\"formulaValue\"), \"error\": error})\n                rows.append(row)\n        if len(rows) > MAX_ROWS:\n            raise ValueError(\"Sheet exceeds 5,000 rows; use a smaller research tab\")\n        tables.append({\"name\": tab[\"properties\"][\"title\"], \"rows\": rows})\n    if not tables:\n        raise ValueError(\"No sheet data found\")\n    if len(json.dumps(tables).encode()) > MAX_BYTES:\n        raise ValueError(\"Sheet exceeds the 5 MB research snapshot limit\")\n    return tables\n\n\ndef number(value, decimal_separator):\n    if isinstance(value, bool):\n        raise ValueError(\"Boolean is not a measurement\")\n    if isinstance(value, str):\n        value = value.strip()\n        pattern = r\"[+-]?\\d+(?:[.,]\\d+)?\"\n        if not re.fullmatch(pattern, value):\n            raise ValueError(\"Use a number without thousands separators or unit text\")\n        other = \",\" if decimal_separator == \".\" else \".\"\n        if other in value:\n            raise ValueError(\"Decimal separator does not match the mapping\")\n        value = value.replace(\",\", \".\")\n    result = float(value)\n    if not math.isfinite(result):\n        raise ValueError(\"Measurement must be finite\")\n    return result\n\n\ndef map_observations(tables, mapping: Mapping):\n    table = next((t for t in tables if t[\"name\"] == mapping.sheet), None)\n    if table is None:\n        raise ValueError(\"Selected tab does not exist\")\n    rows = table[\"rows\"]\n    if mapping.header_row > len(rows):\n        raise ValueError(\"Header row is outside the sheet\")\n    indices = {key: column_index_from_string(col) - 1 for key, col in mapping.columns.items()}\n    status_indices = {key: column_index_from_string(col) - 1 for key, col in mapping.status_columns.items()}\n    all_indices = [*indices.values(), *status_indices.values()]\n    if any(index >= MAX_COLUMNS for index in all_indices):\n        raise ValueError(\"Mapped column is outside A:AF\")\n    if any(index >= len(rows[mapping.header_row - 1]) for index in all_indices):\n        raise ValueError(\"A mapped column is missing from the header row\")\n    records, errors, warnings, seen, positions = [], [], [], set(), set()\n    for row_number, row in enumerate(rows[mapping.header_row:], mapping.header_row + 1):\n        if not any(cell.get(\"value\") is not None or cell.get(\"formula\") for cell in row):\n            continue\n        record, cells, invalid = {}, {}, False\n        for key, index in indices.items():\n            cell = row[index] if index < len(row) else {\"value\": None}\n            location = f\"'{mapping.sheet}'!{get_column_letter(index + 1)}{row_number}\"\n            value, formula = cell.get(\"value\"), cell.get(\"formula\")\n            cells[key] = {\"cell\": location, \"original\": value, \"formula\": formula,\n                          \"provenance\": \"derived\" if formula else mapping.evidence_kind}\n            try:\n                if key in METRICS:\n                    status = mapping.measurement_statuses.get(key, \"unknown\")\n                    if key in status_indices:\n                        status_index = status_indices[key]\n                        status_cell = row[status_index] if status_index < len(row) else {\"value\": None}\n                        status_location = f\"'{mapping.sheet}'!{get_column_letter(status_index + 1)}{row_number}\"\n                        raw_status = status_cell.get(\"value\")\n                        cells[key].update(status_cell=status_location, status_original=raw_status)\n                        if status_cell.get(\"error\") or status_cell.get(\"formula\"):\n                            errors.append({\"cell\": status_location, \"field\": key, \"reason\": \"Use a literal measurement status, not a formula or error\"})\n                            invalid = True\n                        elif raw_status is not None and str(raw_status).strip():\n                            status = str(raw_status).strip().lower()\n                            if status not in MEASUREMENT_STATUSES:\n                                errors.append({\"cell\": status_location, \"field\": key, \"reason\": \"Use measured, estimated, interpolated, calculated or unknown\"})\n                                invalid = True\n                    cells[key][\"measurement_status\"] = \"calculated\" if formula else status\n                if cell.get(\"error\"):\n                    raise ValueError(\"Spreadsheet error cell\")\n                if formula:\n                    if value is None:\n                        raise ValueError(\"Formula has no cached result; recalculate and save the workbook\")\n                    if not mapping.acknowledge_cached_formulas:\n                        raise ValueError(\"Formula results require explicit cached-value acknowledgement\")\n                    warnings.append({\"cell\": location, \"reason\": \"Using cached formula value; freshness is not independently verified\"})\n                if value is None or value == \"\":\n                    if key in {\"cycle_id\", \"doc\"}:\n                        raise ValueError(\"Required value is blank\")\n                    record[key] = None\n                elif key == \"doc\" or key in METRICS:\n                    parsed = number(value, mapping.decimal_separator) * mapping.scales.get(key, 1)\n                    if not math.isfinite(parsed) or (parsed < 0 and key != \"temperature_c\"):\n                        raise ValueError(\"Invalid measurement range\")\n                    if key == \"doc\" and (parsed < 1 or parsed != int(parsed)):\n                        raise ValueError(\"Day of culture must be a positive integer\")\n                    if key == \"survival_rate\" and parsed > 100:\n                        raise ValueError(\"Survival must be between 0 and 100 percent\")\n                    record[key] = int(parsed) if key == \"doc\" else parsed\n                elif key == \"observed_at\":\n                    parsed = datetime.fromisoformat(str(value).replace(\"Z\", \"+00:00\"))\n                    if parsed.tzinfo is None:\n                        parsed = parsed.replace(tzinfo=ZoneInfo(mapping.timezone))\n                    record[key] = parsed.isoformat()\n                else:\n                    record[key] = str(value).strip()\n                    if not record[key]:\n                        raise ValueError(\"Identifier cannot be whitespace\")\n            except (ValueError, TypeError, OverflowError) as exc:\n                invalid = True\n                errors.append({\"cell\": location, \"field\": key, \"reason\": str(exc)})\n        if invalid:\n            continue\n        identity = record.get(\"record_id\") or f\"{record['cycle_id']}:{record['doc']}\"\n        position = (record[\"cycle_id\"], record[\"doc\"])\n        if identity in seen or position in positions:\n            errors.append({\"cell\": f\"'{mapping.sheet}'!{row_number}\", \"reason\": \"Duplicate record identity or cycle/day\"})\n            continue\n        seen.add(identity)\n        positions.add(position)\n        records.append({**record, \"record_id\": identity, \"cells\": cells})\n    if not records:\n        errors.append({\"cell\": mapping.sheet, \"reason\": \"No valid observation rows\"})\n    return {\"records\": records, \"errors\": errors, \"warnings\": warnings,\n            \"accepted_rows\": len(records), \"blocked\": bool(errors)}\n",
+      "local_proposer.py": "\"\"\"Local-model proposer backend for the RSI loops (Ollama, OpenAI-compatible chat).\n\nThe recursive and frozen proposer arms may use a locally hosted model instead of the\nAnthropic API. Token usage is recorded with the same event kinds as the provider path so\nthe existing budget accounting applies unchanged. Local models are slower and their token\ncounts carry no cost, but they still respect the run's declared token and wall-time budgets.\n\"\"\"\nimport json\nimport os\nimport re\nimport time\nimport urllib.error\nimport urllib.request\nfrom uuid import uuid4\n\nDEFAULT_OLLAMA_URL = os.getenv(\"OLLAMA_URL\", \"http://localhost:11434\")\n\n\ndef _post(ollama_url, endpoint, payload, timeout):\n    request = urllib.request.Request(ollama_url + endpoint, data=json.dumps(payload).encode(),\n                                     headers={\"Content-Type\": \"application/json\"})\n    with urllib.request.urlopen(request, timeout=timeout) as response:\n        return json.loads(response.read().decode())\n\n\ndef _iter_values(value):\n    if isinstance(value, dict):\n        yield value\n        for item in value.values():\n            yield from _iter_values(item)\n    elif isinstance(value, list):\n        for item in value:\n            yield from _iter_values(item)\n\n\ndef _extract_sources(content, count):\n    \"\"\"Recover the requested JSON list of Python source strings from raw model output.\n\n    Accepts a bare array or a {\"sources\": [...]} wrapper at any nesting depth, with or\n    without markdown fences, as the first JSON value found in the content. List items may\n    be strings or {\"source\"/\"code\"/\"source_code\": ...} wrappers; extra items beyond the\n    requested count are dropped, never fewer accepted.\n    \"\"\"\n    text = (content or \"\").strip()\n    text = re.sub(r\"^```[a-zA-Z]*\\s*|\\s*```\\s*$\", \"\", text)\n    decoder = json.JSONDecoder()\n    for index in range(len(text)):\n        candidate = text[index:].lstrip()\n        try:\n            value, _ = decoder.raw_decode(candidate)\n        except json.JSONDecodeError:\n            continue\n        if not isinstance(value, (dict, list)):\n            continue\n        for node in _iter_values(value):\n            if isinstance(node, dict) and isinstance(node.get(\"sources\"), list):\n                value = node[\"sources\"]\n                break\n        if isinstance(value, list):\n            sources = []\n            for item in value:\n                if isinstance(item, str) and item.strip():\n                    sources.append(item)\n                elif isinstance(item, dict):\n                    wrapped = next((item.get(key) for key in (\"source\", \"code\", \"source_code\")\n                                    if isinstance(item.get(key), str) and item.get(key).strip()), None)\n                    if wrapped:\n                        sources.append(wrapped)\n            if len(sources) >= count:\n                return sources[:count]\n    raise ValueError(\"Local proposal did not contain a JSON array of exactly the requested number of source strings\")\n\n\ndef _call(model, system, user_payload, max_output_tokens, timeout, ollama_url):\n    \"\"\"One bounded chat call; falls back to the native endpoint when the model emits only reasoning.\"\"\"\n    started = time.monotonic()\n    deadline = started + timeout\n    base = {\"model\": model, \"stream\": False, \"num_ctx\": 32768}\n    remaining = max(1.0, deadline - time.monotonic())\n    attempts = []\n    for endpoint, messages_key, extra in (\n        (\"/v1/chat/completions\", \"openai\",\n         {\"max_tokens\": max_output_tokens, \"reasoning_effort\": \"none\"}),\n        (\"/api/chat\", \"native\",\n         {\"think\": False, \"options\": {\"num_predict\": max_output_tokens, \"num_ctx\": 32768}}),\n    ):\n        payload = {**base, **extra,\n                   \"messages\": [{\"role\": \"system\", \"content\": system}, {\"role\": \"user\", \"content\": user_payload}]}\n        try:\n            response = _post(ollama_url, endpoint, payload, min(timeout, remaining))\n        except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, json.JSONDecodeError) as exc:\n            attempts.append({\"endpoint\": endpoint, \"error\": str(exc)[:200]})\n            remaining = max(1.0, deadline - time.monotonic())\n            continue\n        if messages_key == \"openai\":\n            message = response[\"choices\"][0][\"message\"]\n            usage = response.get(\"usage\", {})\n            content = message.get(\"content\") or \"\"\n            reasoning_chars = len(message.get(\"reasoning\") or \"\")\n            tokens = {\"input_tokens\": usage.get(\"prompt_tokens\"), \"output_tokens\": usage.get(\"completion_tokens\"),\n                      \"prompt_tokens_details\": usage.get(\"prompt_tokens_details\")}\n        else:\n            message = response.get(\"message\", {})\n            content = message.get(\"content\") or \"\"\n            reasoning_chars = len(message.get(\"reasoning\") or \"\")\n            tokens = {\"input_tokens\": response.get(\"prompt_eval_count\"), \"output_tokens\": response.get(\"eval_count\")}\n        attempts.append({\"endpoint\": endpoint, \"reasoning_chars\": reasoning_chars, \"content_chars\": len(content),\n                         \"content_head\": content[:400].replace(\"\\n\", \" \")})\n        if content.strip():\n            return content, tokens, attempts, response\n        remaining = max(1.0, deadline - time.monotonic())\n    raise ValueError(\"Local model returned no content on any endpoint: \" + json.dumps(attempts))\n\n\ndef _call_structured(model, system, user_payload, count, max_output_tokens, timeout, ollama_url):\n    \"\"\"Grammar-constrained proposal call: the model cannot emit malformed JSON.\n\n    Uses Ollama's native structured output so unescaped quotes and array-size drift are\n    rejected at the decoder level instead of by the host parser.\n    \"\"\"\n    started = time.monotonic()\n    deadline = started + timeout\n    payload = {\n        \"model\": model, \"stream\": False, \"think\": False,\n        \"format\": {\"type\": \"object\",\n                   \"properties\": {\"sources\": {\"type\": \"array\", \"items\": {\"type\": \"string\"},\n                                              \"minItems\": count, \"maxItems\": count}},\n                   \"required\": [\"sources\"]},\n        \"messages\": [{\"role\": \"system\", \"content\": system}, {\"role\": \"user\", \"content\": user_payload}],\n        \"options\": {\"num_predict\": max_output_tokens, \"num_ctx\": 32768},\n    }\n    response = _post(ollama_url, \"/api/chat\", payload, min(timeout, max(1.0, deadline - started)))\n    message = response.get(\"message\", {})\n    content = message.get(\"content\") or \"\"\n    attempts = [{\"endpoint\": \"/api/chat\", \"format\": \"json_schema\", \"reasoning_chars\": len(message.get(\"reasoning\") or \"\"),\n                 \"content_chars\": len(content), \"content_head\": content[:400].replace(\"\\n\", \" \")}]\n    if not content.strip():\n        raise ValueError(\"Local model returned no content under structured output\")\n    return content, {\"input_tokens\": response.get(\"prompt_eval_count\"),\n                     \"output_tokens\": response.get(\"eval_count\")}, attempts\n\n\ndef _reserve(call_id, estimated_input_tokens, max_output_tokens, record_usage):\n    record_usage({\"kind\": \"rsi_provider_reservation\", \"call_id\": call_id,\n                  \"reserved_tokens\": estimated_input_tokens + max_output_tokens,\n                  \"input_estimate\": \"characters_over_four\", \"provider\": \"ollama\"})\n\n\nRETRY_HINT = (\"\\n\\nYour previous response was not accepted. Return ONLY a JSON object with a \\\"sources\\\" array \"\n              \"containing exactly {count} complete Python source strings, each defining solve(task) and \"\n              \"propose(source, feedback, count, generation, seed). No commentary, no markdown fences.\")\n\n\ndef local_codes(parent, proposal, feedback, count, model, request, remaining_tokens, timeout, checkpoint):\n    \"\"\"Ollama-backed successors for code-level RSI; mirrors ai_codes' contract.\n\n    The primary call uses grammar-constrained output; a proposal that still does not parse\n    falls back once to the OpenAI-compatible endpoint with a corrective instruction before\n    the call is reported as failed. Every provider call is recorded in the usage ledger.\n    \"\"\"\n    system = (\"Write successors of a MicroPython aquaculture research agent. Return only a JSON object \"\n              '{\"sources\": [ ... exactly the requested number of complete Python source strings ... ]}. '\n              \"Every source must define solve(task) and propose(source, feedback, count, generation, seed). \"\n              \"Only math/json and Python builtins are available. No host files, network or evaluator access. \"\n              \"Improve solving and how descendants propose code. Output ONLY the JSON object, no commentary, \"\n              \"no markdown fences. Current agent instruction: \" + proposal[\"instruction\"])\n    user_payload = json.dumps({\"source\": parent, \"development\": feedback, \"count\": count})\n    estimated_input = (len(system) + len(user_payload) + 3) // 4\n    call_id = str(uuid4())\n    _reserve(call_id, estimated_input, request.max_output_tokens, checkpoint)\n    if estimated_input + request.max_output_tokens > remaining_tokens:\n        raise ValueError(\"Code RSI token budget exhausted\")\n    attempts = []\n    for attempt in range(2):\n        tokens = None\n        try:\n            if attempt == 0:\n                content, tokens, call_attempts = _call_structured(model, system, user_payload, count,\n                                                                  request.max_output_tokens, timeout, DEFAULT_OLLAMA_URL)\n            else:\n                content, tokens, call_attempts, _ = _call(model, system, user_payload + RETRY_HINT.format(count=count),\n                                                          request.max_output_tokens, timeout, DEFAULT_OLLAMA_URL)\n        except ValueError as exc:\n            attempts.append({\"proposal_attempt\": attempt + 1, \"error\": str(exc)[:200]})\n            continue\n        for entry in call_attempts:\n            entry[\"proposal_attempt\"] = attempt + 1\n        attempts.extend(call_attempts)\n        if tokens is not None:\n            checkpoint({\"kind\": \"rsi_provider_usage\", \"call_id\": call_id, \"model\": model, \"provider\": \"ollama\",\n                        \"input_tokens\": tokens.get(\"input_tokens\"), \"output_tokens\": tokens.get(\"output_tokens\"),\n                        \"attempts\": call_attempts, \"content_chars\": len(content)})\n        try:\n            values = _extract_sources(content, count)\n        except ValueError:\n            continue\n        return values\n    raise ValueError(\"Local proposal did not contain a JSON array of exactly the requested number of source strings; \"\n                     \"attempts=\" + json.dumps(attempts))\n\n\ndef local_genome_successors(parent, count, feedback, model, max_tokens, timeout, remaining_tokens, record_usage):\n    \"\"\"Ollama-backed AgentGenome successors for configuration-level RSI; mirrors ai_successors' contract.\"\"\"\n    from .schemas import AgentGenome\n    schema = AgentGenome.model_json_schema()\n    system = (\"You are a versioned aquaculture research agent proposing your successors. \"\n              'Return ONLY a JSON object {\"successors\": [ ... exactly the required number of agent '\n              \"configurations ... ]}. Change the tool portfolio, mutation settings and proposal_instruction \"\n              \"used by your successors. Keep each portfolio at four tools. No executable code, credentials, \"\n              \"grading rules or claims of efficacy. Your current successor-search instruction follows:\\n\"\n              + parent.proposal_instruction)\n    user_payload = json.dumps({\"parent_agent\": parent.model_dump(), \"development_feedback\": feedback,\n                               \"required_candidates\": count, \"successor_schema\": schema})\n    call_id = str(uuid4())\n    estimated_input = (len(system) + len(user_payload) + 3) // 4\n    _reserve(call_id, estimated_input, max_tokens, record_usage)\n    if estimated_input + max_tokens > remaining_tokens:\n        raise ValueError(\"RSI total token budget exhausted before a provider call\")\n    content, tokens, attempts, _ = _call(model, system, user_payload, max_tokens, timeout,\n                                         DEFAULT_OLLAMA_URL)\n    text = (content or \"\").strip()\n    text = re.sub(r\"^```[a-zA-Z]*\\s*|\\s*```\\s*$\", \"\", text)\n    try:\n        payload = json.loads(text)\n    except json.JSONDecodeError:\n        decoder = json.JSONDecoder()\n        payload = None\n        for index in range(len(text)):\n            try:\n                candidate, _ = decoder.raw_decode(text[index:].lstrip())\n            except json.JSONDecodeError:\n                continue\n            if isinstance(candidate, dict) and \"successors\" in candidate:\n                payload = candidate[\"successors\"]\n                break\n    if not isinstance(payload, list) or len(payload) != count:\n        raise ValueError(\"RSI proposer must return the requested number of successors\")\n    children = [AgentGenome.model_validate(value) for value in payload]\n    record_usage({\"kind\": \"rsi_provider_usage\", \"call_id\": call_id, \"model\": model, \"provider\": \"ollama\",\n                  \"input_tokens\": tokens.get(\"input_tokens\"), \"output_tokens\": tokens.get(\"output_tokens\"),\n                  \"attempts\": attempts, \"content_chars\": len(content)})\n    return children, tokens\n"
+    },
+    "elapsed_seconds": 142.3748795829997
+  }
+}

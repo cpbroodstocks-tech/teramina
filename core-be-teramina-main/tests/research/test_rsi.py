@@ -258,6 +258,27 @@ def test_ai_proposer_sees_only_development_feedback():
         run_rsi(records(), RSIRequest(snapshot_id="fixture", proposer="anthropic", generations=1))
 
 
+def test_ollama_proposer_uses_the_declared_model_per_arm():
+    seen = []
+    def proposed(parent, count, feedback, model, max_tokens, timeout, remaining_tokens, record_usage):
+        seen.append(model)
+        return local_successors(parent, count, 0, 17), {}
+    with patch("teramina.research.rsi.local_genome_successors", side_effect=proposed):
+        run_rsi(records(), RSIRequest(snapshot_id="fixture", proposer="ollama", generations=1),
+                model={"recursive": "gpt-oss:20b", "frozen_proposer": "qwen3.5:4b"})
+    assert set(seen) == {"gpt-oss:20b", "qwen3.5:4b"}
+    assert seen[0] == "gpt-oss:20b"
+
+
+def test_ollama_proposer_rejects_a_missing_arm_model():
+    def proposed(parent, count, feedback, model, max_tokens, timeout, remaining_tokens, record_usage):
+        return local_successors(parent, count, 0, 17), {}
+    with patch("teramina.research.rsi.local_genome_successors", side_effect=proposed), \
+         pytest.raises(ValueError, match="arm recursive"):
+        run_rsi(records(), RSIRequest(snapshot_id="fixture", proposer="ollama", generations=1),
+                model={"frozen_proposer": "qwen3.5:4b"})
+
+
 def test_api_rsi_persists_before_queue_and_auth_is_required():
     assert TestClient(router).post("/rsi", json={"snapshot_id": "x"}).status_code == 401
     data = dataset()
